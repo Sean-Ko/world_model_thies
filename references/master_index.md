@@ -1,0 +1,62 @@
+# 文獻與實作總索引
+
+最後核對：2026-11-10。排序以目前研究價值為主，不代表論文品質排名。
+
+| ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
+|---:|:---:|---|---|---|---|
+| 01 | 2025 | [DINOv3](https://arxiv.org/abs/2508.10104) | 視覺表徵 | 可直接使用模型／程式 | 折痕、箱板邊界、遮擋下的 dense feature backbone |
+| 02 | 2026 | [GAWM](https://arxiv.org/abs/2610.37091) · [程式](https://github.com/gaoxiang12/ga-wm) · [LIBERO 權重](https://huggingface.co/oucliuyang/GAWM-S-LIBERO) · [RoboTwin 權重](https://huggingface.co/oucliuyang/GAWM-S-RoboTwin2) | latent WAM | 部分公開 | DINOv3 latent future + action chunk decoder；最接近目前主線 |
+| 03 | 2026 | [LaWAM](https://arxiv.org/abs/2606.15768) · [程式](https://github.com/RLinf/LaWAM) | latent WAM | 部分公開 | 比較 dynamics-aware latent 與 GAWM 的結構／訓練成本 |
+| 04 | 2026 | [WAVE-0](https://arxiv.org/abs/2610.18568) · [程式](https://github.com/AutoLab-SAI-SJTU/WAVE-0) · [專案頁](https://hmwang2002.github.io/release/wave0/) | VLA + latent future | 可執行度高 | 以 257M latent world model 將 action plan 轉成未來表徵，適合作強力基準 |
+| 05 | 2026 | [HiLo-WAM](https://arxiv.org/abs/2611.05023) | WAM | 以論文為主 | 分離高低階時間尺度，對雙臂長序列折疊有啟發 |
+| 06 | 2026 | [Asynchronous Robot Policies](https://arxiv.org/abs/2611.05155) | action policy | 以論文為主 | 處理兩臂與感測器不同更新率、避免同步等待 |
+| 07 | 2026 | [AR-WAM](https://arxiv.org/abs/2609.23578) | world-action model | 以論文為主 | action-ready 未來表徵，可作 decoder 設計比較 |
+| 08 | 2026 | [Riemann-1.0](https://arxiv.org/abs/2608.27033) | WAM／VLA | 以論文為主 | 通用操作模型參考，不宜直接當折箱落地方案 |
+| 09 | 2026 | [DreamFree](https://arxiv.org/abs/2611.04527) | imagination-free WAM | 以論文為主 | 用 future representation distillation 降低生成式世界模型成本 |
+| 10 | 2026 | [Spatial-UMI-Dream](https://arxiv.org/abs/2611.07229) · [程式](https://github.com/Yewandou7/spatial_umi_dream) | 空間操作／資料 | 部分公開 | 外部相機、腕部視角與空間狀態對齊的直接參考 |
+| 11 | 2026 | [NEO-VLA](https://arxiv.org/abs/2611.06918) · [VLAKit](https://github.com/EvolvingLMMs-Lab/NEO/tree/main/VLAKit) | VLA | 部分公開 | 由像素到 action 的端到端策略基準 |
+| 12 | 2026 | [La-JEPA](https://arxiv.org/abs/2611.08156) · [程式](https://github.com/mt-clemente/lajepa) | latent action／JEPA | Coming soon／空殼風險 | 可比較不重建像素的 latent action 表徵 |
+| 13 | 2026 | [Motion-guided Contrastive Regularization for Latent World Models](https://arxiv.org/abs/2611.06901) | latent world model | 以論文為主 | 讓 latent 更聚焦動態區域，適合折板運動與手臂遮擋 |
+| 14 | 2026 | [Physical Diffusion Policy via MPM-Guided 3D Gaussian Simulation](https://arxiv.org/abs/2611.04493) | 可變形物／policy | 以論文為主 | 用可微物理先驗處理紙箱材料與形變差異 |
+| 15 | 2026 | [Online Adaptation to Latent Physical Properties for Learning from Demonstration](https://arxiv.org/abs/2611.06118) · [專案頁](https://isri-aist.github.io/latent-dynamics-project-page/) | 線上物性適應 | 部分公開 | 在線估計紙箱軟硬、回彈、摩擦等隱變量 |
+| 16 | 2026 | [Latent RL Priors for Data-Efficient Dexterous Manipulation](https://arxiv.org/abs/2611.08458) · [專案頁](https://yixiaowang7.github.io/latent-rl-prior-page/) | latent action／RL | Code/Data Coming soon | 少量實機資料下用 latent prior 微調 |
+| 17 | 2026 | [ODEAction](https://arxiv.org/abs/2611.09672) | action dynamics | 以論文為主 | 將 action chunk 視為連續演化，可能改善折疊軌跡平滑度 |
+| 18 | 2026 | [ODE Policy](https://arxiv.org/abs/2611.01729) | action dynamics | 以論文為主 | 與 ODEAction 對照，評估連續時間 action decoder |
+| 19 | 2026 | [ELA](https://arxiv.org/abs/2611.05571) · [專案頁](https://end2end-latent-action.github.io/) | latent action | 部分公開 | 從影片示範學 latent action，可利用未標註折箱影片 |
+| 20 | 2026 | [RynnVLA-Latent](https://arxiv.org/abs/2610.34356) | latent VLA | 以論文為主 | latent action token 的工程比較對象 |
+| 21 | 2026 | [What Matters for Latent Actions in Robot Learning](https://arxiv.org/abs/2608.19613) | latent action 分析 | 以論文為主 | 幫助決定 latent 維度、預測目標與資料需求 |
+| 22 | 2026 | [Action Intent as a Bridge](https://arxiv.org/abs/2611.04522) | action intent | 以論文為主 | 以 intent 連結高階折疊步驟與低階兩臂動作 |
+| 23 | 2026 | [Coordinating Humanoid Loco-Manipulation through Action-Conditioned Latent Foresight](https://arxiv.org/abs/2611.04839) · [專案頁](https://ju6276.github.io/Action-Grounded-Foresight/) | action-conditioned foresight | 部分公開 | action-conditioned future latent 與全身／多關節協調參考 |
+| 24 | 2026 | [SURE](https://arxiv.org/abs/2611.09684) | 不確定性／VLA | 以論文為主 | 用不確定性觸發重規劃、降速或安全停機 |
+| 25 | 2026 | [MDF++](https://arxiv.org/abs/2611.09293) · [專案頁](https://jointmdf.github.io/) | 視觸覺 WAM | 部分公開 | 最貼近「影像＋TSF-85 latent token＋action」的模型參考 |
+| 26 | 2026 | [Dream-Tac](https://arxiv.org/abs/2606.08737) · [程式](https://github.com/LYFCLOUDFAN/Dream-Tac) | 視觸覺 world model | 部分公開 | 從視覺預測接觸／觸覺，支援壓合與滑移判斷 |
+| 27 | 2026 | [DexTacWAM](https://arxiv.org/abs/2609.24976) | 觸覺 WAM | 以論文為主 | 接觸豐富操作中的視觸覺未來預測 |
+| 28 | 2026 | [HiTac-WAM](https://arxiv.org/abs/2608.19574) | 分層觸覺 WAM | 以論文為主 | 多時間尺度觸覺與視覺融合 |
+| 29 | 2026 | [DexTouch-WM](https://arxiv.org/abs/2609.20649) | 觸覺 world model | 以論文為主 | 接觸狀態與動作後果建模 |
+| 30 | 2026 | [Which Physical Tactile Cues Matter for Contact-Rich Imitation Learning?](https://arxiv.org/abs/2611.06673) | 觸覺消融 | 以論文為主 | 決定 TSF-85 應保留壓力、梯度、滑移或接觸事件 |
+| 31 | 2026 | [TactileLab](https://arxiv.org/abs/2611.07881) · [專案頁](https://yijionglin.github.io/tactilelab/) | 觸覺模擬 | Code Coming soon | 可用於 Isaac 中合成接觸資料；目前不宜依賴未釋出程式 |
+| 32 | 2024 | [Imagine2touch](https://arxiv.org/abs/2405.01192) · [程式](https://github.com/AbdallahAyman/Imagine2touch) | 視覺預測觸覺 | 可直接研究程式 | 從影像推測接觸分布，適合單相機＋觸覺融合起點 |
+| 33 | 2026 | [ReflexArc](https://arxiv.org/abs/2611.04424) · [專案頁](https://minusmodulo.github.io/reflexarc-website/) | 觸覺反射 | 部分公開 | 建立低延遲滑移／過壓反射，不必等待高階 policy |
+| 34 | 2026 | [Q-OIL](https://arxiv.org/abs/2611.08576) · [專案頁](https://weirdlabuw.github.io/qoil/) | 雙臂 imitation／RL | Code Coming soon | 以少量示範加 residual Q-learning 提升雙臂成功率 |
+| 35 | 2026 | [CS-Pi](https://arxiv.org/abs/2611.08654) · [程式](https://github.com/Sumo048/CS-Pi) | 安全 policy | 部分公開 | 可在模擬加安全約束；硬體驗證仍需自行補上 |
+| 36 | 2026 | [cuRoboV2-Fast](https://arxiv.org/abs/2611.06913) · [cuRobo](https://github.com/NVlabs/curobo) | 運動規劃／避碰 | 可直接使用 | 作兩臂幾何避碰、安全投影與 Isaac／RoboTwin 規劃層 |
+| 37 | 2026 | [Adaptive Hybrid Force-Vision Control](https://arxiv.org/abs/2611.07235) | 力覺／視覺控制 | 以論文為主 | 壓折、沿折線推壓與接觸切換的低階控制 |
+| 38 | 2026 | [Seeing What Matters](https://arxiv.org/abs/2611.09794) | actionable spatial belief | 以論文為主 | 將遮擋、可操作空間與任務相關區域顯式化 |
+| 39 | 2025 | [RoboTwin 2.0](https://arxiv.org/abs/2506.18088) · [程式](https://github.com/RoboTwin-Platform/RoboTwin) | 雙臂模擬／資料 | 可直接使用 | GAWM/WAVE-0 的主要雙臂 benchmark；可先驗證 action 維度與流程 |
+| 40 | 2026 | [World-Action Models Survey](https://arxiv.org/abs/2609.16074) · [資源表](https://rcl-robotics.github.io/Awesome-World-Action-Models/) | 綜述 | 可直接查閱 | 建立方法分類、避免把 VLA、WAM、video WM 混為一談 |
+| 41 | 2026 | [TacEx](https://github.com/DH-Ng/TacEx) | 觸覺實作 | 實作資源 | 觸覺資料收集／處理的工程參考，需另核對對應論文 |
+| 42 | 2021 | [robomimic](https://arxiv.org/abs/2108.03298) · [程式](https://github.com/ARISE-Initiative/robomimic) | imitation learning | 可直接使用 | 建立資料格式、BC／RNN 基線與可重現評估 |
+| 43 | 2023 | [ACT / ALOHA](https://arxiv.org/abs/2304.13705) · [程式](https://github.com/tonyzhaozh/aloha) | 雙臂 action chunking | 可直接使用 | 最值得先做的簡單雙臂基線，易與 GAWM decoder 對照 |
+| 44 | 2023 | [Diffusion Policy](https://arxiv.org/abs/2303.04137) · [程式](https://github.com/real-stanford/diffusion_policy) | action generation | 可直接使用 | 多峰連續動作基線，適合折疊軌跡與接觸路徑 |
+| 45 | 2026 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [Releases](https://github.com/isaac-sim/IsaacLab/releases) | 模擬／學習平台 | 基礎工具 | 建立雙 UR、碰撞、感測器與 domain randomization |
+| 46 | 2019 | [Feasible Region](https://arxiv.org/abs/1903.07999) | 接觸／穩定性 | 基礎方法 | 可借用可行域概念建 contact、力矩與防滑安全約束 |
+| 47 | 1994 | [Mixture Density Networks](https://www.microsoft.com/en-us/research/publication/mixture-density-networks/) | 多峰 action decoder | 基礎方法 | 避免多個正確折疊動作被 MSE 平均成無效動作 |
+| 48 | 2026 | [Gemini Robotics 2](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) · [模型頁](https://deepmind.google/models/gemini-robotics/) | 通用 VLA／多機協作 | 閉源／早期存取 | 可參考能力定義與雙機協作，但不適合作可重現主線 |
+| 49 | 2025 | [Cosmos World Foundation Model Platform](https://arxiv.org/abs/2501.03575) · [程式](https://github.com/NVIDIA/Cosmos) | 影片 world model／資料生成 | 開源／開權重 | 用於數位雙生、合成影像與資料擴增；不是低階雙臂控制器 |
+| 50 | 2026 | [Cosmos 3](https://arxiv.org/abs/2606.02800) · [Cosmos Lab](https://research.nvidia.com/labs/cosmos-lab/) | omnimodal world model | 部分公開 | 生成／推理／action 的上層工具；需另接 UR 控制與安全層 |
+
+## 注意
+
+- 「部分公開」不表示能在雙 UR 上直接跑，通常仍需自行完成資料轉換、action space、相機標定與安全控制。
+- Gemini Robotics 2 是官方產品／研究公告，沒有足以完整重現訓練的公開程式與權重。
+- GAWM 目前可下載模型並跑官方 benchmark 評估，但完整訓練與微調仍未釋出；詳見 [GAWM 狀態](../tracking/gawm_status.md)。
