@@ -1,0 +1,34 @@
+# 觸覺、力覺與接觸操作
+
+## 優先閱讀
+
+| 工作 | 可以直接借用的概念 | 目前限制 |
+|---|---|---|
+| [MDF++](https://arxiv.org/abs/2611.09293) | 視覺與觸覺共同學 world-action representation | 需核對實作與資料是否足以重現 |
+| [Dream-Tac](https://arxiv.org/abs/2606.08737) | 從未來視覺／動作預測觸覺後果 | 感測器型態與 TSF-85 不一定相同 |
+| [Which Physical Tactile Cues Matter](https://arxiv.org/abs/2611.06673) | 選擇壓力、空間梯度、滑移與接觸事件 | 需要自己做 TSF-85 對應消融 |
+| [TactileLab](https://arxiv.org/abs/2611.07881) | 觸覺模擬與合成資料 | 官方程式仍標示 Coming soon |
+| [Imagine2touch](https://arxiv.org/abs/2405.01192) | 用影像預測觸覺，適合單相機設定 | 較早期方法，需換成現代 backbone |
+| [ReflexArc](https://arxiv.org/abs/2611.04424) | 低延遲接觸反射 | 高階任務規劃仍要另外處理 |
+
+## TSF-85 建議資料格式
+
+每一控制週期至少記錄：
+
+- timestamp、左／右臂 joint position、joint velocity、commanded action
+- 左／右腕 F/T（若有）
+- TSF-85 原始矩陣、校正後壓力、接觸面積、壓力中心
+- 壓力時間微分、空間梯度、滑移候選事件
+- 外部／腕部 RGB frame 的 timestamp
+- 接觸階段標籤：接近、初觸、壓折、保持、滑移、離開
+- 紙箱結果：折線偏差、永久形變、回彈量、破損與成功／失敗
+
+## 最小融合版本
+
+1. 將 TSF-85 矩陣以小型 CNN 或 patch encoder 轉成 4–16 個 tactile tokens。
+2. 與 DINOv3 visual tokens、proprioception tokens 在 action decoder 前融合。
+3. 先做兩個輔助目標：下一時刻壓力／滑移事件、接觸階段。
+4. 安全控制獨立保留硬門檻：最大壓力、最大腕力矩、滑移後退與急停。
+5. 完成後再比較 early fusion、late fusion、cross-attention，不要一開始就做大型多模態模型。
+
+完整清單見 [總索引](master_index.md)。
