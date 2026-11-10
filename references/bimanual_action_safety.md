@@ -1,0 +1,35 @@
+# 雙臂協作、action safety 與碰撞避免
+
+## 可落地組合
+
+| 層級 | 建議工具／論文 | 用途 |
+|---|---|---|
+| 高階步驟 | Action Intent、HiLo-WAM | 決定抓、撐、壓、換手與完成條件 |
+| action policy | ACT、GAWM、LaWAM、WAVE-0 | 產生兩臂 action chunk |
+| 時序 | Asynchronous Robot Policies | 處理兩臂與影像／觸覺不同更新率 |
+| 幾何安全 | cuRoboV2-Fast／cuRobo | self-collision、inter-arm collision、環境避碰 |
+| 接觸安全 | Adaptive Hybrid Force-Vision、ReflexArc | 壓折、滑移、過壓與接觸切換 |
+| policy safety | CS-Pi、SURE | 約束投影、不確定時降速或停機 |
+| 少量實機改進 | Q-OIL | 在示範策略上學 residual，而非從零做 RL |
+| 模擬驗證 | RoboTwin 2.0、Isaac Lab | 先做 action space、避碰與隨機化 |
+
+## 雙 UR 的必要工程檢查
+
+- 兩臺控制器時鐘同步、相機與觸覺時間戳對齊。
+- 明確定義共同 base frame、兩臂 TCP 與紙箱 frame。
+- action space 固定：joint position、joint velocity 或 Cartesian delta 不可混用。
+- 每一 arm 的 action chunk 要有共同 horizon，但允許 mask／hold。
+- inter-arm collision 要包含手臂、夾爪、紙箱與工作臺，不只 UR link。
+- 夾持紙箱時，紙箱應成為臨時 attached object；否則 planner 會產生穿透路徑。
+- 學習策略外層保留速度、加速度、力矩、腕力與 TSF-85 壓力限制。
+- 實機前先做 shadow mode：只記錄 policy 輸出，不真正執行。
+
+## 評估指標
+
+- 任務成功率、折線位置誤差、箱體最終尺寸誤差
+- 兩臂最小距離、碰撞次數、保護停止次數
+- 峰值腕力／力矩、峰值觸覺壓力、滑移次數
+- action latency、重規劃次數、兩臂同步誤差
+- 不同紙厚、含水率、預折痕深度與回彈係數下的泛化
+
+完整清單見 [總索引](master_index.md)。
