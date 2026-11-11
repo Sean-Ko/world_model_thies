@@ -8,6 +8,11 @@
 4. [ACT](https://arxiv.org/abs/2304.13705)：沒有 world model，但 action chunking 簡單、穩定，是判斷 GAWM/LaWAM 是否真的帶來價值的必要基線。
 5. [Diffusion Policy](https://arxiv.org/abs/2303.04137)：多峰 action 分布與接觸軌跡基線。
 
+## 2026-11-11 新增
+
+- [SWAM](https://arxiv.org/abs/2611.12870)：以約 47,000 小時的一般影片、第一人稱影片、UMI 與 robot demonstrations，研究如何在加入 action supervision 時維持 language-video alignment。官方已釋出[訓練／RoboTwin 評估程式](https://github.com/shaaaaron/SWAM)、[資料](https://huggingface.co/datasets/FreDERicia/SWAM-Pretrain)與權重。對目前最有價值的是資料配比、action branch 與跨模態 supervision，不是重做全量預訓練。
+- [World In-Context Learning / RoboScript](https://arxiv.org/abs/2611.12885)：不靠梯度微調，從一次示範在模擬器 rehearsal，將結果保存為 Task Memory。官方 repository 已含 RoboTwin 2.0 完整評估流程、cuRobo 與視覺服務，但 real-robot deployment code 仍列為 TODO。
+
 ## 架構問題對照
 
 | 問題 | 優先參考 |
