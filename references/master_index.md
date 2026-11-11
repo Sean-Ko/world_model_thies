@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-10。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-11。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -54,6 +54,12 @@
 | 48 | 2026 | [Gemini Robotics 2](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) · [模型頁](https://deepmind.google/models/gemini-robotics/) | 通用 VLA／多機協作 | 閉源／早期存取 | 可參考能力定義與雙機協作，但不適合作可重現主線 |
 | 49 | 2025 | [Cosmos World Foundation Model Platform](https://arxiv.org/abs/2501.03575) · [程式](https://github.com/NVIDIA/Cosmos) | 影片 world model／資料生成 | 開源／開權重 | 用於數位雙生、合成影像與資料擴增；不是低階雙臂控制器 |
 | 50 | 2026 | [Cosmos 3](https://arxiv.org/abs/2606.02800) · [Cosmos Lab](https://research.nvidia.com/labs/cosmos-lab/) | omnimodal world model | 部分公開 | 生成／推理／action 的上層工具；需另接 UR 控制與安全層 |
+
+| 51 | 2026 | [SWAM](https://arxiv.org/abs/2611.12870) · [程式](https://github.com/shaaaaron/SWAM) · [資料](https://huggingface.co/datasets/FreDERicia/SWAM-Pretrain) | WAM／跨模態對齊 | 程式、資料與權重已公開 | 用語言—影片—動作對齊提升 RoboTwin 隨機場景泛化；訓練規模遠超目前實驗資源 |
+| 52 | 2026 | [LingBot-Touch](https://arxiv.org/abs/2611.12806) · [程式／權重](https://github.com/Robbyant/lingbot-touch) | 異質觸覺表徵 | 推論與權重公開；預訓練未公開 | 原生支援 piezoresistive 分支，最值得測試 TSF-85 轉 tactile tokens |
+| 53 | 2026 | [Bridging Task Planning and Execution for Language-Conditioned Bimanual Manipulation](https://arxiv.org/abs/2611.12409) · [專案頁](https://advrhumanoids.github.io/bridging-planning-execution/) | 雙臂任務規劃 | 論文／專案頁 | 將折箱分成可並行的雙臂 stage，加入前後條件、局部恢復與重規劃 |
+| 54 | 2026 | [Be My Eye](https://arxiv.org/abs/2611.12295) | 多機協作／視角共享 | 以論文為主 | 將外部相機或另一臂觀測壓成任務相關 context，處理單視角遮擋 |
+| 55 | 2026 | [World In-Context Learning / RoboScript](https://arxiv.org/abs/2611.12885) · [程式](https://github.com/ArcheOne-AI/RoboScript) | 雙臂 agentic manipulation | RoboTwin 流程公開；實機部署仍 TODO | 一次示範在模擬中 rehearsal，再以 Task Memory 跨場景／跨 embodiment 部署 |
 
 ## 注意
 
