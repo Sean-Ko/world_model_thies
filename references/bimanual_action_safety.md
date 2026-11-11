@@ -13,6 +13,12 @@
 | 少量實機改進 | Q-OIL | 在示範策略上學 residual，而非從零做 RL |
 | 模擬驗證 | RoboTwin 2.0、Isaac Lab | 先做 action space、避碰與隨機化 |
 
+## 2026-11-11 新增
+
+- [Bridging Task Planning and Execution](https://arxiv.org/abs/2611.12409)：把相容動作組成可平行執行的雙臂 stages，明確定義前置／後置條件；validator 在失敗時可局部恢復或只重規劃受影響階段。可直接借用到「一臂撐箱、另一臂壓折／換手」的 FSM 上。
+- [Be My Eye](https://arxiv.org/abs/2611.12295)：不是傳完整影像，而是依任務與進度壓縮另一機器人的觀測，再供 VLA action generation 使用。可類比成外部相機向腕部策略提供 task-oriented context，降低紙箱和另一支手臂造成的遮擋。
+- [RoboScript](https://arxiv.org/abs/2611.12885)：RoboTwin 2.0 雙臂流程與程式已公開，適合測試一次示範、模擬 rehearsal 與 embodiment remapping；但官方實機部署程式仍未公開，雙 UR 介面需自行實作。
+
 ## 雙 UR 的必要工程檢查
 
 - 兩臺控制器時鐘同步、相機與觸覺時間戳對齊。
