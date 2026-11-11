@@ -4,12 +4,21 @@
 
 | 工作 | 可以直接借用的概念 | 目前限制 |
 |---|---|---|
+| [LingBot-Touch](https://arxiv.org/abs/2611.12806) | 將壓阻、磁性、視觸覺統一成可插入 policy 的 tactile tokens | 目前公開 frozen encoder／推論與權重；未公開完整預訓練流程 |
 | [MDF++](https://arxiv.org/abs/2611.09293) | 視覺與觸覺共同學 world-action representation | 需核對實作與資料是否足以重現 |
 | [Dream-Tac](https://arxiv.org/abs/2606.08737) | 從未來視覺／動作預測觸覺後果 | 感測器型態與 TSF-85 不一定相同 |
 | [Which Physical Tactile Cues Matter](https://arxiv.org/abs/2611.06673) | 選擇壓力、空間梯度、滑移與接觸事件 | 需要自己做 TSF-85 對應消融 |
 | [TactileLab](https://arxiv.org/abs/2611.07881) | 觸覺模擬與合成資料 | 官方程式仍標示 Coming soon |
 | [Imagine2touch](https://arxiv.org/abs/2405.01192) | 用影像預測觸覺，適合單相機設定 | 較早期方法，需換成現代 backbone |
 | [ReflexArc](https://arxiv.org/abs/2611.04424) | 低延遲接觸反射 | 高階任務規劃仍要另外處理 |
+
+## LingBot-Touch 對 TSF-85 的直接用途
+
+- 官方介面原生支援 piezoresistive 訊號，與 TSF-85 的薄膜壓阻資料型態最接近。
+- 需先建立每個 taxel 的空間座標、有效量測範圍、零點／滿量程校正與時間重採樣，再輸入 encoder。
+- 官方建議保留 token 的時間、手指與空間地址，以 cross-attention 查詢；不建議直接做 mean/max pooling。
+- 最小驗證：固定 encoder，比較「原始 TSF-85 小型 CNN」與「LingBot-Touch tokens」接到同一 ACT／GAWM-like decoder。
+- 權重與 inference code 可用，但新感測器適配仍需自建 TSF-85 data interface；不能視為即插即用。
 
 ## TSF-85 建議資料格式
 
