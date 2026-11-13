@@ -8,6 +8,10 @@
 - [Physical Diffusion Policy](https://arxiv.org/abs/2611.04493)：把 MPM／3D Gaussian 模擬先驗引入 policy，適合比剛體接觸更細的形變。
 - [Cosmos](https://arxiv.org/abs/2501.03575)：可生成與擴增視覺資料，但不能直接提供可信的力學參數。
 
+## 2026-11-13 新增
+
+- [From Prediction to Action: Learning Physical Context for Deformable Linear Object Manipulation](https://arxiv.org/abs/2611.14274)：在同一控制 backbone 下比較真實物性、估計物性與互動歷史。估計物性較會預測下一形狀，卻沒有帶來控制增益；互動歷史反而使 executed error 降低 9.9%，且能從模擬 zero-shot 到實機。對紙箱的實際含義是：不要只追求精準估計 Young's modulus 或摩擦係數，還要把最近幾次壓折的影像、腕力／力矩、TSF-85 壓力與 action 放進 policy context。程式仍待錄取後公開。
+
 ## 2. Isaac 中建議的參數化
 
 紙箱不應只用單一線彈性參數。至少保留：
