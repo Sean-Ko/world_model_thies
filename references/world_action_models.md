@@ -13,6 +13,12 @@
 - [SWAM](https://arxiv.org/abs/2611.12870)：以約 47,000 小時的一般影片、第一人稱影片、UMI 與 robot demonstrations，研究如何在加入 action supervision 時維持 language-video alignment。官方已釋出[訓練／RoboTwin 評估程式](https://github.com/shaaaaron/SWAM)、[資料](https://huggingface.co/datasets/FreDERicia/SWAM-Pretrain)與權重。對目前最有價值的是資料配比、action branch 與跨模態 supervision，不是重做全量預訓練。
 - [World In-Context Learning / RoboScript](https://arxiv.org/abs/2611.12885)：不靠梯度微調，從一次示範在模擬器 rehearsal，將結果保存為 Task Memory。官方 repository 已含 RoboTwin 2.0 完整評估流程、cuRobo 與視覺服務，但 real-robot deployment code 仍列為 TODO。
 
+## 2026-11-13 新增
+
+- [Elastic-WAM](https://arxiv.org/abs/2611.14257)（[專案頁](https://lihaitian.com/Elastic-WAM/)）：不再固定 future denoising 預算，而是依狀態決定何時 commit、去噪步幅與更新的空間 tokens。對長序列雙臂折箱的價值是降低 WAM latency，並讓計算集中在折線、接觸區與被操作箱板；目前未見官方程式。
+- [MetaWAM](https://arxiv.org/abs/2611.14365)（[程式／權重](https://github.com/showlab/MetaWAM)）：以固定頻域 slots 將 action、proprioception、future state 與 value 壓成單一 meta-frame，不新增 encoder／decoder。官方已公開 RoboCasa、LIBERO 與 Franka 的訓練、推論、資料介面、設定與 checkpoints；若加入 TSF-85，最合理做法是先保留固定 tactile slots，再測視覺與觸覺頻帶是否互相干擾。
+- [OnlyAct](https://arxiv.org/abs/2611.14420)：從 V-JEPA 2 的 frame-pair 表徵做無標籤對比適配，強化動作訊息並抑制場景洩漏。可用大量未標註折箱影片學 latent action，再以少量雙 UR demonstrations 對齊實際 action；目前未見官方程式。
+
 ## 架構問題對照
 
 | 問題 | 優先參考 |
