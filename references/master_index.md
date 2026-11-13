@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-11。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-13。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -60,6 +60,12 @@
 | 53 | 2026 | [Bridging Task Planning and Execution for Language-Conditioned Bimanual Manipulation](https://arxiv.org/abs/2611.12409) · [專案頁](https://advrhumanoids.github.io/bridging-planning-execution/) | 雙臂任務規劃 | 論文／專案頁 | 將折箱分成可並行的雙臂 stage，加入前後條件、局部恢復與重規劃 |
 | 54 | 2026 | [Be My Eye](https://arxiv.org/abs/2611.12295) | 多機協作／視角共享 | 以論文為主 | 將外部相機或另一臂觀測壓成任務相關 context，處理單視角遮擋 |
 | 55 | 2026 | [World In-Context Learning / RoboScript](https://arxiv.org/abs/2611.12885) · [程式](https://github.com/ArcheOne-AI/RoboScript) | 雙臂 agentic manipulation | RoboTwin 流程公開；實機部署仍 TODO | 一次示範在模擬中 rehearsal，再以 Task Memory 跨場景／跨 embodiment 部署 |
+
+| 56 | 2026 | [Elastic-WAM](https://arxiv.org/abs/2611.14257) · [專案頁](https://lihaitian.com/Elastic-WAM/) | adaptive WAM | 論文／專案頁；未見程式 | 依狀態與影像區域分配 future refinement，降低長序列折箱的推論延遲 |
+| 57 | 2026 | [MetaWAM](https://arxiv.org/abs/2611.14365) · [程式／權重](https://github.com/showlab/MetaWAM) | WAM latent interface | 訓練、推論與權重已公開 | 將 action、proprioception、value 打包成單一 meta-frame；可擴充雙臂與觸覺訊號 |
+| 58 | 2026 | [OnlyAct](https://arxiv.org/abs/2611.14420) | latent action | 以論文為主；未見官方程式 | 從 V-JEPA 2 frame-pair 特徵抽離場景、保留動作，適合未標註折箱影片預訓練 |
+| 59 | 2026 | [Is Your Robot's Memory Just a Clock?](https://arxiv.org/abs/2611.14488) · [程式／權重](https://github.com/bennidict23/memory-clock) | temporal memory／VLA | 訓練、評估與權重已公開 | 防止等待、腕部抖動或接觸延遲被誤判為折箱進度；改用事件索引 |
+| 60 | 2026 | [Learning Physical Context for Deformable Linear Object Manipulation](https://arxiv.org/abs/2611.14274) | deformable manipulation | 論文；程式待錄取後公開 | 用互動歷史取代不可靠的顯式物性估計，對紙箱軟硬、摩擦與折痕變化有直接啟發 |
 
 ## 注意
 
