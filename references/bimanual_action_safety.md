@@ -19,6 +19,10 @@
 - [Be My Eye](https://arxiv.org/abs/2611.12295)：不是傳完整影像，而是依任務與進度壓縮另一機器人的觀測，再供 VLA action generation 使用。可類比成外部相機向腕部策略提供 task-oriented context，降低紙箱和另一支手臂造成的遮擋。
 - [RoboScript](https://arxiv.org/abs/2611.12885)：RoboTwin 2.0 雙臂流程與程式已公開，適合測試一次示範、模擬 rehearsal 與 embodiment remapping；但官方實機部署程式仍未公開，雙 UR 介面需自行實作。
 
+## 2026-11-13 新增
+
+- [Is Your Robot's Memory Just a Clock?](https://arxiv.org/abs/2611.14488)（[可執行程式與權重](https://github.com/bennidict23/memory-clock)）：指出時間取樣 memory 會把暫停、腕部抖動或空抓等 null events 當成進度，造成提早結束。事件索引不需重訓即可回復一半以上損失。雙 UR 折箱應用上，memory index 應由「接觸建立、折角越過門檻、換手完成、壓力穩定」等事件推進，而不是純時間步；可在 Isaac 先注入 pause、fidget、滑移與保護停機測試。
+
 ## 雙 UR 的必要工程檢查
 
 - 兩臺控制器時鐘同步、相機與觸覺時間戳對齊。
