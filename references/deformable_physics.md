@@ -12,6 +12,11 @@
 
 - [From Prediction to Action: Learning Physical Context for Deformable Linear Object Manipulation](https://arxiv.org/abs/2611.14274)：在同一控制 backbone 下比較真實物性、估計物性與互動歷史。估計物性較會預測下一形狀，卻沒有帶來控制增益；互動歷史反而使 executed error 降低 9.9%，且能從模擬 zero-shot 到實機。對紙箱的實際含義是：不要只追求精準估計 Young's modulus 或摩擦係數，還要把最近幾次壓折的影像、腕力／力矩、TSF-85 壓力與 action 放進 policy context。程式仍待錄取後公開。
 
+## 2026-11-14 新增
+
+- [Single-View RGB-D Force–Deformation Estimation](https://arxiv.org/abs/2611.15650)：Franka 以單一腕部 RGB-D 相機、內部力估計與接觸前後點雲估計被壓物體的凹陷體積，並展示重複壓入後的累積永久形變定位。可直接改成 UR 腕部相機＋腕 F/T／TSF-85，建立紙箱「力—凹陷體積—殘留形變」資料；樣本量很小且模型 R² 僅 0.440，適合作量測流程參考，不宜直接拿其 MLP 當控制模型。
+- [Alloy](https://arxiv.org/abs/2611.16312)（[開源程式](https://github.com/argonrobotics-ai/alloy)）：在同一 scene 與 control step 中耦合剛體機器人、cloth、soft body、液體與顆粒，支援平行 worlds、CPU 與 NVIDIA GPU。可先用 VBD cloth／soft-body 加上折線區材料差異做紙箱原型；但它不是 Isaac Lab extension，UR、感測器、碰撞與 domain randomization 需另建，且目前是 API 可能變動的 0.x 版本。
+
 ## 2. Isaac 中建議的參數化
 
 紙箱不應只用單一線彈性參數。至少保留：
