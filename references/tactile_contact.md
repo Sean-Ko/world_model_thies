@@ -20,6 +20,10 @@
 - 最小驗證：固定 encoder，比較「原始 TSF-85 小型 CNN」與「LingBot-Touch tokens」接到同一 ACT／GAWM-like decoder。
 - 權重與 inference code 可用，但新感測器適配仍需自建 TSF-85 data interface；不能視為即插即用。
 
+## 2026-11-14 新增
+
+- [Direct-Ink-Writing of Soft Thin Film Force-Sensitive Resistors](https://arxiv.org/abs/2611.16250)：比較 1／2／4／6 層 Velostat 與印刷碳薄膜感測元件。量測顯示 force–voltage 關係高度非線性、低力區最敏感，面積式遲滯約 3.90%–7.47%，5 分鐘漂移約 1.9%–7.3%；多層不一定單調改善。對 TSF-85 的直接用途是校正時採分段或非線性曲線，另外記錄 loading／unloading 方向、時間漂移與循環老化，並在模擬／訓練中 randomize gain、offset、hysteresis 與 drift，而不是只做一次線性換算。
+
 ## TSF-85 建議資料格式
 
 每一控制週期至少記錄：
