@@ -19,6 +19,11 @@
 - [MetaWAM](https://arxiv.org/abs/2611.14365)（[程式／權重](https://github.com/showlab/MetaWAM)）：以固定頻域 slots 將 action、proprioception、future state 與 value 壓成單一 meta-frame，不新增 encoder／decoder。官方已公開 RoboCasa、LIBERO 與 Franka 的訓練、推論、資料介面、設定與 checkpoints；若加入 TSF-85，最合理做法是先保留固定 tactile slots，再測視覺與觸覺頻帶是否互相干擾。
 - [OnlyAct](https://arxiv.org/abs/2611.14420)：從 V-JEPA 2 的 frame-pair 表徵做無標籤對比適配，強化動作訊息並抑制場景洩漏。可用大量未標註折箱影片學 latent action，再以少量雙 UR demonstrations 對齊實際 action；目前未見官方程式。
 
+## 2026-11-14 新增
+
+- [SALA](https://arxiv.org/abs/2611.17110)：不用成對的人類／機器人資料，而是利用動作文字描述的語意相似度，將人類 latent action 拉向相對應的 robot latent，再以 robot action reconstruction 固定控制意義。可用人類折箱影片補足雙 UR 示範不足，但文字標註必須細到「翻左板、壓折線、保持、換手」等原子動作；目前未見官方程式。
+- [FLUX-mimic](https://arxiv.org/abs/2611.15974)（[專案頁](https://www.mimicrobotics.com/blog/video-action-models-for-data-efficient-industrial-manipulation)）：預訓練影片 backbone 與 action expert 做 joint video-action flow matching，推論時只做一次 backbone denoising，不需完整生成影片。官方在 Franka 靈巧手與 Trossen 夾爪兩種雙臂平台測試；適合比較「ACT＋DINOv3」與「影片預訓練＋action expert」在少量折箱資料下的差異。尚未見官方程式或資料下載。
+
 ## 架構問題對照
 
 | 問題 | 優先參考 |
