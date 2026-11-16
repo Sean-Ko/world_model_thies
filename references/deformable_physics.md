@@ -17,6 +17,10 @@
 - [Single-View RGB-D Force–Deformation Estimation](https://arxiv.org/abs/2611.15650)：Franka 以單一腕部 RGB-D 相機、內部力估計與接觸前後點雲估計被壓物體的凹陷體積，並展示重複壓入後的累積永久形變定位。可直接改成 UR 腕部相機＋腕 F/T／TSF-85，建立紙箱「力—凹陷體積—殘留形變」資料；樣本量很小且模型 R² 僅 0.440，適合作量測流程參考，不宜直接拿其 MLP 當控制模型。
 - [Alloy](https://arxiv.org/abs/2611.16312)（[開源程式](https://github.com/argonrobotics-ai/alloy)）：在同一 scene 與 control step 中耦合剛體機器人、cloth、soft body、液體與顆粒，支援平行 worlds、CPU 與 NVIDIA GPU。可先用 VBD cloth／soft-body 加上折線區材料差異做紙箱原型；但它不是 Isaac Lab extension，UR、感測器、碰撞與 domain randomization 需另建，且目前是 API 可能變動的 0.x 版本。
 
+## 2026-11-16 實質更新
+
+- [Alloy 0.1.4](https://github.com/argonrobotics-ai/alloy/commit/7c3a369e048ac50d1b7f8c4146da7c0e55772ca8)（版本變更紀錄標示 2026-11-14；GitHub 提交為 2026-11-15）：新增 Pillow 基礎依賴並升級內附 Newton 1.8.0。對紙箱實驗最重要的是：機器人或運動治具旁的箱體不再長時間微幅抖動；多 world 的機器人、地板與焊接物件能正確使用各自起始位姿；cloth resolution 文件與錯誤警告更準確；SDF／mesh 與液體、砂粒共存時不再配置無用的大量 soft-contact 空間。這些修正提升紙箱堆疊、布／軟體原型與平行 domain-randomization 的可信度，但仍未提供瓦楞紙板的彈塑性損傷模型，需自行建立折線剛性、永久變形與剛性衰減。
+
 ## 2. Isaac 中建議的參數化
 
 紙箱不應只用單一線彈性參數。至少保留：
