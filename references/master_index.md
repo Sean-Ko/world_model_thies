@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-14。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-16。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -70,7 +70,7 @@
 | 61 | 2026 | [SALA](https://arxiv.org/abs/2611.17110) | semantic latent action | 論文；未見官方程式 | 以語言語意對齊人類與機器人 latent action，可利用未配對折箱影片 |
 | 62 | 2026 | [FLUX-mimic / Video-Action Models for Industrial Manipulation](https://arxiv.org/abs/2611.15974) · [專案頁](https://www.mimicrobotics.com/blog/video-action-models-for-data-efficient-industrial-manipulation) | video-action model | 論文／專案頁；未見程式與資料 | 兩種雙臂平台驗證；少量 action demonstrations 結合 video pretraining |
 | 63 | 2026 | [Single-View RGB-D Force–Deformation Estimation](https://arxiv.org/abs/2611.15650) | 彈塑性形變估計 | 論文；未見程式 | 單腕 RGB-D＋內部力估計量測永久凹陷，可直接借用紙箱壓入標定流程 |
-| 64 | 2026 | [Alloy](https://arxiv.org/abs/2611.16312) · [程式](https://github.com/argonrobotics-ai/alloy) | 多材料物理模擬 | 可安裝的早期 0.x 開源版本 | 同場景耦合剛體、布料、軟體與機器人，可作 Isaac 以外的紙箱形變原型平台 |
+| 64 | 2026 | [Alloy](https://arxiv.org/abs/2611.16312) · [程式](https://github.com/argonrobotics-ai/alloy) · [0.1.4 更新](https://github.com/argonrobotics-ai/alloy/commit/7c3a369e048ac50d1b7f8c4146da7c0e55772ca8) | 多材料物理模擬 | 可安裝的 0.1.4 開源版本 | 修正機器人場景物件抖動、多 world 位姿與混合軟體接觸記憶體；適合作紙箱形變與堆疊原型 |
 | 65 | 2026 | [Direct-Ink-Writing Thin-Film FSR](https://arxiv.org/abs/2611.16250) | 薄膜壓阻感測 | 論文；未見程式／資料 | 提供非線性、遲滯、漂移、循環耐久參數，直接改善 TSF-85 校正與模擬 |
 
 ## 注意
