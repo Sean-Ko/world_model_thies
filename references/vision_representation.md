@@ -11,6 +11,11 @@
 - [Gemini Robotics 2](https://deepmind.google/models/gemini-robotics/)：展示多 embodiment 與多機協作能力，但因閉源，只能作能力上限參考。
 - [Cosmos](https://arxiv.org/abs/2501.03575)：適合資料生成與 domain randomization，不應代替低階 action policy。
 
+## 2026-11-17 新增
+
+- [Pre-Trained Visual Representations for Contact-Rich Insertion](https://arxiv.org/abs/2611.17631)：在兩個相近的插入任務中比較 DINOv2、SAM-2、Theia 等視覺基礎表徵與顯式接觸中心表徵，並控制遮擋與物理公差；最佳表徵會隨任務改變，但空間與接觸資訊有獨立價值。對目前實驗的結論是：不要只做「DINOv3 vs 原始 RGB」，應加入 DINOv3＋接觸熱圖／TSF-85 token 的消融。目前未見官方程式。
+- [Cross-View Consistency](https://arxiv.org/abs/2611.17751)：七個 LIBERO 任務的 state replay 顯示，外觀是否跨相機完全一致影響較小，但刻意讓幾何反一致會使成功率下降 3.30 個百分點，而且腕部視角幾何尤其重要。可在 Isaac 以完全相同軌跡重渲染外部／腕部相機，分別測試顏色、材質、遮擋與相機幾何；作者列出的[程式連結](https://github.com/PKUJZX/xview-consistency-augmentation)目前為 404，不能視為已開源。
+
 ## 單相機 DINOv3 實驗
 
 1. 固定相機內外參與曝光，先建立 RGB、robot state、action、成功標籤。
