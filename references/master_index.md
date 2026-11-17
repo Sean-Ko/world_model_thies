@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-16。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-17。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -72,6 +72,12 @@
 | 63 | 2026 | [Single-View RGB-D Force–Deformation Estimation](https://arxiv.org/abs/2611.15650) | 彈塑性形變估計 | 論文；未見程式 | 單腕 RGB-D＋內部力估計量測永久凹陷，可直接借用紙箱壓入標定流程 |
 | 64 | 2026 | [Alloy](https://arxiv.org/abs/2611.16312) · [程式](https://github.com/argonrobotics-ai/alloy) · [0.1.4 更新](https://github.com/argonrobotics-ai/alloy/commit/7c3a369e048ac50d1b7f8c4146da7c0e55772ca8) | 多材料物理模擬 | 可安裝的 0.1.4 開源版本 | 修正機器人場景物件抖動、多 world 位姿與混合軟體接觸記憶體；適合作紙箱形變與堆疊原型 |
 | 65 | 2026 | [Direct-Ink-Writing Thin-Film FSR](https://arxiv.org/abs/2611.16250) | 薄膜壓阻感測 | 論文；未見程式／資料 | 提供非線性、遲滯、漂移、循環耐久參數，直接改善 TSF-85 校正與模擬 |
+
+| 66 | 2026 | [Objectives as Policies](https://arxiv.org/abs/2611.18298) · [程式](https://github.com/ZihaoLu001/OaP) · [專案頁](https://zihaolu001.github.io/oap-project/) | VLM objective program／MPC | 程式框架公開；需自備場景、標定與機器人介面 | 把折箱拆成可編輯的分段成本與完成條件，再以數位雙生回饋修正；雙 UR 需另接控制與安全層 |
+| 67 | 2026 | [On the Utility of Pre-Trained Visual Representations for Contact-Rich Insertion](https://arxiv.org/abs/2611.17631) | 視覺表徵／接觸操作 | 論文；未見官方程式 | 直接提醒 DINOv3 類特徵不一定在每個接觸任務勝出；應和接觸中心表徵及 TSF-85 融合做受控消融 |
+| 68 | 2026 | [TouchTwin](https://arxiv.org/abs/2611.17619) · [專案頁](https://touchtwin.github.io/) | 觸覺數位雙生／資料生成 | 論文／專案頁；未核實到公開程式或資料 | 用頭戴＋腕部 RGB-D 與 880-taxel 觸覺重建接觸力，再在 MuJoCo 擴增；可改成 TSF-85＋雙視角的紙箱接觸資料引擎 |
+| 69 | 2026 | [LASR: A Metric for Action-Grounded Latents](https://arxiv.org/abs/2611.17775) | latent action 評估 | 論文；未見官方程式 | 離線檢查 LaWAM／GAWM latent 是否真的包含動作資訊，而不是只記狀態、任務或進度捷徑 |
+| 70 | 2026 | [Cross-View Consistency for Multi-View Appearance Augmentation](https://arxiv.org/abs/2611.17751) · [作者列出的程式連結](https://github.com/PKUJZX/xview-consistency-augmentation) | 多相機／資料擴增 | 論文；程式連結目前 404 | 外部與腕部相機可放寬外觀一致性，但必須保護幾何與跨視角空間對應；可直接設計 Isaac replay 消融 |
 
 ## 注意
 
