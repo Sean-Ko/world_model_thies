@@ -24,6 +24,10 @@
 
 - [Direct-Ink-Writing of Soft Thin Film Force-Sensitive Resistors](https://arxiv.org/abs/2611.16250)：比較 1／2／4／6 層 Velostat 與印刷碳薄膜感測元件。量測顯示 force–voltage 關係高度非線性、低力區最敏感，面積式遲滯約 3.90%–7.47%，5 分鐘漂移約 1.9%–7.3%；多層不一定單調改善。對 TSF-85 的直接用途是校正時採分段或非線性曲線，另外記錄 loading／unloading 方向、時間漂移與循環老化，並在模擬／訓練中 randomize gain、offset、hysteresis 與 drift，而不是只做一次線性換算。
 
+## 2026-11-17 新增
+
+- [TouchTwin](https://arxiv.org/abs/2611.17619)（[專案頁](https://touchtwin.github.io/)）：用頭戴與腕部 RGB-D、880-taxel 觸覺手套，把人類示範重建成 MuJoCo 接觸，再擾動抓法、速度、力、質量與摩擦生成帶接觸／力標籤的資料。觸覺 grounding 讓模擬握力由單純姿態模仿的 0.31 倍改善到實測的 0.99 倍，接觸漏檢由 32% 降到 13%。對 TSF-85 的價值是建立「實測壓力校正模擬接觸，再做參數擴增」的資料管線；目前未核實到官方程式或資料下載，而且論文實驗仍以模擬手部與 mug task 為主，不能直接視為雙 UR 實機結果。
+
 ## TSF-85 建議資料格式
 
 每一控制週期至少記錄：
