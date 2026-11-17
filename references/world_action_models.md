@@ -24,6 +24,10 @@
 - [SALA](https://arxiv.org/abs/2611.17110)：不用成對的人類／機器人資料，而是利用動作文字描述的語意相似度，將人類 latent action 拉向相對應的 robot latent，再以 robot action reconstruction 固定控制意義。可用人類折箱影片補足雙 UR 示範不足，但文字標註必須細到「翻左板、壓折線、保持、換手」等原子動作；目前未見官方程式。
 - [FLUX-mimic](https://arxiv.org/abs/2611.15974)（[專案頁](https://www.mimicrobotics.com/blog/video-action-models-for-data-efficient-industrial-manipulation)）：預訓練影片 backbone 與 action expert 做 joint video-action flow matching，推論時只做一次 backbone denoising，不需完整生成影片。官方在 Franka 靈巧手與 Trossen 夾爪兩種雙臂平台測試；適合比較「ACT＋DINOv3」與「影片預訓練＋action expert」在少量折箱資料下的差異。尚未見官方程式或資料下載。
 
+## 2026-11-17 新增
+
+- [LASR](https://arxiv.org/abs/2611.17775)：不是新 policy，而是檢查 latent 是否真的「含動作」的離線量尺。它用同一 predictor、held-out episodes、正負控制，比較 latent 對真實 action／物理狀態變化的額外預測支持；可用來審核 LaWAM、GAWM-like 與 DINOv3 adapter，避免把任務 ID、時間進度或當前狀態誤當 action grounding。目前未見官方程式，需依論文自行實作。
+
 ## 架構問題對照
 
 | 問題 | 優先參考 |
