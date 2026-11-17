@@ -23,6 +23,10 @@
 
 - [Is Your Robot's Memory Just a Clock?](https://arxiv.org/abs/2611.14488)（[可執行程式與權重](https://github.com/bennidict23/memory-clock)）：指出時間取樣 memory 會把暫停、腕部抖動或空抓等 null events 當成進度，造成提早結束。事件索引不需重訓即可回復一半以上損失。雙 UR 折箱應用上，memory index 應由「接觸建立、折角越過門檻、換手完成、壓力穩定」等事件推進，而不是純時間步；可在 Isaac 先注入 pause、fidget、滑移與保護停機測試。
 
+## 2026-11-17 新增
+
+- [Objectives as Policies](https://arxiv.org/abs/2611.18298)（[程式](https://github.com/ZihaoLu001/OaP)、[專案頁](https://zihaolu001.github.io/oap-project/)）：VLM 產生可編輯的分段 cost program、完成條件與 terminal cost，再由 physics-based MPPI 在數位雙生中執行及回饋修正。官方程式包含 objective、twin、MPC 與 pipeline，但要自行提供場景 mesh、觀測、標定、grounded anchors 與 robot assets；現成 adapter 是 Flexiv Rizon4／GN01，不是雙 UR。可把「撐板、翻板、沿折線壓、保持、換手」寫成可檢查 stages，但雙臂同步、inter-arm collision、附著紙箱與力／TSF-85 安全門檻仍要另外實作。
+
 ## 雙 UR 的必要工程檢查
 
 - 兩臺控制器時鐘同步、相機與觸覺時間戳對齊。
