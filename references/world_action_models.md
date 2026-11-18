@@ -28,6 +28,10 @@
 
 - [LASR](https://arxiv.org/abs/2611.17775)：不是新 policy，而是檢查 latent 是否真的「含動作」的離線量尺。它用同一 predictor、held-out episodes、正負控制，比較 latent 對真實 action／物理狀態變化的額外預測支持；可用來審核 LaWAM、GAWM-like 與 DINOv3 adapter，避免把任務 ID、時間進度或當前狀態誤當 action grounding。目前未見官方程式，需依論文自行實作。
 
+## 2026-11-18 新增
+
+- [ThinkWAM](https://arxiv.org/abs/2611.21258)（[程式](https://github.com/HaoyunT/Thinkwam)、[權重](https://huggingface.co/Adrain11/ThinkWAM)）：先用同一 ActionDiT 提出完整 action chunk，再以該 proposal 修正近／中／遠 future latents，第二次通過 action head 產生真正執行的 chunk。官方已提供 LIBERO、RoboTwin 2.0、RoboCasa24 的資料介面、五組訓練 recipe、評估腳本與三個推論 checkpoint；完整 paper recipe 約需四張 A100 80GB。對雙 UR 折箱最實際的做法是保留 proposal–rethink–refine 結構，但縮小 backbone，觀察第二次 action 是否降低折線偏差、碰撞或過壓，而不是直接重做全量模型。
+
 ## 架構問題對照
 
 | 問題 | 優先參考 |
