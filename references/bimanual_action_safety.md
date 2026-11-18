@@ -27,6 +27,11 @@
 
 - [Objectives as Policies](https://arxiv.org/abs/2611.18298)（[程式](https://github.com/ZihaoLu001/OaP)、[專案頁](https://zihaolu001.github.io/oap-project/)）：VLM 產生可編輯的分段 cost program、完成條件與 terminal cost，再由 physics-based MPPI 在數位雙生中執行及回饋修正。官方程式包含 objective、twin、MPC 與 pipeline，但要自行提供場景 mesh、觀測、標定、grounded anchors 與 robot assets；現成 adapter 是 Flexiv Rizon4／GN01，不是雙 UR。可把「撐板、翻板、沿折線壓、保持、換手」寫成可檢查 stages，但雙臂同步、inter-arm collision、附著紙箱與力／TSF-85 安全門檻仍要另外實作。
 
+## 2026-11-18 新增
+
+- [ForceHarness](https://arxiv.org/abs/2611.21099)（[程式](https://github.com/showlab/ForceHarness)、[資料](https://huggingface.co/datasets/Jack97/ForceHarness-Data)）：把高階模型無法即時處理的接觸控制下放成 12 種自終止 force primitives，並把 force trace 轉為質量、摩擦、剛度、接觸高度等帶不確定度的物理量。官方已公開 Isaac Lab ForceBench、MuJoCo HiddenPhys、1,423 筆雙相機／proprioception／原始腕力／控制動作資料與可執行範例。雙 UR 折箱可先借用 primitive 層處理「接觸即停、定力壓折、阻力下降停止、保持等待」，TSF-85 則作局部壓力／滑移補充；它不是 action model 的替代品，而是更快的接觸安全層。
+- [AsymEEF](https://arxiv.org/abs/2611.20557)（[專案頁](https://asymeef.vercel.app/)）：利用 kinematic teacher、少量真實 X-Calib anchors、morphology-agnostic latent 與 morphology-conditioned decoder，把一小批雙臂示範轉成二指／三指／五指等不對稱末端執行器的可執行資料，再以 replay filtering 去除無效軌跡。對「一臂操作、一臂承載」的非對稱角色及不同夾爪配置有直接價值；目前網站仍標示 paper/code 將隨 public release 加入，不能直接執行。
+
 ## 雙 UR 的必要工程檢查
 
 - 兩臺控制器時鐘同步、相機與觸覺時間戳對齊。
