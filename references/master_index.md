@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-17。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-18。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -78,6 +78,12 @@
 | 68 | 2026 | [TouchTwin](https://arxiv.org/abs/2611.17619) · [專案頁](https://touchtwin.github.io/) | 觸覺數位雙生／資料生成 | 論文／專案頁；未核實到公開程式或資料 | 用頭戴＋腕部 RGB-D 與 880-taxel 觸覺重建接觸力，再在 MuJoCo 擴增；可改成 TSF-85＋雙視角的紙箱接觸資料引擎 |
 | 69 | 2026 | [LASR: A Metric for Action-Grounded Latents](https://arxiv.org/abs/2611.17775) | latent action 評估 | 論文；未見官方程式 | 離線檢查 LaWAM／GAWM latent 是否真的包含動作資訊，而不是只記狀態、任務或進度捷徑 |
 | 70 | 2026 | [Cross-View Consistency for Multi-View Appearance Augmentation](https://arxiv.org/abs/2611.17751) · [作者列出的程式連結](https://github.com/PKUJZX/xview-consistency-augmentation) | 多相機／資料擴增 | 論文；程式連結目前 404 | 外部與腕部相機可放寬外觀一致性，但必須保護幾何與跨視角空間對應；可直接設計 Isaac replay 消融 |
+
+| 71 | 2026 | [ThinkWAM](https://arxiv.org/abs/2611.21258) · [程式](https://github.com/HaoyunT/Thinkwam) · [權重](https://huggingface.co/Adrain11/ThinkWAM) | latent WAM／action refinement | 訓練、評估、設定與權重公開 | 先提出完整 action chunk，再用該 action 修正多時間尺度 future latents，第二次解碼執行；可直接作 GAWM／LaWAM 強比較組 |
+| 72 | 2026 | [ForceHarness](https://arxiv.org/abs/2611.21099) · [程式](https://github.com/showlab/ForceHarness) · [資料](https://huggingface.co/datasets/Jack97/ForceHarness-Data) | 力控制／接觸 primitive | 程式、Isaac Lab／MuJoCo benchmark 與資料公開 | 將腕力或關節力矩轉成自終止力控制 primitive 與物理量；可作 TSF-85／UR 力覺之外層安全與接觸控制 |
+| 73 | 2026 | [WiTac](https://arxiv.org/abs/2611.21057) · [專案頁](https://wrist-informed-tactile-representations.github.io/) | DINOv3／腕部視覺／觸覺融合 | 論文與專案頁；未見模型、訓練碼或資料下載 | 凍結 DINOv3，讓 tactile tokens 查詢雙腕 patch features；最直接對應腕部相機＋TSF-85 的融合設計 |
+| 74 | 2026 | [TaF-Foundation](https://arxiv.org/abs/2611.20718) · [專案頁](https://mrjiangjm.github.io/TaF-Foundation/) | 跨感測器觸覺表徵 | 論文／專案頁；資料標示錄取後公開 | 用 6D wrench 統一 24 種觸覺感測器；可用少量 TSF-85＋F/T 配對資料做新感測器適配 |
+| 75 | 2026 | [AsymEEF](https://arxiv.org/abs/2611.20557) · [專案頁](https://asymeef.vercel.app/) | 雙臂跨末端執行器學習 | 論文／專案頁；code 尚待公開 | 將不同雙臂末端執行器映射到 morphology-agnostic latent，可用於操作臂／承載臂角色不對稱與不同夾爪配置 |
 
 ## 注意
 
