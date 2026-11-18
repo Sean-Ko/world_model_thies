@@ -28,6 +28,11 @@
 
 - [TouchTwin](https://arxiv.org/abs/2611.17619)（[專案頁](https://touchtwin.github.io/)）：用頭戴與腕部 RGB-D、880-taxel 觸覺手套，把人類示範重建成 MuJoCo 接觸，再擾動抓法、速度、力、質量與摩擦生成帶接觸／力標籤的資料。觸覺 grounding 讓模擬握力由單純姿態模仿的 0.31 倍改善到實測的 0.99 倍，接觸漏檢由 32% 降到 13%。對 TSF-85 的價值是建立「實測壓力校正模擬接觸，再做參數擴增」的資料管線；目前未核實到官方程式或資料下載，而且論文實驗仍以模擬手部與 mug task 為主，不能直接視為雙 UR 實機結果。
 
+## 2026-11-18 新增
+
+- [WiTac](https://arxiv.org/abs/2611.21057)（[專案頁](https://wrist-informed-tactile-representations.github.io/)）：不是把腕部影像與觸覺各自編碼後才交給 policy，而是先讓 tactile history tokens 查詢兩個腕部相機的 DINOv3 patch features，再把形成的 contact tokens 注入 action expert。DINOv3 保持凍結，融合層以接觸重建、遮蔽腕部特徵恢復及 action-conditioned future wrench change 預訓練。這是目前最直接的「DINOv3＋腕部相機＋觸覺」架構參考；移植 TSF-85 時需把十指 token 改成左右夾爪的壓力區塊／接觸中心／滑移 token。目前未見公開模型、訓練碼或資料下載。
+- [TaF-Foundation](https://arxiv.org/abs/2611.20718)（[專案頁](https://mrjiangjm.github.io/TaF-Foundation/)）：以同步 6D force/torque 作共同物理標準，把 24 種、四類觸覺感測器映射到共享表徵；感測器之間不需要直接成對，只要各自和同一 wrench 空間配對。對 TSF-85 最有價值的是以少量「薄膜壓力矩陣＋腕部 F/T」資料適配 sensor-specific adapter，再把 tactile tokens 接 ACT／GAWM-like decoder。資料頁明確標示要等論文錄取才公開，目前不能直接重跑。
+
 ## TSF-85 建議資料格式
 
 每一控制週期至少記錄：
