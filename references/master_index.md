@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-18。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-20。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -84,6 +84,12 @@
 | 73 | 2026 | [WiTac](https://arxiv.org/abs/2611.21057) · [專案頁](https://wrist-informed-tactile-representations.github.io/) | DINOv3／腕部視覺／觸覺融合 | 論文與專案頁；未見模型、訓練碼或資料下載 | 凍結 DINOv3，讓 tactile tokens 查詢雙腕 patch features；最直接對應腕部相機＋TSF-85 的融合設計 |
 | 74 | 2026 | [TaF-Foundation](https://arxiv.org/abs/2611.20718) · [專案頁](https://mrjiangjm.github.io/TaF-Foundation/) | 跨感測器觸覺表徵 | 論文／專案頁；資料標示錄取後公開 | 用 6D wrench 統一 24 種觸覺感測器；可用少量 TSF-85＋F/T 配對資料做新感測器適配 |
 | 75 | 2026 | [AsymEEF](https://arxiv.org/abs/2611.20557) · [專案頁](https://asymeef.vercel.app/) | 雙臂跨末端執行器學習 | 論文／專案頁；code 尚待公開 | 將不同雙臂末端執行器映射到 morphology-agnostic latent，可用於操作臂／承載臂角色不對稱與不同夾爪配置 |
+
+| 76 | 2026 | [Phoenix](https://arxiv.org/abs/2611.24938) · [程式](https://github.com/Anyverse-Dynamics/Phoenix-MWA) · [模型](https://huggingface.co/AnyverseDynamics) | DINOv3／world-action model | 程式與權重公開；完整資料資源不齊 | 以幾何與時序教師強化 DINOv3，再聯合預測場景 latent 與 action；RoboTwin 2.0 C2R 與多腕部視角直接相關 |
+| 77 | 2026 | [DiWALI](https://arxiv.org/abs/2611.24836) · [專案頁](https://diwali.cs.uni-freiburg.de/) | latent action／world model | 官方稱程式與資料已公開；本次未能直接核驗檔案 | 從無 action 的人類折箱影片推 latent action，再以少量 robot play decoder 映射到 UR 指令 |
+| 78 | 2026 | [LaST1.0](https://arxiv.org/abs/2611.23974) | latent WAM／腕部視角 | 論文；未見官方程式與權重 | 以未來腕部視角產生控制導向、幾何感知 latent，避免把容量浪費在與折箱無關的外觀重建 |
+| 79 | 2026 | [CoRA-VTLA](https://arxiv.org/abs/2611.23963) · [專案頁](https://cora-vtla.github.io/) | 觸覺後訓練／接觸記憶 | 論文／專案頁；未見程式 | 用近期 action–contact response memory 與接觸導向 gaze，適合 TSF-85 壓折、退讓與卡住恢復 |
+| 80 | 2026 | [3DTouch](https://arxiv.org/abs/2611.23961) | 3D 視觸覺／VLA | 論文；未見程式與資料 | 在 UR7e 上把 RGB-D 點、taxel 位置與力向量統一到 base frame，直接支援遮擋下的接觸定位與幾何對齊 |
 
 ## 注意
 
