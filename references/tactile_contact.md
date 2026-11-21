@@ -60,3 +60,8 @@
 
 - [CoRA-VTLA](https://arxiv.org/abs/2611.23963)（[專案頁](https://cora-vtla.github.io/)）：不用只看單幀觸覺，而是以可查詢的 action–response memory 取回最近接觸反應，再用接觸投影監督視覺注意力集中到指尖／接觸區。移植 TSF-85 時可保存最近 0.8 秒左右的「動作、壓力變化、接觸中心、滑移事件」，並將壓力中心投影到腕部或外部影像 patch；要自行完成相機—感測器標定。官方目前僅有論文與專案頁，未見程式。
 - [3DTouch](https://arxiv.org/abs/2611.23961)：將 RGB-D 點雲、五指 taxel 的三維位置與力向量全部轉到 robot base frame，再顯式建立手—物與物—物幾何關係。它直接在 UR7e＋XHand 的五項真實接觸任務驗證，與目前 UR 平台最接近。若改用 TSF-85，可把每個壓力 cell 的位置與法向力標定到夾爪座標，再轉入 UR base frame；需要 RGB-D、手眼標定、TSF-85 幾何／力值校正與物件姿態估計。尚未見官方程式或資料。
+
+## 2026-11-21 新增
+
+- [TacInno](https://arxiv.org/abs/2611.26405)（[程式](https://github.com/LisavilaLee/TacInno)、[專案頁](https://tacinno.github.io/)）：將未來觸覺變化扣除視覺與已執行動作可預測的部分，把剩下的滑移、卡住等「tactile innovation」離散化成只在訓練期使用的輔助目標。官方已公開 UniVTAC／Isaac Sim 評估、100 demonstrations／task、資料轉換、tokenizer 與 policy 訓練、checkpoints 及 Franka 實機介面；移植 TSF-85 需把 Xense indentation／marker features 換成壓力矩陣、接觸中心、梯度與滑移候選。
+- [TipDex-VTLA](https://arxiv.org/abs/2611.25683)：VASE 估計照明擾動下的視覺可靠度，TACE 比較預測與實測觸覺，只在需要時對尚未執行的 action 做有界修正。適合紙箱遮擋、反光、箱板突然滑移或卡住時的低風險 action refinement；論文稱程式與資料將公開，目前不能直接重跑。
