@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-20。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-21。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -96,3 +96,9 @@
 - 「部分公開」不表示能在雙 UR 上直接跑，通常仍需自行完成資料轉換、action space、相機標定與安全控制。
 - Gemini Robotics 2 是官方產品／研究公告，沒有足以完整重現訓練的公開程式與權重。
 - GAWM 目前可下載模型並跑官方 benchmark 評估，但完整訓練與微調仍未釋出；詳見 [GAWM 狀態](../tracking/gawm_status.md)。
+
+| 81 | 2026 | [TacInno](https://arxiv.org/abs/2611.26405) · [程式](https://github.com/LisavilaLee/TacInno) · [專案頁](https://tacinno.github.io/) | 視觸覺 VLA／接觸動態 | 訓練、評估、資料、設定與權重公開 | 把視覺與已執行動作可解釋的觸覺變化扣除，只監督滑移、卡住等真正新增的接觸資訊；可移植到 TSF-85＋雙視角折箱 |
+| 82 | 2026 | [TipDex-VTLA](https://arxiv.org/abs/2611.25683) | 觸覺 action refinement | 論文；程式／資料僅承諾稍後公開 | 估計視覺可靠度並以預測—實測觸覺差異觸發有界修正，可作紙箱遮擋、滑移、過壓時的 action chunk 修正層 |
+| 83 | 2026 | [CauSyncVLA](https://arxiv.org/abs/2611.25667) | 非同步控制／latent world model | 論文；未見官方程式 | 從延遲影像、已執行狀態與動作因果推估當前記憶，再修正尚未執行的 action horizon；適合雙臂與多感測器不同頻率 |
+| 84 | 2026 | [O²LaF](https://arxiv.org/abs/2611.26617) · [專案頁](https://showlab.github.io/o2laf/) · [預告倉庫](https://github.com/showlab/O2LaF) | 自監督 latent action | 倉庫僅 README；程式與權重仍 Coming soon | 同一 video DiT 以兩個 LoRA 分別作 inverse／forward dynamics，從無 action 標籤折箱影片抽取可轉移 latent action |
+| 85 | 2026 | [PhysVAM](https://arxiv.org/abs/2611.26105) · [專案頁](https://metarobo.github.io/physvam.github.io/) | future-value action model | 論文／專案頁；未見可下載程式、資料或模型 | 不重建未來像素，改預測多時間尺度任務進度；可用成功／失敗折箱軌跡訓練 action refinement 與失敗預警 |
