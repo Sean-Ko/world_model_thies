@@ -52,3 +52,8 @@
 - 不同紙厚、含水率、預折痕深度與回彈係數下的泛化
 
 完整清單見 [總索引](master_index.md)。
+
+## 2026-11-21 新增
+
+- [CauSyncVLA](https://arxiv.org/abs/2611.25667)：把非同步相機、感測與 action execution 視為因果同步問題；latent world model 先推估當前狀態，再只改動尚未執行的 action window。雙 UR 可共用一個 causal memory，但仍需獨立的 inter-arm collision、UR 安全限制與 TSF-85 過壓門檻；目前沒有可直接套用的官方程式。
+- [TipDex-VTLA](https://arxiv.org/abs/2611.25683)：以視覺可靠度決定是否信任影像，並用觸覺 prediction error 觸發 bounded correction。它適合作 learned safety/refinement 層，但不取代 cuRobo 幾何碰撞或力／壓力硬限制。
