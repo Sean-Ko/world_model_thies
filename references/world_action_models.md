@@ -61,3 +61,9 @@
 - [Phoenix](https://arxiv.org/abs/2611.24938)（[程式](https://github.com/Anyverse-Dynamics/Phoenix-MWA)、[模型](https://huggingface.co/AnyverseDynamics)）：以 VGGT 類幾何教師與 V-JEPA 時序教師蒸餾 DINOv3，CS-VAE 保留空間結構，再聯合預測未來 latent、外觀與 action。官方已公開多分支訓練碼、設定與預訓練權重，但完整 resources／原始資料不隨 clone 提供；論文全量訓練為 224 GPU，現階段應把 encoder／checkpoint 當比較組，不應重做預訓練。
 - [DiWALI](https://arxiv.org/abs/2611.24836)（[專案頁](https://diwali.cs.uni-freiburg.de/)）：逆動力模型由相鄰影像推 16D latent action，另用 robot play 學 latent-to-command decoder；diffusion policy 可從無 action 標籤的人類示範學技能，再在 learned world model 內用 RL 改善。可把人類折箱影片轉成 latent skill，但仍需雙 UR robot play 完成 embodiment grounding。官方論文稱程式與資料已在專案頁公開，本次無法直接檢查下載檔案。
 - [LaST1.0](https://arxiv.org/abs/2611.23974)：不重建完整未來畫面，而是從未來腕部視角取得幾何感知、控制導向 latent，並用輕量 patch embedder 與 LaST-Attention 建模跨模態時空關係。對雙臂折箱的直接價值是把監督集中在手臂—箱板接觸與局部幾何；目前未見官方程式或權重，先作設計參考。
+
+## 2026-11-21 新增
+
+- [O²LaF](https://arxiv.org/abs/2611.26617)（[專案頁](https://showlab.github.io/o2laf/)、[預告倉庫](https://github.com/showlab/O2LaF)）：讓同一預訓練 video DiT 以兩個 LoRA 分別成為 inverse dynamics 與 forward dynamics，從無 action 標籤影片學 32D latent action。可先用人類／機器折箱影片預訓練，再以少量雙 UR 資料學 latent-to-command decoder；但倉庫目前只有 README，程式與權重仍標示 Coming soon。
+- [CauSyncVLA](https://arxiv.org/abs/2611.25667)：以因果 latent world model 將延遲視覺 anchor、已執行 state/action history 推估成「現在」的 perceptual memory，再用 PFWS 修正尚未執行的 action horizon。對雙 UR 與相機／觸覺不同頻率最有價值；目前未見官方程式，需自行重現核心模組。
+- [PhysVAM](https://arxiv.org/abs/2611.26105)（[專案頁](https://metarobo.github.io/physvam.github.io/)）：不生成未來畫面，改預測 4、8、16、32 步後的任務價值並以 gated cross-attention 引導 32-step action chunk。折箱可把折線誤差、接觸穩定、箱體成形與過壓設成進度訊號；需要成功與失敗軌跡，目前未見可下載程式、資料或模型。
