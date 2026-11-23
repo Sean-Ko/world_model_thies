@@ -57,3 +57,7 @@
 
 - [CauSyncVLA](https://arxiv.org/abs/2611.25667)：把非同步相機、感測與 action execution 視為因果同步問題；latent world model 先推估當前狀態，再只改動尚未執行的 action window。雙 UR 可共用一個 causal memory，但仍需獨立的 inter-arm collision、UR 安全限制與 TSF-85 過壓門檻；目前沒有可直接套用的官方程式。
 - [TipDex-VTLA](https://arxiv.org/abs/2611.25683)：以視覺可靠度決定是否信任影像，並用觸覺 prediction error 觸發 bounded correction。它適合作 learned safety/refinement 層，但不取代 cuRobo 幾何碰撞或力／壓力硬限制。
+
+## 2026-11-23 實質更新
+
+- [Isaac Lab conveyor controller API](https://github.com/isaac-sim/IsaacLab/commit/5c40dd797baac01eb0dd3d0022eea6873db852d3)（提交日期 2026-11-22）：新增 `ConveyorCfg`／`Conveyor`，可對既有碰撞表面下達直線或曲線輸送速度，支援 batched commands、選定環境 reset 與 hard-reset rebinding；官方另附雙 world 搬運測試與使用指南。目前實作依賴 Newton MJWarp 的 conveyor force model，且 surface-gripper／Franka 完整範例仍在其他 PR。對折箱研究可先模擬「紙箱進料—定位停止—雙臂折疊—送出」與輸送速度擾動，但它不處理紙箱形變、抓取、碰撞安全或 TSF-85 接觸。
