@@ -43,7 +43,7 @@
 "42","2021","robomimic","https://arxiv.org/abs/2108.03298","imitation-learning","open","https://github.com/ARISE-Initiative/robomimic","","data schema and BC baseline"
 "43","2023","ACT / ALOHA","https://arxiv.org/abs/2304.13705","bimanual-action-chunking","open","https://github.com/tonyzhaozh/aloha","","simple strong bimanual baseline"
 "44","2023","Diffusion Policy","https://arxiv.org/abs/2303.04137","action-generation","open","https://github.com/real-stanford/diffusion_policy","","multimodal continuous trajectory baseline"
-"45","2026","Isaac Lab","https://github.com/isaac-sim/IsaacLab","simulation-platform","open","https://github.com/isaac-sim/IsaacLab","","dual UR simulation sensors and randomization"
+"45","2026","Isaac Lab","https://github.com/isaac-sim/IsaacLab","simulation-platform","open-conveyor-api","https://github.com/isaac-sim/IsaacLab","https://github.com/isaac-sim/IsaacLab/commit/5c40dd797baac01eb0dd3d0022eea6873db852d3","dual UR simulation sensors randomization and batched straight or curved conveyor staging"
 "46","2019","Feasible Region","https://arxiv.org/abs/1903.07999","contact-safety","paper-only","","","feasible contact force and stability constraints"
 "47","1994","Mixture Density Networks","https://www.microsoft.com/en-us/research/publication/mixture-density-networks/","action-decoder-foundation","paper-only","","","avoid averaging multiple valid actions"
 "48","2026","Gemini Robotics 2","https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/","general-vla","closed","","https://deepmind.google/models/gemini-robotics/","capability reference only"
