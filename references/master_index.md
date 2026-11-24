@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-23。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-24。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -102,3 +102,10 @@
 | 83 | 2026 | [CauSyncVLA](https://arxiv.org/abs/2611.25667) | 非同步控制／latent world model | 論文；未見官方程式 | 從延遲影像、已執行狀態與動作因果推估當前記憶，再修正尚未執行的 action horizon；適合雙臂與多感測器不同頻率 |
 | 84 | 2026 | [O²LaF](https://arxiv.org/abs/2611.26617) · [專案頁](https://showlab.github.io/o2laf/) · [預告倉庫](https://github.com/showlab/O2LaF) | 自監督 latent action | 倉庫僅 README；程式與權重仍 Coming soon | 同一 video DiT 以兩個 LoRA 分別作 inverse／forward dynamics，從無 action 標籤折箱影片抽取可轉移 latent action |
 | 85 | 2026 | [PhysVAM](https://arxiv.org/abs/2611.26105) · [專案頁](https://metarobo.github.io/physvam.github.io/) | future-value action model | 論文／專案頁；未見可下載程式、資料或模型 | 不重建未來像素，改預測多時間尺度任務進度；可用成功／失敗折箱軌跡訓練 action refinement 與失敗預警 |
+
+
+| 86 | 2026 | [ViewDreamer](https://arxiv.org/abs/2611.26981) · [專案頁](https://matchlab-imperial.github.io/ViewDreamer/) · [官方倉庫](https://github.com/MatchLab-Imperial/ViewDreamer) | 多視角 world model／WAM | 論文與專案頁；倉庫僅網站素材，未公開模型程式與權重 | 以可變數量、任意順序的共享 slots 融合腕部與外部相機；直接對應雙 UR 遮擋與換視角問題 |
+| 87 | 2026 | [LoCo-WAM](https://arxiv.org/abs/2611.26853) | WAM／test-time adaptation | 論文；未見官方程式或權重 | 每回合用新觀測更新 video expert 的 LoRA，讓短視窗累積長期折箱經驗；可記住先前折板與遮擋狀態 |
+| 88 | 2026 | [LS-MBPO](https://arxiv.org/abs/2611.27645) | latent world model／VLA RL | 論文；未見官方程式或權重 | 在 latent world model 中逐段修正 frozen VLA 的 action chunk；適合折箱長 chunk 的局部殘差修正與低成本 imagined training |
+| 89 | 2026 | [Skill-JEPA](https://arxiv.org/abs/2611.26825) · [程式](https://github.com/tcouso/Skill-JEPA) | latent skill／JEPA planner | 訓練、評估、設定、資料下載與重現腳本公開 | 將短動作序列編成 planner 可搜尋的 Gaussian latent skill；可把雙臂折箱 primitive 接到 MPPI／CEM，但需自行移植 UR action space |
+| 90 | 2026 | [RoboPRO](https://arxiv.org/abs/2611.26971) · [程式](https://github.com/robopro-bench/RoboPRO) · [資料](https://huggingface.co/datasets/RoboPRO/RoboPRO_data) · [專案頁](https://robopro-bench.github.io/RoboPRO/) | 雙臂安全／擾動 benchmark | 模擬、資料、設定、評估、基線權重與碰撞紀錄公開 | 80 個雙臂任務、16K 示範與兩種安全接觸指標；可移植其 clutter、相機擾動、attached-object 與 CuRobo 評估到雙 UR 折箱 |
