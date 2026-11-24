@@ -67,3 +67,11 @@
 - [O²LaF](https://arxiv.org/abs/2611.26617)（[專案頁](https://showlab.github.io/o2laf/)、[預告倉庫](https://github.com/showlab/O2LaF)）：讓同一預訓練 video DiT 以兩個 LoRA 分別成為 inverse dynamics 與 forward dynamics，從無 action 標籤影片學 32D latent action。可先用人類／機器折箱影片預訓練，再以少量雙 UR 資料學 latent-to-command decoder；但倉庫目前只有 README，程式與權重仍標示 Coming soon。
 - [CauSyncVLA](https://arxiv.org/abs/2611.25667)：以因果 latent world model 將延遲視覺 anchor、已執行 state/action history 推估成「現在」的 perceptual memory，再用 PFWS 修正尚未執行的 action horizon。對雙 UR 與相機／觸覺不同頻率最有價值；目前未見官方程式，需自行重現核心模組。
 - [PhysVAM](https://arxiv.org/abs/2611.26105)（[專案頁](https://metarobo.github.io/physvam.github.io/)）：不生成未來畫面，改預測 4、8、16、32 步後的任務價值並以 gated cross-attention 引導 32-step action chunk。折箱可把折線誤差、接觸穩定、箱體成形與過壓設成進度訊號；需要成功與失敗軌跡，目前未見可下載程式、資料或模型。
+
+
+## 2026-11-24 新增
+
+- [ViewDreamer](https://arxiv.org/abs/2611.26981)（[專案頁](https://matchlab-imperial.github.io/ViewDreamer/)、[官方倉庫](https://github.com/MatchLab-Imperial/ViewDreamer)）：每個相機保留單視角生成路徑，只透過共享 slots 交換跨視角資訊，因此可接受 1–4 個、順序與位置不同的相機。這最直接對應「雙腕部＋外部相機」在折箱遮擋下的融合；但官方所稱 code 倉庫目前只有專案網站素材，沒有訓練／推論程式或權重，不能直接重現。
+- [LoCo-WAM](https://arxiv.org/abs/2611.26853)：在每個 episode 內，利用策略執行後的新畫面更新 video expert 的低秩 adapter，結束後重設；短輸入視窗因此能攜帶更長的歷史。適合記住折板已翻起、曾發生滑移或視角已被遮住等狀態；目前只有論文，且實機上必須限制線上更新範圍，避免接觸階段漂移。
+- [LS-MBPO](https://arxiv.org/abs/2611.27645)：不生成完整影片，而是在 latent world model 裡以短 rollout 反覆修正 frozen VLA action chunk 的局部 subchunks，並用由後往前的課程降低長序列誤差。可把 ACT／GAWM 類 14D 雙臂 chunk 當 base，再學小幅 residual；目前未見官方程式或權重，先作 action-refinement 設計參考。
+- [Skill-JEPA](https://arxiv.org/abs/2611.26825)（[程式](https://github.com/tcouso/Skill-JEPA)）：用 state-conditioned VAE 將短 action sequence 編成標準 Gaussian latent skill，讓 world model 的訓練分布與 CEM／MPPI 等 planner 的取樣分布一致。官方已公開資料下載、Hydra 設定、訓練、評估、消融與作圖腳本；可先在 Push-T 驗證，再把 decoder 換成雙 UR 的同步 action chunk，但沒有現成 Isaac／UR 介面。
