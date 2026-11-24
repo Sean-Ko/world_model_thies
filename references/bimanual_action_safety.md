@@ -61,3 +61,8 @@
 ## 2026-11-23 實質更新
 
 - [Isaac Lab conveyor controller API](https://github.com/isaac-sim/IsaacLab/commit/5c40dd797baac01eb0dd3d0022eea6873db852d3)（提交日期 2026-11-22）：新增 `ConveyorCfg`／`Conveyor`，可對既有碰撞表面下達直線或曲線輸送速度，支援 batched commands、選定環境 reset 與 hard-reset rebinding；官方另附雙 world 搬運測試與使用指南。目前實作依賴 Newton MJWarp 的 conveyor force model，且 surface-gripper／Franka 完整範例仍在其他 PR。對折箱研究可先模擬「紙箱進料—定位停止—雙臂折疊—送出」與輸送速度擾動，但它不處理紙箱形變、抓取、碰撞安全或 TSF-85 接觸。
+
+
+## 2026-11-24 新增
+
+- [RoboPRO](https://arxiv.org/abs/2611.26971)（[程式](https://github.com/robopro-bench/RoboPRO)、[資料](https://huggingface.co/datasets/RoboPRO/RoboPRO_data)、[專案頁](https://robopro-bench.github.io/RoboPRO/)）：在修改版 RoboTwin 2.0／SAPIEN 上提供 80 個雙臂任務、16,000 筆示範、相機／語言／物件擾動、6–15 個障礙物密度，以及區分家具受力碰撞與物體位移碰撞的安全事件。官方公開安裝、資產下載、資料收集／LeRobot 轉換、π0／π0.5 評估、CuRobo 與 checkpoints。對雙 UR 折箱最值得借用的是 collision event logging、固定 seed 的乾淨／擁擠成對測試、attached-object 規劃與相機 blur／pixel-shift 壓力測試；它不含紙箱形變、TSF-85 或 UR7e 模型，需自行移植。
