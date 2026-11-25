@@ -75,3 +75,8 @@
 - [LoCo-WAM](https://arxiv.org/abs/2611.26853)：在每個 episode 內，利用策略執行後的新畫面更新 video expert 的低秩 adapter，結束後重設；短輸入視窗因此能攜帶更長的歷史。適合記住折板已翻起、曾發生滑移或視角已被遮住等狀態；目前只有論文，且實機上必須限制線上更新範圍，避免接觸階段漂移。
 - [LS-MBPO](https://arxiv.org/abs/2611.27645)：不生成完整影片，而是在 latent world model 裡以短 rollout 反覆修正 frozen VLA action chunk 的局部 subchunks，並用由後往前的課程降低長序列誤差。可把 ACT／GAWM 類 14D 雙臂 chunk 當 base，再學小幅 residual；目前未見官方程式或權重，先作 action-refinement 設計參考。
 - [Skill-JEPA](https://arxiv.org/abs/2611.26825)（[程式](https://github.com/tcouso/Skill-JEPA)）：用 state-conditioned VAE 將短 action sequence 編成標準 Gaussian latent skill，讓 world model 的訓練分布與 CEM／MPPI 等 planner 的取樣分布一致。官方已公開資料下載、Hydra 設定、訓練、評估、消融與作圖腳本；可先在 Push-T 驗證，再把 decoder 換成雙 UR 的同步 action chunk，但沒有現成 Isaac／UR 介面。
+
+## 2026-11-25 新增
+
+- [FlexWAM](https://arxiv.org/abs/2611.30024)（[程式](https://github.com/FlexWAM/FlexWAM)、[專案頁](https://flexwam.github.io/)）：以跨視角 attention、觀測條件式 router 與 counterfactual view-credit critic，動態選擇外部／左右腕部相機。官方已公開模型、資料介面、訓練與部署流程，但任務資料及完成權重未見明確下載；最適合先把 DINOv3 dense tokens 接入 router，測試遮擋、抓取、壓折階段的視角權重。
+- [MAWAM: Joint Imagination](https://arxiv.org/abs/2611.29501)（[程式](https://github.com/EmbodiedCity/MAWAM.code)、[模型](https://huggingface.co/EmbodiedCity/MAWAM)、[資料](https://huggingface.co/datasets/EmbodiedCity/MA-Bench)）：在同一 causal diffusion transformer 裡沿 agent 軸共同預測兩臺機器人的未來觀測與 action。七項 benchmark、700 組同步示範、訓練／推論／評估碼與權重已公開；可借用 agent mask、角色指令與同步 action layout，改成兩臺 UR 的撐板／翻板／壓折分工。
