@@ -66,3 +66,8 @@
 ## 2026-11-24 新增
 
 - [RoboPRO](https://arxiv.org/abs/2611.26971)（[程式](https://github.com/robopro-bench/RoboPRO)、[資料](https://huggingface.co/datasets/RoboPRO/RoboPRO_data)、[專案頁](https://robopro-bench.github.io/RoboPRO/)）：在修改版 RoboTwin 2.0／SAPIEN 上提供 80 個雙臂任務、16,000 筆示範、相機／語言／物件擾動、6–15 個障礙物密度，以及區分家具受力碰撞與物體位移碰撞的安全事件。官方公開安裝、資產下載、資料收集／LeRobot 轉換、π0／π0.5 評估、CuRobo 與 checkpoints。對雙 UR 折箱最值得借用的是 collision event logging、固定 seed 的乾淨／擁擠成對測試、attached-object 規劃與相機 blur／pixel-shift 壓力測試；它不含紙箱形變、TSF-85 或 UR7e 模型，需自行移植。
+
+## 2026-11-25 新增
+
+- [MAWAM: Joint Imagination](https://arxiv.org/abs/2611.29501)：資料明確涵蓋 asynchronous、partially synchronous 與 synchronous 雙機協作，且提供共同 tick、角色指令、agent mask 與 UR5 異構任務，可作雙 UR 時序協調基線；它不取代 inter-arm collision、attached carton 與力／壓力硬限制。
+- [Force2Act](https://arxiv.org/abs/2611.29208)：把高階 action chunk 與 15 Hz 接觸反應分離，適合壓折過程的負載變化；實機移植仍須由 UR 控制器負責速度、力矩、工作空間與保護停機，並把 TSF-85 峰值／滑移設成獨立門檻。
