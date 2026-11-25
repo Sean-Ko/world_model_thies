@@ -65,3 +65,8 @@
 
 - [TacInno](https://arxiv.org/abs/2611.26405)（[程式](https://github.com/LisavilaLee/TacInno)、[專案頁](https://tacinno.github.io/)）：將未來觸覺變化扣除視覺與已執行動作可預測的部分，把剩下的滑移、卡住等「tactile innovation」離散化成只在訓練期使用的輔助目標。官方已公開 UniVTAC／Isaac Sim 評估、100 demonstrations／task、資料轉換、tokenizer 與 policy 訓練、checkpoints 及 Franka 實機介面；移植 TSF-85 需把 Xense indentation／marker features 換成壓力矩陣、接觸中心、梯度與滑移候選。
 - [TipDex-VTLA](https://arxiv.org/abs/2611.25683)：VASE 估計照明擾動下的視覺可靠度，TACE 比較預測與實測觸覺，只在需要時對尚未執行的 action 做有界修正。適合紙箱遮擋、反光、箱板突然滑移或卡住時的低風險 action refinement；論文稱程式與資料將公開，目前不能直接重跑。
+
+## 2026-11-25 新增
+
+- [Tacinf](https://arxiv.org/abs/2611.29240)（[專案頁](https://tacinf.github.io/)）：把 Isaac Lab＋Taxim/FOTS 觸覺模擬、VTLA、Tacumi 手持採集與 Taco sim-to-real 評估連成共同資料契約。校正、資料、USD、訓練碼與多組權重分散但可下載；Tabero 統一倉庫／benchmark 頁仍有 Coming soon。TSF-85 移植重點是替換 Xense tactile adapter，保留 host-time 同步、壓力／力標籤、混合真實與模擬資料的管線。
+- [Force2Act](https://arxiv.org/abs/2611.29208)（[程式](https://github.com/MAGICLAB-NUS/Force2Act)、[模型](https://huggingface.co/NUSMAGIC/Force2Act-Sim)、[資料](https://huggingface.co/datasets/NUSMAGIC/Force2Act-Bench-Data)）：全域 flow policy 每個 action chunk 同時規劃姿態與相對 interaction force，再由七種 force experts 每控制週期調節接觸。官方已公開 Genesis benchmark、LeRobot demonstrations、設定、訓練、推論與模型；移植雙 UR 時可用腕部 F/T 作閉迴路、TSF-85 作局部壓力／滑移門檻，但需重做 UR hybrid force controller。
