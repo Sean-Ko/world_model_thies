@@ -80,3 +80,8 @@
 
 - [FlexWAM](https://arxiv.org/abs/2611.30024)（[程式](https://github.com/FlexWAM/FlexWAM)、[專案頁](https://flexwam.github.io/)）：以跨視角 attention、觀測條件式 router 與 counterfactual view-credit critic，動態選擇外部／左右腕部相機。官方已公開模型、資料介面、訓練與部署流程，但任務資料及完成權重未見明確下載；最適合先把 DINOv3 dense tokens 接入 router，測試遮擋、抓取、壓折階段的視角權重。
 - [MAWAM: Joint Imagination](https://arxiv.org/abs/2611.29501)（[程式](https://github.com/EmbodiedCity/MAWAM.code)、[模型](https://huggingface.co/EmbodiedCity/MAWAM)、[資料](https://huggingface.co/datasets/EmbodiedCity/MA-Bench)）：在同一 causal diffusion transformer 裡沿 agent 軸共同預測兩臺機器人的未來觀測與 action。七項 benchmark、700 組同步示範、訓練／推論／評估碼與權重已公開；可借用 agent mask、角色指令與同步 action layout，改成兩臺 UR 的撐板／翻板／壓折分工。
+
+## 2026-11-26 新增
+
+- [PreWAM](https://arxiv.org/abs/2611.31901)：先比較 future-prediction space，再以 pretrained DINO features 建立 Residual World Prediction，同時預測相對狀態變化與結果 future state；Temporal-Scale Prediction 另以時間距離區分短期動作與長期狀態演化。可直接設計 GAWM-like 消融：絕對 future tokens、current-relative residual、兩者並用。現階段未見官方程式、資料或權重。
+- [HiMoDex](https://arxiv.org/abs/2611.31782)（[專案頁](https://anonymous.4open.science/w/research-website-BAB4/)）：先用 119 萬個同步時間步把視覺、指尖觸覺、腕力矩與聲音學成分層 world-state embeddings，再凍結表徵並訓練共享的 action-generation／future-state transformer。對 TSF-85＋DINOv3 的啟發是先學感測器表徵再接 action head；但程式與資料目前仍只是承諾公開。
