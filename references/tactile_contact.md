@@ -70,3 +70,7 @@
 
 - [Tacinf](https://arxiv.org/abs/2611.29240)（[專案頁](https://tacinf.github.io/)）：把 Isaac Lab＋Taxim/FOTS 觸覺模擬、VTLA、Tacumi 手持採集與 Taco sim-to-real 評估連成共同資料契約。校正、資料、USD、訓練碼與多組權重分散但可下載；Tabero 統一倉庫／benchmark 頁仍有 Coming soon。TSF-85 移植重點是替換 Xense tactile adapter，保留 host-time 同步、壓力／力標籤、混合真實與模擬資料的管線。
 - [Force2Act](https://arxiv.org/abs/2611.29208)（[程式](https://github.com/MAGICLAB-NUS/Force2Act)、[模型](https://huggingface.co/NUSMAGIC/Force2Act-Sim)、[資料](https://huggingface.co/datasets/NUSMAGIC/Force2Act-Bench-Data)）：全域 flow policy 每個 action chunk 同時規劃姿態與相對 interaction force，再由七種 force experts 每控制週期調節接觸。官方已公開 Genesis benchmark、LeRobot demonstrations、設定、訓練、推論與模型；移植雙 UR 時可用腕部 F/T 作閉迴路、TSF-85 作局部壓力／滑移門檻，但需重做 UR hybrid force controller。
+
+## 2026-11-26 新增
+
+- [ViTacLab](https://arxiv.org/abs/2611.32476)（[程式](https://github.com/youlj109/ViTacLab)、[專案頁](https://youlj109.github.io/ViTacLab/)）：在 Isaac Sim 5.1／Isaac Lab 2.3.2 中，以 PhysX contact solver 為物理錨點，同時輸出稀疏接觸力格、密集力陣列與觸覺影像，並顯式處理法向剛度與切向 stick–slip。官方已公開模擬、校正、資料採集、downstream policy 與部分資產，但完整 paper tasks、shared-codebook VQ-VAE 預訓練與 checkpoints 不齊。TSF-85 最適合對應 dense force array；需重新量測 cell 幾何、靈敏度、遲滯與滑移標籤，不能直接套 Xense 校正。
