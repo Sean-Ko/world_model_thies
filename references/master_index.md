@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-25。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-26。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -115,3 +115,10 @@
 | 93 | 2026 | [HIVE-Bench](https://arxiv.org/abs/2611.30813) · [程式](https://github.com/KolaKivy/HIVE-Bench) · [資料／權重](https://huggingface.co/zhengtu666) | DINOv3／視覺表徵 benchmark | 程式、RoboTwin 資料與 checkpoints 公開 | 以同一 flow-matching action head 比較 20 種 encoder；證明 DINOv3 應保留 patch tokens，並可用 inverse-dynamics readout 先篩選視覺層 |
 | 94 | 2026 | [Tacinf](https://arxiv.org/abs/2611.29240) · [專案頁](https://tacinf.github.io/) | 觸覺基礎設施／VTLA | 多個資料集、校正、Isaac Lab 資產、訓練碼與權重已公開；Tabero 統一倉庫／benchmark 頁仍有 Coming soon | 提供模擬、手持採集、真機與混合訓練的共同資料契約；可把 Xense 介面換成 TSF-85 壓力矩陣與腕力矩 |
 | 95 | 2026 | [Force2Act](https://arxiv.org/abs/2611.29208) · [程式](https://github.com/MAGICLAB-NUS/Force2Act) · [模型](https://huggingface.co/NUSMAGIC/Force2Act-Sim) · [資料](https://huggingface.co/datasets/NUSMAGIC/Force2Act-Bench-Data) | 力覺 action policy／接觸控制 | 訓練、推論、Genesis benchmark、資料與模型公開 | 全域 flow policy 規劃姿態與力，15 Hz 反應式 force experts 維持接觸；可作壓折、沿折線滑動與插入式卡扣的接觸控制比較 |
+
+| 96 | 2026 | [Duo](https://arxiv.org/abs/2611.32108) | 雙臂 action decoder／flow policy | 論文；未見官方程式、資料或權重 | 每個時間步把左右臂拆成兩個 action tokens，再以 cross-arm attention 協調；可直接改造雙 UR flow/action head |
+| 97 | 2026 | [PreWAM](https://arxiv.org/abs/2611.31901) | DINO latent world-action model | 論文；未見官方程式、資料或權重 | 用 pretrained DINO 特徵同時預測相對變化與未來狀態，適合比較 GAWM 的絕對 future-token 監督 |
+| 98 | 2026 | [HiMoDex](https://arxiv.org/abs/2611.31782) · [專案頁](https://anonymous.4open.science/w/research-website-BAB4/) | 多模態雙臂 world-action model | 論文／匿名專案頁；程式與 119 萬步資料僅承諾公開 | 將視覺、觸覺、腕力矩與聲音先學成分層 world-state，再條件化雙臂 action 與 future-state predictor |
+| 99 | 2026 | [ViTacLab](https://arxiv.org/abs/2611.32476) · [程式](https://github.com/youlj109/ViTacLab) · [專案頁](https://youlj109.github.io/ViTacLab/) | Isaac Lab 視觸覺模擬／表徵 | 部分公開；模擬、校正與 downstream policy 可跑，完整資產、shared-codebook 預訓練與 checkpoints 缺少 | PhysX 錨定的稀疏力、密集力陣列與觸覺影像，可用來建立 TSF-85 force-array 模擬、滑移與跨感測器表徵 |
+| 100 | 2026 | [FabricBench](https://arxiv.org/abs/2611.31577) · [專案頁](https://fabricbench.github.io/) | 雙臂可變形物體／Newton benchmark | 論文與專案頁；模擬器、10K 資產、示範及評估碼仍 Coming soon | 無人工 attachment 的接觸式抓持、遮擋與長序列折疊測試；可借其初始形變、材質與外觀分離評估紙箱 |
+
