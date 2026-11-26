@@ -71,3 +71,7 @@
 
 - [MAWAM: Joint Imagination](https://arxiv.org/abs/2611.29501)：資料明確涵蓋 asynchronous、partially synchronous 與 synchronous 雙機協作，且提供共同 tick、角色指令、agent mask 與 UR5 異構任務，可作雙 UR 時序協調基線；它不取代 inter-arm collision、attached carton 與力／壓力硬限制。
 - [Force2Act](https://arxiv.org/abs/2611.29208)：把高階 action chunk 與 15 Hz 接觸反應分離，適合壓折過程的負載變化；實機移植仍須由 UR 控制器負責速度、力矩、工作空間與保護停機，並把 TSF-85 峰值／滑移設成獨立門檻。
+
+## 2026-11-26 新增
+
+- [Duo](https://arxiv.org/abs/2611.32108)：指出常見 flow policy 把左右臂合成單一 timestep token，只有時間位置、沒有 arm 位置；Duo 改成每步兩個 arm-wise action tokens，透過 cross-arm attention 同時建模空間與時間依賴。RoboTwin 2.0 上可插入多種 0.45B–3.62B base policy。雙 UR 可保留共同 horizon，分別輸出左／右 arm token，再由獨立安全層檢查 inter-arm collision；目前未見官方程式或權重。
