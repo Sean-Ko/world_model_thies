@@ -54,3 +54,7 @@
 - [TactileLab](https://arxiv.org/abs/2611.07881)：未來可作觸覺模擬參考，但程式尚未完整公開。
 
 完整清單見 [總索引](master_index.md)。
+
+## 2026-11-26 新增
+
+- [FabricBench](https://arxiv.org/abs/2611.31577)（[專案頁](https://fabricbench.github.io/)）：以 Newton 上的 contact-driven deformable solver 做雙臂布料抓取、保持、釋放、遮擋恢復與長序列折疊，不靠人工 attachment；並把初始形變、外觀與材料參數分開控制。紙箱雖不是布，但可直接借用「初始形變比外觀擾動更重要」、雙臂摩擦抓持與 outcome-based folding 指標。其材料模型仍是布料的密度／厚度／拉伸／剪切／彎曲／阻尼／摩擦，不能取代瓦楞紙板的屈服、損傷與折線轉動剛性。模擬器、10K 資產、示範與評估碼尚未公開。
