@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-26。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-27。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -122,3 +122,9 @@
 | 99 | 2026 | [ViTacLab](https://arxiv.org/abs/2611.32476) · [程式](https://github.com/youlj109/ViTacLab) · [專案頁](https://youlj109.github.io/ViTacLab/) | Isaac Lab 視觸覺模擬／表徵 | 部分公開；模擬、校正與 downstream policy 可跑，完整資產、shared-codebook 預訓練與 checkpoints 缺少 | PhysX 錨定的稀疏力、密集力陣列與觸覺影像，可用來建立 TSF-85 force-array 模擬、滑移與跨感測器表徵 |
 | 100 | 2026 | [FabricBench](https://arxiv.org/abs/2611.31577) · [專案頁](https://fabricbench.github.io/) | 雙臂可變形物體／Newton benchmark | 論文與專案頁；模擬器、10K 資產、示範及評估碼仍 Coming soon | 無人工 attachment 的接觸式抓持、遮擋與長序列折疊測試；可借其初始形變、材質與外觀分離評估紙箱 |
 
+
+| 101 | 2026 | [CoTacWAM](https://arxiv.org/abs/2611.34117) | 視觸覺 world-action model | 論文；未見官方程式、資料或權重 | 對齊腕部視覺與觸覺的共同接觸語意，並保留各自訊息；可把 TSF-85 與腕部影像做缺失模態及失敗重試實驗 |
+| 102 | 2026 | [M²AdaptVLA](https://arxiv.org/abs/2611.34560) · [專案頁](https://tlf-tlf.github.io/M2AdaptVLAPage/) | 視覺／wrench 記憶與 test-time adaptation | 專案頁；未見程式、資料或權重下載 | 以雙腕 6D wrench 預測誤差在線更新 LoRA；可用 UR 腕力矩與 TSF-85 接觸變化適應紙箱厚度及支撐差異 |
+| 103 | 2026 | [M²-WAM](https://arxiv.org/abs/2611.33710) | 長時序 world-action model | 論文；未見官方程式、資料或權重 | 將近期視覺與已執行 action prefixes 分成短期／固定容量長期記憶，適合記住折箱階段、換手與遮擋前狀態 |
+| 104 | 2026 | [WAtcher](https://arxiv.org/abs/2611.34124) · [程式](https://github.com/maxiaovivi/WAtcher) · [專案頁](https://zyshan0929.github.io/WAtcher/) | WAM 執行前安全檢查 | 部分公開；RoboTwin runner、WAM 訓練、政策權重與舊 safety head 可跑；完整 imagined-outcome Safe-Guard 訓練與 hazard data 未公開 | 先評分 16×14 雙臂 action chunk 再執行；可移植到雙 UR 的碰撞、過壓、失去支撐與 bounded retreat |
+| 105 | 2026 | [MotionRep](https://arxiv.org/abs/2611.34644) · [專案頁](https://xyz1206.github.io/MotionRep/) | DINO future representation／3D object flow | 專案頁；Code／Data／Checkpoint 仍是無連結文字 | 同時預測 future DINO 表徵與 3D 箱板物體流，可檢查折板移動、折線附近幾何及遮擋下的未來狀態 |
