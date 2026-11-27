@@ -75,3 +75,7 @@
 ## 2026-11-26 新增
 
 - [Duo](https://arxiv.org/abs/2611.32108)：指出常見 flow policy 把左右臂合成單一 timestep token，只有時間位置、沒有 arm 位置；Duo 改成每步兩個 arm-wise action tokens，透過 cross-arm attention 同時建模空間與時間依賴。RoboTwin 2.0 上可插入多種 0.45B–3.62B base policy。雙 UR 可保留共同 horizon，分別輸出左／右 arm token，再由獨立安全層檢查 inter-arm collision；目前未見官方程式或權重。
+
+## 2026-11-27 新增
+
+- [WAtcher](https://arxiv.org/abs/2611.34124)（[程式](https://github.com/maxiaovivi/WAtcher)）：把 learned safety head 放在 WAM 外，先檢查整段候選 chunk 再決定執行或拒絕。公開版已能在 RoboTwin 2.0／ALOHA 以 14D state/action、16-step chunk 跑閉迴路，也提供 300Question-Bench；移植雙 UR 可把 self-contact、桌面碰撞、紙箱失去支撐、腕力及 TSF-85 過壓納入標籤。重要限制是目前開源 head 尚不使用 imagined frames，拒絕後只停止而非論文的 bounded retreat，完整安全訓練與 hazard dataset 未公開；因此仍需 cuRobo、UR 硬限制與壓力門檻。
