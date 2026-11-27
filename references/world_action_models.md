@@ -85,3 +85,8 @@
 
 - [PreWAM](https://arxiv.org/abs/2611.31901)：先比較 future-prediction space，再以 pretrained DINO features 建立 Residual World Prediction，同時預測相對狀態變化與結果 future state；Temporal-Scale Prediction 另以時間距離區分短期動作與長期狀態演化。可直接設計 GAWM-like 消融：絕對 future tokens、current-relative residual、兩者並用。現階段未見官方程式、資料或權重。
 - [HiMoDex](https://arxiv.org/abs/2611.31782)（[專案頁](https://anonymous.4open.science/w/research-website-BAB4/)）：先用 119 萬個同步時間步把視覺、指尖觸覺、腕力矩與聲音學成分層 world-state embeddings，再凍結表徵並訓練共享的 action-generation／future-state transformer。對 TSF-85＋DINOv3 的啟發是先學感測器表徵再接 action head；但程式與資料目前仍只是承諾公開。
+
+## 2026-11-27 新增
+
+- [M²-WAM](https://arxiv.org/abs/2611.33710)：為視覺與已執行 action prefixes 分別建立 dense short-term memory 與固定容量 associative long-term memory，透過 layer-wise retrieval 供 action generation 使用。對折箱可記住已完成的翻板、換手、暫停與遮擋前狀態，而不讓記憶成本隨 episode 長度無限增加；目前未見官方程式或權重。
+- [WAtcher](https://arxiv.org/abs/2611.34124)（[程式](https://github.com/maxiaovivi/WAtcher)、[專案頁](https://zyshan0929.github.io/WAtcher/)）：先讓 WAM 提出 16×14 chunk，再由 Safe-Guard 在執行前評分風險。公開版可下載 RoboTwin 政策權重並執行同步 gate，亦提供 Efficient-WAM 三階段訓練流程；但現有 safety head 不讀 imagined frames，高風險時只停止，完整 Safe-Guard 訓練、約 25K hazard data 與 bounded retreat 仍 Coming soon。
