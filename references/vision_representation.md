@@ -36,3 +36,7 @@
 ## 2026-11-25 新增
 
 - [HIVE-Bench](https://arxiv.org/abs/2611.30813)（[程式](https://github.com/KolaKivy/HIVE-Bench)）：以固定的 flow-matching DiT action head，在 24 個 egocentric 雙臂任務受控比較 20 種視覺 encoder，包括 DINOv3。結果顯示每個 view 壓成單一平均 token 會失去大部分成功率，微調對所有測試組合都有幫助，而 inverse-dynamics readout 是部署前較可靠的篩選工具。官方提供 RoboTwin 資料、程式與 checkpoints；可直接用同一 action head 比較 DINOv3 層、patch 保留方式及腕部／外部相機配置。
+
+## 2026-11-27 新增
+
+- [MotionRep](https://arxiv.org/abs/2611.34644)（[專案頁](https://xyz1206.github.io/MotionRep/)）：不用 RGB reconstruction latent 當唯一未來狀態，而是將高維 DINO features 經 DINO-VAE 壓縮，再與 3D object flow 共同生成。折箱可把箱板 query points、折線附近 patch 及未來位移作監督，並和 DINOv3 frozen patch tokens 比較；論文只寫 DINO representation，不能直接假設已採 DINOv3。專案頁的 Code／Data／Checkpoint 目前只是文字，沒有可點下載。
