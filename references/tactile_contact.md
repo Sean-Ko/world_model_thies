@@ -74,3 +74,8 @@
 ## 2026-11-26 新增
 
 - [ViTacLab](https://arxiv.org/abs/2611.32476)（[程式](https://github.com/youlj109/ViTacLab)、[專案頁](https://youlj109.github.io/ViTacLab/)）：在 Isaac Sim 5.1／Isaac Lab 2.3.2 中，以 PhysX contact solver 為物理錨點，同時輸出稀疏接觸力格、密集力陣列與觸覺影像，並顯式處理法向剛度與切向 stick–slip。官方已公開模擬、校正、資料採集、downstream policy 與部分資產，但完整 paper tasks、shared-codebook VQ-VAE 預訓練與 checkpoints 不齊。TSF-85 最適合對應 dense force array；需重新量測 cell 幾何、靈敏度、遲滯與滑移標籤，不能直接套 Xense 校正。
+
+## 2026-11-27 新增
+
+- [CoTacWAM](https://arxiv.org/abs/2611.34117)：將腕部影像與觸覺對齊到共同的接觸語意，同時保留各模態獨有證據，並在獨立失敗偵測後用於重試修正。TSF-85 可作 touch branch，腕部影像作 local geometry，外部相機作全局上下文；應做正常、遮住腕部影像、觸覺缺訊號三種消融。目前未見官方程式、資料或權重。
+- [M²AdaptVLA](https://arxiv.org/abs/2611.34560)（[專案頁](https://tlf-tlf.github.io/M2AdaptVLAPage/)）：以 visual TTT bank 保存長期線索，以 context gate 控制 action expert 何時依賴左右腕 wrench history，並用實測 wrench prediction error 在線更新前四層 LoRA。實驗使用兩臺雙臂平台、前視＋雙腕相機、雙腕 6D wrench、5,953 demonstrations；TSF-85 可作局部接觸補充，但不能直接取代 6D wrench。未見程式、資料或 checkpoints。
