@@ -40,3 +40,7 @@
 ## 2026-11-27 新增
 
 - [MotionRep](https://arxiv.org/abs/2611.34644)（[專案頁](https://xyz1206.github.io/MotionRep/)）：不用 RGB reconstruction latent 當唯一未來狀態，而是將高維 DINO features 經 DINO-VAE 壓縮，再與 3D object flow 共同生成。折箱可把箱板 query points、折線附近 patch 及未來位移作監督，並和 DINOv3 frozen patch tokens 比較；論文只寫 DINO representation，不能直接假設已採 DINOv3。專案頁的 Code／Data／Checkpoint 目前只是文字，沒有可點下載。
+
+## 2026-11-28 實質更新
+
+- [Isaac Lab：camera skew 的 perspective depth 修正](https://github.com/isaac-sim/IsaacLab/commit/5a9126d35450acb1887828b3c12bb92bf5827a0f)：`orthogonalize_perspective_depth()` 現在會納入內參矩陣的 skew 項，先還原正規化 camera ray，再把 perspective range 換成 orthogonal depth；skew 為 0 時維持既有結果。這會直接影響腕部與外部 RGB-D 的點雲、跨視角對齊、折線／箱板幾何標籤，以及餵給 DINOv3 adapter 的深度輔助訊號。官方新增 batched NumPy 對照回歸測試，CPU math tests 為 123 passed、3 skipped；完整 GPU／模擬器整合測試未執行，因此導入既有 Isaac 場景後仍應用實際相機內參做一次重投影誤差檢查。
