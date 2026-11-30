@@ -79,3 +79,7 @@
 ## 2026-11-27 新增
 
 - [WAtcher](https://arxiv.org/abs/2611.34124)（[程式](https://github.com/maxiaovivi/WAtcher)）：把 learned safety head 放在 WAM 外，先檢查整段候選 chunk 再決定執行或拒絕。公開版已能在 RoboTwin 2.0／ALOHA 以 14D state/action、16-step chunk 跑閉迴路，也提供 300Question-Bench；移植雙 UR 可把 self-contact、桌面碰撞、紙箱失去支撐、腕力及 TSF-85 過壓納入標籤。重要限制是目前開源 head 尚不使用 imagined frames，拒絕後只停止而非論文的 bounded retreat，完整安全訓練與 hazard dataset 未公開；因此仍需 cuRobo、UR 硬限制與壓力門檻。
+
+## 2026-11-30 實質更新
+
+- [RoboTwin 2.0：資料蒐集／評估保護與 antiparallel 對齊修正](https://github.com/RoboTwin-Platform/RoboTwin/commit/b7de34ca747f75825367dc53cf6dc05e3c531c05)：HDF5 episode 現在會先檢查必要欄位與可讀性，並以暫存檔完成後再替換，避免中斷檔被誤當成已蒐集；batch evaluation 若不足指定 episode 數會直接報錯，不再輸出看似完整的結果；`get_align_matrix()` 也補上兩向量完全反向時的穩定 180° 旋轉軸。對雙 UR 折箱可直接改善示範資料完整性、固定回合評估與工具／箱板法向量翻轉。限制是此提交同時移除數個 CPU regression test 檔，導入後仍應自行保留 HDF5、非有限 pose 與 planner reset 測試。
