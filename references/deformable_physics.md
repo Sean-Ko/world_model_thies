@@ -58,3 +58,7 @@
 ## 2026-11-26 新增
 
 - [FabricBench](https://arxiv.org/abs/2611.31577)（[專案頁](https://fabricbench.github.io/)）：以 Newton 上的 contact-driven deformable solver 做雙臂布料抓取、保持、釋放、遮擋恢復與長序列折疊，不靠人工 attachment；並把初始形變、外觀與材料參數分開控制。紙箱雖不是布，但可直接借用「初始形變比外觀擾動更重要」、雙臂摩擦抓持與 outcome-based folding 指標。其材料模型仍是布料的密度／厚度／拉伸／剪切／彎曲／阻尼／摩擦，不能取代瓦楞紙板的屈服、損傷與折線轉動剛性。模擬器、10K 資產、示範與評估碼尚未公開。
+
+## 2026-11-30 實質更新
+
+- [Isaac Lab：Newton Steel heterogeneous tabletop preset](https://github.com/isaac-sim/IsaacLab/commit/d96ddede59c6910813e8c41681cdab89ee429be0)：`IsaacContrib-TableTop-PickPlace-Franka` 可用 `physics=newton_steel` 切換 Steel solver；預設 MJWarp 改為 pyramidal friction cone，單 world buffer 從 `4096/4096` 降為 `2048/512`。官方 RTX 5090 零動作測試中，4096 environments 的 solver window 快約 35.1%，但完整 environment step 約相同；這不是操作成功率或數值一致性驗證。可借用同一場景比較折箱接觸穩定性、摩擦與效能，但目前只有 Franka rigid tabletop，沒有 UR、TSF-85 或紙箱彈塑性；4096 環境還需把 `max_triangle_pairs` 提高到 67,108,864 才完成壓力測試。
