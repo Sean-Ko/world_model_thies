@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-11-28。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-11-30。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -42,13 +42,13 @@
 | 36 | 2026 | [cuRoboV2-Fast](https://arxiv.org/abs/2611.06913) · [cuRobo](https://github.com/NVlabs/curobo) | 運動規劃／避碰 | 可直接使用 | 作兩臂幾何避碰、安全投影與 Isaac／RoboTwin 規劃層 |
 | 37 | 2026 | [Adaptive Hybrid Force-Vision Control](https://arxiv.org/abs/2611.07235) | 力覺／視覺控制 | 以論文為主 | 壓折、沿折線推壓與接觸切換的低階控制 |
 | 38 | 2026 | [Seeing What Matters](https://arxiv.org/abs/2611.09794) | actionable spatial belief | 以論文為主 | 將遮擋、可操作空間與任務相關區域顯式化 |
-| 39 | 2025 | [RoboTwin 2.0](https://arxiv.org/abs/2506.18088) · [程式](https://github.com/RoboTwin-Platform/RoboTwin) | 雙臂模擬／資料 | 可直接使用 | GAWM/WAVE-0 的主要雙臂 benchmark；可先驗證 action 維度與流程 |
+| 39 | 2025 | [RoboTwin 2.0](https://arxiv.org/abs/2506.18088) · [程式](https://github.com/RoboTwin-Platform/RoboTwin) · [資料／評估可靠性修正（2026-11-29）](https://github.com/RoboTwin-Platform/RoboTwin/commit/b7de34ca747f75825367dc53cf6dc05e3c531c05) | 雙臂模擬／資料 | 可直接使用；HDF5 與評估保護已進 main | GAWM/WAVE-0 的主要雙臂 benchmark；可避免壞檔被誤認完成、評估不足指定回合仍輸出結果，並修正反向向量 180° 對齊 |
 | 40 | 2026 | [World-Action Models Survey](https://arxiv.org/abs/2609.16074) · [資源表](https://rcl-robotics.github.io/Awesome-World-Action-Models/) | 綜述 | 可直接查閱 | 建立方法分類、避免把 VLA、WAM、video WM 混為一談 |
 | 41 | 2026 | [TacEx](https://github.com/DH-Ng/TacEx) | 觸覺實作 | 實作資源 | 觸覺資料收集／處理的工程參考，需另核對對應論文 |
 | 42 | 2021 | [robomimic](https://arxiv.org/abs/2108.03298) · [程式](https://github.com/ARISE-Initiative/robomimic) | imitation learning | 可直接使用 | 建立資料格式、BC／RNN 基線與可重現評估 |
 | 43 | 2023 | [ACT / ALOHA](https://arxiv.org/abs/2304.13705) · [程式](https://github.com/tonyzhaozh/aloha) | 雙臂 action chunking | 可直接使用 | 最值得先做的簡單雙臂基線，易與 GAWM decoder 對照 |
 | 44 | 2023 | [Diffusion Policy](https://arxiv.org/abs/2303.04137) · [程式](https://github.com/real-stanford/diffusion_policy) | action generation | 可直接使用 | 多峰連續動作基線，適合折疊軌跡與接觸路徑 |
-| 45 | 2026 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [Conveyor controller（2026-11-22）](https://github.com/isaac-sim/IsaacLab/commit/5c40dd797baac01eb0dd3d0022eea6873db852d3) · [Camera skew depth 修正（2026-11-28）](https://github.com/isaac-sim/IsaacLab/commit/5a9126d35450acb1887828b3c12bb92bf5827a0f) · [Releases](https://github.com/isaac-sim/IsaacLab/releases) | 模擬／學習平台 | 開源；conveyor API 與 skew depth 修正已進 main | 建立雙 UR、碰撞與感測器；正確處理非零 skew 相機內參，降低腕部／外部 RGB-D 對齊與 DINOv3 幾何標籤誤差 |
+| 45 | 2026 | [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [Conveyor controller（2026-11-22）](https://github.com/isaac-sim/IsaacLab/commit/5c40dd797baac01eb0dd3d0022eea6873db852d3) · [Camera skew depth 修正（2026-11-28）](https://github.com/isaac-sim/IsaacLab/commit/5a9126d35450acb1887828b3c12bb92bf5827a0f) · [Newton Steel tabletop preset（2026-11-30）](https://github.com/isaac-sim/IsaacLab/commit/d96ddede59c6910813e8c41681cdab89ee429be0) · [Releases](https://github.com/isaac-sim/IsaacLab/releases) | 模擬／學習平台 | 開源；Steel preset 與 MJWarp 資源調整已進 main | 建立雙 UR、碰撞與感測器；可借用 solver preset 做接觸穩定性／效能對照，但目前只驗證 Franka tabletop，尚非紙箱或雙 UR |
 | 46 | 2019 | [Feasible Region](https://arxiv.org/abs/1903.07999) | 接觸／穩定性 | 基礎方法 | 可借用可行域概念建 contact、力矩與防滑安全約束 |
 | 47 | 1994 | [Mixture Density Networks](https://www.microsoft.com/en-us/research/publication/mixture-density-networks/) | 多峰 action decoder | 基礎方法 | 避免多個正確折疊動作被 MSE 平均成無效動作 |
 | 48 | 2026 | [Gemini Robotics 2](https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/) · [模型頁](https://deepmind.google/models/gemini-robotics/) | 通用 VLA／多機協作 | 閉源／早期存取 | 可參考能力定義與雙機協作，但不適合作可重現主線 |
