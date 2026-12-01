@@ -83,3 +83,9 @@
 ## 2026-11-30 實質更新
 
 - [RoboTwin 2.0：資料蒐集／評估保護與 antiparallel 對齊修正](https://github.com/RoboTwin-Platform/RoboTwin/commit/b7de34ca747f75825367dc53cf6dc05e3c531c05)：HDF5 episode 現在會先檢查必要欄位與可讀性，並以暫存檔完成後再替換，避免中斷檔被誤當成已蒐集；batch evaluation 若不足指定 episode 數會直接報錯，不再輸出看似完整的結果；`get_align_matrix()` 也補上兩向量完全反向時的穩定 180° 旋轉軸。對雙 UR 折箱可直接改善示範資料完整性、固定回合評估與工具／箱板法向量翻轉。限制是此提交同時移除數個 CPU regression test 檔，導入後仍應自行保留 HDF5、非有限 pose 與 planner reset 測試。
+
+
+## 2026-12-01：Isaac Lab 多相機時間與長跑穩定性
+
+- [OVRTX rendering dt 修正](https://github.com/isaac-sim/IsaacLab/commit/0a4b34a4ff5fde7041eeb0f2dae7ed48b287b134)：過去每次 capture 都固定以 1/60 秒推進 temporal effects；現在 sync、async 與 OVStage 路徑都改用模擬的 rendering dt。對雙 UR 折箱最直接的價值是讓外部／左右腕部相機在 30、40 或其他非 60 Hz 設定下，motion blur 與 motion-vector 標籤不再用錯時間尺度；DINOv3 本身不吃 motion vector，但任何 temporal consistency、future-latent 或光流輔助監督都會受益。官方 contract tests 為 62 passed、12 skipped；TSF-85 訊號仍要自行依時間戳同步。
+- [Fabric frame-view rebuild CUDA 修正](https://github.com/isaac-sim/IsaacLab/commit/595d83eec2427fb307831df1ce5bee64faf9d2e5)：frame view 反覆重建時不再產生新的 Fabric attribute 名稱與 bucket type，而是用 prim-path digest 共用標記並以 reference count 管理。官方在 Isaac Sim 5.1／L40S 的 Bench2Dex 場景從約第 45–53 次重建即 CUDA fault，修正後兩次 100／100 通過；Isaac Sim 6.2 probe 也由第 6 次失敗改善為 300／300。這對 curriculum、domain randomization、相機／場景重建與長時間資料採集很實用，但不改變雙臂避碰、紙箱形變或觸覺物理本身。
