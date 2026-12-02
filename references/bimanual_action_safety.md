@@ -89,3 +89,8 @@
 
 - [OVRTX rendering dt 修正](https://github.com/isaac-sim/IsaacLab/commit/0a4b34a4ff5fde7041eeb0f2dae7ed48b287b134)：過去每次 capture 都固定以 1/60 秒推進 temporal effects；現在 sync、async 與 OVStage 路徑都改用模擬的 rendering dt。對雙 UR 折箱最直接的價值是讓外部／左右腕部相機在 30、40 或其他非 60 Hz 設定下，motion blur 與 motion-vector 標籤不再用錯時間尺度；DINOv3 本身不吃 motion vector，但任何 temporal consistency、future-latent 或光流輔助監督都會受益。官方 contract tests 為 62 passed、12 skipped；TSF-85 訊號仍要自行依時間戳同步。
 - [Fabric frame-view rebuild CUDA 修正](https://github.com/isaac-sim/IsaacLab/commit/595d83eec2427fb307831df1ce5bee64faf9d2e5)：frame view 反覆重建時不再產生新的 Fabric attribute 名稱與 bucket type，而是用 prim-path digest 共用標記並以 reference count 管理。官方在 Isaac Sim 5.1／L40S 的 Bench2Dex 場景從約第 45–53 次重建即 CUDA fault，修正後兩次 100／100 通過；Isaac Sim 6.2 probe 也由第 6 次失敗改善為 300／300。這對 curriculum、domain randomization、相機／場景重建與長時間資料採集很實用，但不改變雙臂避碰、紙箱形變或觸覺物理本身。
+
+
+## 2026-12-02：Isaac Lab Mimic GPU action batching
+
+- [Mimic action batch device 修正](https://github.com/isaac-sim/IsaacLab/commit/5751730fa1ceb12c19d543a05717a66fe3f8ca19)：`isaaclab_mimic` 的非同步 generation loop 原本在 CPU 建立 action batch；CUDA action 先被複製回 CPU，`env.step` 又搬回 GPU。現在直接以 `env.device` 配置，並保留依 environment ID、包含 out-of-order queue 的指派邏輯。官方的 64 environments × 7-D synthetic CUDA benchmark 從 0.490508 降至 0.310227 ms／global step，500 步中的 CPU-resident batches 從 500 降為 0。這適合雙 UR 折箱的示範擴增與大量並行資料生成，但數字不代表完整物理、渲染、規劃或錄製吞吐量；官方也尚未重跑完整 simulation tests。
