@@ -94,3 +94,10 @@
 ## 2026-12-02：Isaac Lab Mimic GPU action batching
 
 - [Mimic action batch device 修正](https://github.com/isaac-sim/IsaacLab/commit/5751730fa1ceb12c19d543a05717a66fe3f8ca19)：`isaaclab_mimic` 的非同步 generation loop 原本在 CPU 建立 action batch；CUDA action 先被複製回 CPU，`env.step` 又搬回 GPU。現在直接以 `env.device` 配置，並保留依 environment ID、包含 out-of-order queue 的指派邏輯。官方的 64 environments × 7-D synthetic CUDA benchmark 從 0.490508 降至 0.310227 ms／global step，500 步中的 CPU-resident batches 從 500 降為 0。這適合雙 UR 折箱的示範擴增與大量並行資料生成，但數字不代表完整物理、渲染、規劃或錄製吞吐量；官方也尚未重跑完整 simulation tests。
+
+## 2026-12-03：Isaac Lab 感測掛載與事件紀錄
+
+- [Ray-caster mounts through shared frame views](https://github.com/isaac-sim/IsaacLab/commit/8cee60b74264f028e21763848a8d4caac11117b4)：ray caster 以既有 mount＋offset 定義，並由 FrameView 追蹤腕部／手掌位姿；修正 clone 後位置錯誤與 miss depth 的 NaN。適合把低成本 depth／距離射線掛在雙 UR 腕部，檢查互相遮擋、箱板距離與接近碰撞。
+- [MDP2 tracked tasks and per-occurrence events](https://github.com/isaac-sim/IsaacLab/commit/5fa33d124eec751c6c191b08461940db4375f83f)：可將 `slipped`、`dropped_object`、過壓或雙臂距離過近設為可重複且只追蹤的事件，不改變主任務完成判定。適合比較 ACT、LaWAM／GAWM decoder 或 residual RL 的失敗型態，而不只看最終成功率。
+- TSF-85 接法：由壓力矩陣建立 contact／slip／overpressure boolean 或持續時間條件，再映射為 MDP2 Milestone；若要保存原始壓力波形，仍需另外記錄 sensor tensor。
+
