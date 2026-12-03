@@ -62,3 +62,10 @@
 ## 2026-11-30 實質更新
 
 - [Isaac Lab：Newton Steel heterogeneous tabletop preset](https://github.com/isaac-sim/IsaacLab/commit/d96ddede59c6910813e8c41681cdab89ee429be0)：`IsaacContrib-TableTop-PickPlace-Franka` 可用 `physics=newton_steel` 切換 Steel solver；預設 MJWarp 改為 pyramidal friction cone，單 world buffer 從 `4096/4096` 降為 `2048/512`。官方 RTX 5090 零動作測試中，4096 environments 的 solver window 快約 35.1%，但完整 environment step 約相同；這不是操作成功率或數值一致性驗證。可借用同一場景比較折箱接觸穩定性、摩擦與效能，但目前只有 Franka rigid tabletop，沒有 UR、TSF-85 或紙箱彈塑性；4096 環境還需把 `max_triangle_pairs` 提高到 67,108,864 才完成壓力測試。
+
+## 2026-12-03：Isaac Lab deformable 多環境索引修正
+
+- [Bind deformable state and materials in clone-plan order](https://github.com/isaac-sim/IsaacLab/commit/467b34575a08c73e5da40b9e61f3c3a202221916)：當環境數達兩位數時，舊 wildcard 順序會把 `env_2` 與 `env_10` 對錯，造成 nodal state、kinematic target、material 或 geometry 寫入錯誤環境。修正後依 clone plan 展開明確路徑。
+- 紙箱實驗用途：可安全平行化不同楊氏模數、阻尼、摩擦、塑性／回彈近似參數；否則 domain randomization 標籤與實際材料狀態可能錯配。
+- 限制：這是索引與 binding 修正，不會自動提供瓦楞紙的彈塑性／損傷模型；surface mesh 放在 asset root 的另一項 cloning 問題仍未由此修正。
+
