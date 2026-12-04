@@ -101,3 +101,7 @@
 - [MDP2 tracked tasks and per-occurrence events](https://github.com/isaac-sim/IsaacLab/commit/5fa33d124eec751c6c191b08461940db4375f83f)：可將 `slipped`、`dropped_object`、過壓或雙臂距離過近設為可重複且只追蹤的事件，不改變主任務完成判定。適合比較 ACT、LaWAM／GAWM decoder 或 residual RL 的失敗型態，而不只看最終成功率。
 - TSF-85 接法：由壓力矩陣建立 contact／slip／overpressure boolean 或持續時間條件，再映射為 MDP2 Milestone；若要保存原始壓力波形，仍需另外記錄 sensor tensor。
 
+## 2026-12-04 新增／實質更新
+
+- [BiWAM](https://arxiv.org/abs/2612.01138)：以 arm-specific state、cross-arm causal consequence 與同步 action chunk 顯式建模雙臂互相影響。雙 UR 可直接採用「左臂 state／右臂 state＋共同 action history」的資料欄位；幾何碰撞、UR 安全限制與 TSF-85 過壓仍須在模型外獨立執行。官方程式庫目前為空，先作架構與資料契約參考。
+- [Isaac Lab native actuator current-state 修正](https://github.com/isaac-sim/IsaacLab/commit/b50d014a5fbf1f06fee96b7760bf4659396e7b20)：PhysX 上的 native actuator 過去可能在 joint ordering 為 identity、且 policy 沒有主動讀 public joint state 時使用上一物理步的舊位置／速度；現在每次計算 effort 前都依 timestamp guard 重新整理。這會直接影響雙臂 PD／network actuator 與 collision rollout 的可信度；官方尚未完成 CUDA GPU regression，導入後應在雙 UR 資產上自行做 fail-before／pass-after 比對。
