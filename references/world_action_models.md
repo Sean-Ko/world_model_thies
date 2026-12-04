@@ -90,3 +90,8 @@
 
 - [M²-WAM](https://arxiv.org/abs/2611.33710)：為視覺與已執行 action prefixes 分別建立 dense short-term memory 與固定容量 associative long-term memory，透過 layer-wise retrieval 供 action generation 使用。對折箱可記住已完成的翻板、換手、暫停與遮擋前狀態，而不讓記憶成本隨 episode 長度無限增加；目前未見官方程式或權重。
 - [WAtcher](https://arxiv.org/abs/2611.34124)（[程式](https://github.com/maxiaovivi/WAtcher)、[專案頁](https://zyshan0929.github.io/WAtcher/)）：先讓 WAM 提出 16×14 chunk，再由 Safe-Guard 在執行前評分風險。公開版可下載 RoboTwin 政策權重並執行同步 gate，亦提供 Efficient-WAM 三階段訓練流程；但現有 safety head 不讀 imagined frames，高風險時只停止，完整 Safe-Guard 訓練、約 25K hazard data 與 bounded retreat 仍 Coming soon。
+
+## 2026-12-04 新增
+
+- [BiWAM](https://arxiv.org/abs/2612.01138)（[專案頁](https://frank-f2022.github.io/projects/BiWAM)、[官方倉庫](https://github.com/Frank-F2022/BiWAM)）：把共享場景拆成左右臂各自的 visual state，再讓每一臂的 future consequence 讀取兩臂先前 joint actions，最後輸出同步 14D action chunk。這比把雙臂直接塞成單一 token 更貼近「一臂撐板、另一臂翻板／壓折」的因果互動；但官方倉庫目前仍為空白，不能直接重現或微調。
+- [JAM](https://arxiv.org/abs/2612.00657)（[程式](https://github.com/lixuan27/JAM-official)）：world stream 與 action stream 在每層雙向交換資訊，並加入 embodiment-agnostic 的 2D Motion Tracks，使無 action 的人類影片也能參與預訓練；部署時可只輸出 action，不必生成未來影像。公開程式包含模型、flow-matching objective、FSDP 訓練、六種推論模式與離線評估，但缺資料準備、資料設定、checkpoint、實機 LoRA 與 benchmark 閉迴路 client，屬「部分可執行」而非完整復現。
