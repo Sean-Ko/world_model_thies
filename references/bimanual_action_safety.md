@@ -105,3 +105,11 @@
 
 - [BiWAM](https://arxiv.org/abs/2612.01138)：以 arm-specific state、cross-arm causal consequence 與同步 action chunk 顯式建模雙臂互相影響。雙 UR 可直接採用「左臂 state／右臂 state＋共同 action history」的資料欄位；幾何碰撞、UR 安全限制與 TSF-85 過壓仍須在模型外獨立執行。官方程式庫目前為空，先作架構與資料契約參考。
 - [Isaac Lab native actuator current-state 修正](https://github.com/isaac-sim/IsaacLab/commit/b50d014a5fbf1f06fee96b7760bf4659396e7b20)：PhysX 上的 native actuator 過去可能在 joint ordering 為 identity、且 policy 沒有主動讀 public joint state 時使用上一物理步的舊位置／速度；現在每次計算 effort 前都依 timestamp guard 重新整理。這會直接影響雙臂 PD／network actuator 與 collision rollout 的可信度；官方尚未完成 CUDA GPU regression，導入後應在雙 UR 資產上自行做 fail-before／pass-after 比對。
+
+## 2026-12-05：3 項 Isaac Lab 實質更新
+
+目前研究平台以雙 xArm 為主，逆物流為應用場景，紙箱摺疊／成形仍是核心任務；下列用途也適用雙 UR 移植。日期採 Asia/Taipei。
+
+- [阻抗控制指令修正](https://github.com/isaac-sim/IsaacLab/commit/898c8ac475f272d43ed123ce7481496e17fedd42)（2026-12-04 17:47）：JointImpedance／OperationalSpace controller 不再原地更改呼叫端 command；joint variable_kp 開始正確使用 damping_ratio。已進 main，屬可採用的程式修正；官方通過 6 個 joint 與 20 個純 OSC cases，但完整模擬整合未在本地驗證。可用於紙箱撐板／壓折時調剛度及阻尼的模擬消融，TSF-85 閉迴路映射與 xArm 實機控制仍須自建；set_command 不支援反向傳播。
+- [HDF5 完整寫入與 episode 計數修正](https://github.com/isaac-sim/IsaacLab/commit/50bcb167ea2d0d41f59efb2c3e0f906c5dfa9780)（2026-12-04 23:35）：失敗寫入回滾 episode group，成功後才增加計數；explicit／automatic ID 在重新開檔後一致；quaternion 轉換會實體化資料，避免輸出依賴已刪除的 external／virtual source。已進 main，handler 與 recorder 各 8 tests passed。可保護 DINOv3 影像、雙臂 action、TSF-85／wrench 同步示範的採集與轉換，但不提供時間同步，也不是斷電／crash-safe transaction。
+- [reset offsets、Newton gravity 與 curriculum 修正](https://github.com/isaac-sim/IsaacLab/commit/b27d0998fdfc71da3ae8f6951338f224a40ed8e2)（2026-12-05 01:41）：use_default_offset 的關節動作在 reset 時讀取更新後預設值，Newton gravity add／scale 不再逐次累積，curriculum 可正確修改 list／tuple 索引欄位。已進 main；完整 Newton／Kit 整合仍待 CI。可讓雙 xArm 起始姿態與課程參數變化真正生效，避免將環境漂移誤認為模型泛化問題；不新增紙箱塑性、觸覺物理或實機驅動。
