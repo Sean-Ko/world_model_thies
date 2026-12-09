@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-12-08。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-12-09。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -130,3 +130,11 @@
 | 105 | 2026 | [MotionRep](https://arxiv.org/abs/2611.34644) · [專案頁](https://xyz1206.github.io/MotionRep/) | DINO future representation／3D object flow | 專案頁；Code／Data／Checkpoint 仍是無連結文字 | 同時預測 future DINO 表徵與 3D 箱板物體流，可檢查折板移動、折線附近幾何及遮擋下的未來狀態 |
 | 106 | 2026 | [BiWAM](https://arxiv.org/abs/2612.01138) · [專案頁](https://frank-f2022.github.io/projects/BiWAM) · [空白倉庫](https://github.com/Frank-F2022/BiWAM) | 輕量雙臂 world-action model | 論文／專案頁；官方 GitHub 仍為空白倉庫 | 將左右臂視覺狀態分開，並以兩臂先前 joint actions 因果預測各臂後果；直接對應雙 UR 撐板、翻板與壓折協調 |
 | 107 | 2026 | [JAM](https://arxiv.org/abs/2612.00657) · [程式](https://github.com/lixuan27/JAM-official) | reciprocal world-action pretraining | 模型、訓練、推論與離線評估公開；缺資料準備、checkpoint、實機 LoRA 與閉迴路客戶端 | 以雙向 world/action stream 與 2D motion tracks 利用無 action 影片；可監督箱板與折線運動，但訓練規模大 |
+
+## 2026-12-09：3 項 Isaac Lab 時序／資料品質修正
+
+日期採 Asia/Taipei；以下均為已合併 main 的程式修正，不是新論文，也不代表穩定版已包含或本次已在雙 xArm 實測。
+
+- [隨機延遲觀測順序修正](https://github.com/isaac-sim/IsaacLab/commit/1861c351c28c4caa9b121d26992b0d1ad616d9d4)（2026-12-08 10:17）：delay_hold_prob < 1 時 applied lag 每次最多增加一步，避免新輸入反而讀到比上一筆更舊的觀測；預設 1.0 不變，set_time_lag 仍立即套用。官方 lags 1–6、4096 environments 的測試將倒退讀值率降至 0%，但低 hold probability 的平均延遲也變短，消融須記錄實際延遲分布。可用於雙 xArm／雙 UR 的外部與腕部 DINOv3、TSF-85／wrench 不同延遲的模擬壓力測試；不提供硬體時間同步，也非所有亂序封包模型。需既有 Isaac Lab 環境與帶時間戳的序列，不需新硬體。值得深讀延遲模型與測試。
+- [reset 後才拍攝與錄製](https://github.com/isaac-sim/IsaacLab/commit/d6a9cd40bb6684f38680f5623eec0edf46a92472)（2026-12-08 08:45）：統一 reset → forward → render，避免新機器人／箱板 state 配上舊畫面；凍結 camera pose 在 reset 後首次 capture 更新，保留明確 pose override，且不額外推進 actuator command。官方 rebased head 的 70 個 focused tests 通過，含 GPU camera；完整 CI 的已完成結果對應較早 head，Kit／OVStage jobs 曾跳過。適合 DINOv3＋action chunk＋接觸標籤示範錄製；需 GPU 模擬及相機／recording 設定，不需新資料。腕部移動相機不能因此關閉連續 pose 更新。值得優先採用並測試 partial reset、箱板重定位與首幀對齊。
+- [物理時鐘與 MPM overflow 檢查](https://github.com/isaac-sim/IsaacLab/commit/e51928545890336b364a70ac7a7faa7693b03ac4)（2026-12-08 17:04）：改計實際完成的 physics steps，而非 sim.step 呼叫數；修正 Newton folded-decimation 計數、idle step 及 PhysX simulation time；eager MPM 也檢查 sparse-grid overflow。官方 21 個 MDP2 tasks 通過，完整 suite 與 PhysX／Kit environment tests 未在當地執行。可讓折箱 future horizon、DINOv3 影像與接觸訊號使用一致模擬時間；TSF-85 實機時間戳仍須自建。需既有模擬、固定 dt／decimation 設定，不需新感測器。自訂 PhysicsManager 的 step／after_replay 必須回傳積分步數，屬介面 breaking change。用 Newton／自訂 backend 時值得深讀；這不新增紙箱塑性或損傷模型。
