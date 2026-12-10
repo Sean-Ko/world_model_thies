@@ -79,3 +79,26 @@
 
 - [CoTacWAM](https://arxiv.org/abs/2611.34117)：將腕部影像與觸覺對齊到共同的接觸語意，同時保留各模態獨有證據，並在獨立失敗偵測後用於重試修正。TSF-85 可作 touch branch，腕部影像作 local geometry，外部相機作全局上下文；應做正常、遮住腕部影像、觸覺缺訊號三種消融。目前未見官方程式、資料或權重。
 - [M²AdaptVLA](https://arxiv.org/abs/2611.34560)（[專案頁](https://tlf-tlf.github.io/M2AdaptVLAPage/)）：以 visual TTT bank 保存長期線索，以 context gate 控制 action expert 何時依賴左右腕 wrench history，並用實測 wrench prediction error 在線更新前四層 LoRA。實驗使用兩臺雙臂平台、前視＋雙腕相機、雙腕 6D wrench、5,953 demonstrations；TSF-85 可作局部接觸補充，但不能直接取代 6D wrench。未見程式、資料或 checkpoints。
+
+## 2026-12-10：新增 3 篇接觸學習／部署評估論文
+
+核對日期：2026-12-10。三篇均列入 arXiv 2026-12-09 cs.RO 公告；v1 提交為 2026-12-08 UTC（臺北為 12-09），不是 12-10 才發表。均未在既有 master／CSV 收錄。研究用途為移植建議，不表示作者已驗證雙臂紙箱折疊。
+
+### 108｜TouchAtlas／TouchCompass：Touch in the Loop
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.13532)、[全文附錄](https://arxiv.org/html/2612.13532v1)、[專案](https://bl9cksheep.github.io/touch-in-the-loop/)、[程式](https://github.com/bl9cksheep/touch-in-the-loop-code)、[資料](https://huggingface.co/datasets/bl9cksheep/TouchAtlas)、[模型](https://huggingface.co/bl9cksheep/TouchCompass)。v1：2026-12-08 17:13:06 UTC／12-09 01:13 臺北。
+- 新意：慢 WAM 預測未來視覺、觸覺與動作；快 CRAC 修正正在執行的動作；中速 SIM 將即時接觸與修正結果送入正在生成的下一個 action chunk，而非只在 chunk 開始前讀一次觸覺。
+- 公開狀態：部分公開／模型程式僅公告。已核實 GitHub 完整樹僅 README；無可執行訓練或推論。HF 模型卡明說權重尚未上傳。TouchAtlas 需人工核准後取得 ModelScope 下載連結；HF 目前非完整資料鏡像，32,081 是論文規模，實際發布數應依 manifest，本次未下載核實。
+- 硬體與資料：作者使用兩套各自相同的單臂 xArm 7 平台，不是雙臂實驗；每套有 Robotiq 2F-85、雙指 Xense G1-WS、腕部 D435i 與外部 D405（僅用 RGB），影像／觸覺 30 Hz，robot state／腕 F/T 120 Hz。不是 DINOv3 架構，亦非 TSF-85 原生支援。
+- 研究用途：雙 xArm／雙 UR 折箱可將滑移、卡住、過壓的即時修正同步餵給下一個 action chunk，避免下一段又回到舊接觸狀態。先以 DINOv3＋ACT 基線及 TSF-85 歷史特徵實作有界 residual，再考慮下一段生成調制；TSF-85 必須另訓 tactile encoder、處理遲滯／標定與時間對齊，不能直接套用影像觸覺權重。
+- 深讀：最高優先，先看圖 2／4／5 與附錄 A.1 的同步方式；不必先讀所有公式。重現仍缺模型與程式。
+
+### 109｜CIVI：Contact-Informed Visuomotor Interface
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.13510)、[全文](https://arxiv.org/html/2612.13510v1)。v1：2026-12-08 17:02:33 UTC／12-09 01:02 臺北。
+- 新意：先用 action supervision 學會視覺與 wrench 融合，再把接觸資訊蒸餾成 RGB 的 image residual；下游政策保留原本架構與 action objective，但仍要訓練或微調，並非把影像疊色就可直接用。
+- 公開狀態：論文公開；未從官方論文核實到程式、資料或 checkpoints 下載。
+- 硬體與資料：需 RGB、同步 force/torque history、contact switch 及示範 action；實機 xArm 三任務各 45 demonstrations，使用 NEXT 推估外部關節力矩的早期實作。模擬比較含 DINO DP，但未證明是 DINOv3。
+- 研究用途：紙箱外觀相同但接觸負載不同時，可比較「RGB-only」「DINOv3＋wrench/tactile tokens」「接觸資訊 image residual」三組，檢查是否分得出空壓／壓折／卡住。TSF-85 壓力不能直接當完整 6D wrench；需要另設 encoder 或搭配已標定 F/T。雙 xArm／雙 UR 協同、紙箱塑性與安全限幅仍自建。
+- 深讀：值得，最適合做範圍小的融合消融；不是 world model，也不是已證明可跨任務共享的通用 renderer，本文共享範圍是同一任務內的不同政策。
+

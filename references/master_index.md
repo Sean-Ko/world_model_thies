@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-12-09。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-12-10。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -138,3 +138,9 @@
 - [隨機延遲觀測順序修正](https://github.com/isaac-sim/IsaacLab/commit/1861c351c28c4caa9b121d26992b0d1ad616d9d4)（2026-12-08 10:17）：delay_hold_prob < 1 時 applied lag 每次最多增加一步，避免新輸入反而讀到比上一筆更舊的觀測；預設 1.0 不變，set_time_lag 仍立即套用。官方 lags 1–6、4096 environments 的測試將倒退讀值率降至 0%，但低 hold probability 的平均延遲也變短，消融須記錄實際延遲分布。可用於雙 xArm／雙 UR 的外部與腕部 DINOv3、TSF-85／wrench 不同延遲的模擬壓力測試；不提供硬體時間同步，也非所有亂序封包模型。需既有 Isaac Lab 環境與帶時間戳的序列，不需新硬體。值得深讀延遲模型與測試。
 - [reset 後才拍攝與錄製](https://github.com/isaac-sim/IsaacLab/commit/d6a9cd40bb6684f38680f5623eec0edf46a92472)（2026-12-08 08:45）：統一 reset → forward → render，避免新機器人／箱板 state 配上舊畫面；凍結 camera pose 在 reset 後首次 capture 更新，保留明確 pose override，且不額外推進 actuator command。官方 rebased head 的 70 個 focused tests 通過，含 GPU camera；完整 CI 的已完成結果對應較早 head，Kit／OVStage jobs 曾跳過。適合 DINOv3＋action chunk＋接觸標籤示範錄製；需 GPU 模擬及相機／recording 設定，不需新資料。腕部移動相機不能因此關閉連續 pose 更新。值得優先採用並測試 partial reset、箱板重定位與首幀對齊。
 - [物理時鐘與 MPM overflow 檢查](https://github.com/isaac-sim/IsaacLab/commit/e51928545890336b364a70ac7a7faa7693b03ac4)（2026-12-08 17:04）：改計實際完成的 physics steps，而非 sim.step 呼叫數；修正 Newton folded-decimation 計數、idle step 及 PhysX simulation time；eager MPM 也檢查 sparse-grid overflow。官方 21 個 MDP2 tasks 通過，完整 suite 與 PhysX／Kit environment tests 未在當地執行。可讓折箱 future horizon、DINOv3 影像與接觸訊號使用一致模擬時間；TSF-85 實機時間戳仍須自建。需既有模擬、固定 dt／decimation 設定，不需新感測器。自訂 PhysicsManager 的 step／after_replay 必須回傳積分步數，屬介面 breaking change。用 Newton／自訂 backend 時值得深讀；這不新增紙箱塑性或損傷模型。
+
+| 108 | 2026 | [Touch in the Loop／TouchAtlas／TouchCompass](https://arxiv.org/abs/2612.13532) · [程式預告](https://github.com/bl9cksheep/touch-in-the-loop-code) · [資料](https://huggingface.co/datasets/bl9cksheep/TouchAtlas) · [模型預告](https://huggingface.co/bl9cksheep/TouchCompass) | 視觸覺 WAM／接觸回饋 | 程式僅 README、權重未上傳；資料需核准取得 ModelScope 連結 | xArm 單臂雙視角；將 TSF-85 即時修正傳回下一段預測，雙臂折箱需自建移植 |
+| 109 | 2026 | [CIVI](https://arxiv.org/abs/2612.13510) | 力覺—視覺融合／影像介面 | 論文；未核實官方程式、資料與權重 | 將接觸負載編入影像，對比 DINOv3 token fusion；不是 TSF-85 即插即用或 DINOv3 原生驗證 |
+| 110 | 2026 | [VLA-HIL](https://arxiv.org/abs/2612.13613) · [匿名原始碼](https://anonymous.4open.science/r/VLA_HIL-4886/) | Isaac Sim／板端閉迴路評估 | 論文與作者程式連結；程式完整性未核實 | 同政策比較桌機／板端的時延、平滑與碰撞；雙 xArm／雙 UR、TSF-85 需擴充 |
+
+日期：上述三篇均為 2026-12-08 UTC 提交、12-09 cs.RO 公告；2026-12-10 新增核對，詳見 [當月日報](../daily/2026-12.md)。

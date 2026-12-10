@@ -131,3 +131,17 @@
 - [隨機延遲觀測順序修正](https://github.com/isaac-sim/IsaacLab/commit/1861c351c28c4caa9b121d26992b0d1ad616d9d4)（2026-12-08 10:17）：delay_hold_prob < 1 時 applied lag 每次最多增加一步，避免新輸入反而讀到比上一筆更舊的觀測；預設 1.0 不變，set_time_lag 仍立即套用。官方 lags 1–6、4096 environments 的測試將倒退讀值率降至 0%，但低 hold probability 的平均延遲也變短，消融須記錄實際延遲分布。可用於雙 xArm／雙 UR 的外部與腕部 DINOv3、TSF-85／wrench 不同延遲的模擬壓力測試；不提供硬體時間同步，也非所有亂序封包模型。需既有 Isaac Lab 環境與帶時間戳的序列，不需新硬體。值得深讀延遲模型與測試。
 - [reset 後才拍攝與錄製](https://github.com/isaac-sim/IsaacLab/commit/d6a9cd40bb6684f38680f5623eec0edf46a92472)（2026-12-08 08:45）：統一 reset → forward → render，避免新機器人／箱板 state 配上舊畫面；凍結 camera pose 在 reset 後首次 capture 更新，保留明確 pose override，且不額外推進 actuator command。官方 rebased head 的 70 個 focused tests 通過，含 GPU camera；完整 CI 的已完成結果對應較早 head，Kit／OVStage jobs 曾跳過。適合 DINOv3＋action chunk＋接觸標籤示範錄製；需 GPU 模擬及相機／recording 設定，不需新資料。腕部移動相機不能因此關閉連續 pose 更新。值得優先採用並測試 partial reset、箱板重定位與首幀對齊。
 - [物理時鐘與 MPM overflow 檢查](https://github.com/isaac-sim/IsaacLab/commit/e51928545890336b364a70ac7a7faa7693b03ac4)（2026-12-08 17:04）：改計實際完成的 physics steps，而非 sim.step 呼叫數；修正 Newton folded-decimation 計數、idle step 及 PhysX simulation time；eager MPM 也檢查 sparse-grid overflow。官方 21 個 MDP2 tasks 通過，完整 suite 與 PhysX／Kit environment tests 未在當地執行。可讓折箱 future horizon、DINOv3 影像與接觸訊號使用一致模擬時間；TSF-85 實機時間戳仍須自建。需既有模擬、固定 dt／decimation 設定，不需新感測器。自訂 PhysicsManager 的 step／after_replay 必須回傳積分步數，屬介面 breaking change。用 Newton／自訂 backend 時值得深讀；這不新增紙箱塑性或損傷模型。
+
+## 2026-12-10：新增 3 篇接觸學習／部署評估論文
+
+核對日期：2026-12-10。三篇均列入 arXiv 2026-12-09 cs.RO 公告；v1 提交為 2026-12-08 UTC（臺北為 12-09），不是 12-10 才發表。均未在既有 master／CSV 收錄。研究用途為移植建議，不表示作者已驗證雙臂紙箱折疊。
+
+### 110｜VLA-HIL：Hardware-Aware Closed-Loop Evaluation
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.13613)、[全文](https://arxiv.org/html/2612.13613v1)、[作者提供的匿名程式庫](https://anonymous.4open.science/r/VLA_HIL-4886/)。v1：2026-12-08 18:04:42 UTC／12-09 02:04 臺北。
+- 新意：將真實推論板接到 Isaac Sim 閉迴路，同時量測延遲、能耗、成功率、平滑度與碰撞，而不是只比模型 FPS。HTTP/JSON 傳送影像與關節 state；區分等待推論的同步模式與物理繼續前進的非同步模式。
+- 公開狀態：論文公開且作者提供匿名原始碼連結；本次頁面無可讀檔案內容，未核實安裝、訓練、checkpoint 或腳本完整性，因此不標為可直接執行。
+- 硬體與資料：原文 Isaac Sim 6.0、單 Franka Panda、SmolVLA、Orin NX 及 RTX 5090，80 組腳本示範轉 LeRobot；不是雙 xArm 或紙箱 benchmark。沿用原配置需能跑 Isaac Sim 的主機、實體推論板與網路；原理可先套到現有主機與板端，不必購買同型號。
+- 研究用途：雙 xArm／雙 UR 折箱可以相同相機、示範與政策比較桌機與板端，量測端到端 observation age、action queue、掉幀、過壓與雙臂碰撞；TSF-85 應額外保留快速本地安全迴路。論文 inference latency 排除通訊，部署需另外計算；接觸監測不是政策輸入，也不提供安全保證。Thor／5080／TensorRT 效益須另實測，本文無直接結論。
+- 深讀：近期要做板端部署則值得先看系統圖與執行排程；若目前只訓練，優先度低於前兩篇。
+
