@@ -95,3 +95,17 @@
 
 - [BiWAM](https://arxiv.org/abs/2612.01138)（[專案頁](https://frank-f2022.github.io/projects/BiWAM)、[官方倉庫](https://github.com/Frank-F2022/BiWAM)）：把共享場景拆成左右臂各自的 visual state，再讓每一臂的 future consequence 讀取兩臂先前 joint actions，最後輸出同步 14D action chunk。這比把雙臂直接塞成單一 token 更貼近「一臂撐板、另一臂翻板／壓折」的因果互動；但官方倉庫目前仍為空白，不能直接重現或微調。
 - [JAM](https://arxiv.org/abs/2612.00657)（[程式](https://github.com/lixuan27/JAM-official)）：world stream 與 action stream 在每層雙向交換資訊，並加入 embodiment-agnostic 的 2D Motion Tracks，使無 action 的人類影片也能參與預訓練；部署時可只輸出 action，不必生成未來影像。公開程式包含模型、flow-matching objective、FSDP 訓練、六種推論模式與離線評估，但缺資料準備、資料設定、checkpoint、實機 LoRA 與 benchmark 閉迴路 client，屬「部分可執行」而非完整復現。
+
+## 2026-12-11：3 項新增／官方實質更新
+
+核對日期：2026-12-11。以 arXiv 新公告與官方程式更新判斷新鮮度，以下 v1 提交日不等於本次收錄日。已比對 master_index.md 與 references.csv 去重。研究用途屬移植建議，不表示作者已完成雙 xArm／雙 UR 紙箱折疊。
+
+### 113｜DejaWorld：In-Context Dynamics Grounding
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.15199)、[全文](https://arxiv.org/html/2612.15199v1)、[專案](https://dejaworld.github.io/)。v1：2026-12-09 15:55 UTC／臺北 12-09 23:55。
+- 新意：相同數值 action 在不同機器人、相機與座標約定可能產生不同影像效果；以 query-dependent selector 從本設定的過往 video-action segments 選 context，讓 frozen video world model 依經驗預測候選動作後果，而非每次換設定就微調。它是 action-conditioned world model，不是直接輸出動作的完整 WAM。
+- 公開狀態：論文與專案公開；官方頁僅提供 paper／arXiv，未見程式、資料或權重下載，不標可執行。
+- 所需資料／硬體：帶時間對齊的 RGB、action、episode history／experience bank；預測與候選動作評分計算。官方有單／雙臂與不同視角評估，但不能宣稱已支援 xArm／UR 折箱或 TSF-85；沒有現成 checkpoint 時不能估計本機顯存門檻。
+- 具體用途：將紙箱撐板、翻板、壓折與恢復片段存為有階段／相機／控制約定的經驗庫；先檢索相似互動，再檢查候選動作是否失去支撐。DINOv3 可作自建檢索基線，TSF-85 可作額外接觸分組，但這是研究延伸，不是作者已公開的模組。不得讓未來畫面進入 query context；經驗庫要分訓練／測試，並記錄累積損傷與折痕歷史，避免把不可逆變形當同一狀態。
+- 深讀：值得讀經驗選擇與資料切分設計，短期重現優先度低於 RobotDLSS；它不直接估紙箱彈塑性，也不保證 imagined video 物理正確。
+

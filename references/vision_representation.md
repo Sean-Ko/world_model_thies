@@ -44,3 +44,17 @@
 ## 2026-11-28 實質更新
 
 - [Isaac Lab：camera skew 的 perspective depth 修正](https://github.com/isaac-sim/IsaacLab/commit/5a9126d35450acb1887828b3c12bb92bf5827a0f)：`orthogonalize_perspective_depth()` 現在會納入內參矩陣的 skew 項，先還原正規化 camera ray，再把 perspective range 換成 orthogonal depth；skew 為 0 時維持既有結果。這會直接影響腕部與外部 RGB-D 的點雲、跨視角對齊、折線／箱板幾何標籤，以及餵給 DINOv3 adapter 的深度輔助訊號。官方新增 batched NumPy 對照回歸測試，CPU math tests 為 123 passed、3 skipped；完整 GPU／模擬器整合測試未執行，因此導入既有 Isaac 場景後仍應用實際相機內參做一次重投影誤差檢查。
+
+## 2026-12-11：3 項新增／官方實質更新
+
+核對日期：2026-12-11。以 arXiv 新公告與官方程式更新判斷新鮮度，以下 v1 提交日不等於本次收錄日。已比對 master_index.md 與 references.csv 去重。研究用途屬移植建議，不表示作者已完成雙 xArm／雙 UR 紙箱折疊。
+
+### 111｜RobotDLSS：Sim-to-Real Rendering from Reference Images
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.14021)、[專案](https://allenai.github.io/RobotDLSS/)、[程式](https://github.com/allenai/RobotDLSS)、[模型檔案](https://huggingface.co/allenai/RobotDLSS/tree/main)、[資料](https://huggingface.co/datasets/allenai/RobotDLSS-MolmoSpaces)、[Isaac Lab 輸入說明](https://github.com/allenai/RobotDLSS/blob/main/docs/inputs.md)。v1：2026-12-08 21:56 UTC（臺北 12-09 05:56）；本次另核實 12-10 官方實質更新：14:35 的 reference K/c2w 支援 [4d9fd4e](https://github.com/allenai/RobotDLSS/commit/4d9fd4e3f1d1d426d1ac715c6cc1ddbb6af543d8)，15:57 的雙臂 FR3／G1／ALOHA 範例 [8e80aa7](https://github.com/allenai/RobotDLSS/commit/8e80aa7b274fc07bb08ead32be4ed2147eef3327)（臺北）。
+- 新意：以 DINOv3-L 初始化的跨視角／reference backbone 搭配單步 diffusion rendering，將模擬 RGB 依真實照片轉成較真實外觀，目標是保留模擬幾何與標籤；不是 action policy，也不是紙箱物理模型。
+- 公開狀態：推論程式／CLI／Python API、模型權重、config、checksum 與範例已核實存在；程式樹有實作，不是占位。訓練碼明確未公開。本次僅靜態查核，未安裝或跑 GPU；授權需依 DINOv3／FLUX 等條款，README 說明 license texts 尚非最終。
+- 所需資料／硬體：Linux NVIDIA GPU；官方單視角約 17 GiB、建議 24 GB 以上，3-view fast 案例約 25 GiB peak，16 GB 卡不可假定直接跑。模型約 13 GB 快取；1–8 張真實參考照片與模擬影片，建議 depth／instance ids／camera pose。移動腕部相機需逐幀 c2w；Isaac Lab 用 distance_to_image_plane 與明確 ROS/OpenGL 相機座標，不可誤用 quat_w_world。
+- 具體用途：從 Isaac Lab 的外部＋雙腕相機回放折箱示範，先以小段重渲染測試 DINOv3 特徵是否更接近實拍、折線與接觸區域是否保留。與 TSF-85／wrench／action 保持原時間戳配對，不能從渲染圖推稱觸覺／塑性已校正；薄折痕、遮擋與長序列漂移仍要量測。最新 stream README 約 12 FPS，不宜把論文 14.5 FPS 直接視為本機或多視角即時速度。
+- 深讀：值得先讀 docs/inputs.md 與 examples.md，優先作離線資料增強，不先投入完整模型訓練。
+

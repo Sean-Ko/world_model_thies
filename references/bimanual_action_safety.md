@@ -145,3 +145,18 @@
 - 研究用途：雙 xArm／雙 UR 折箱可以相同相機、示範與政策比較桌機與板端，量測端到端 observation age、action queue、掉幀、過壓與雙臂碰撞；TSF-85 應額外保留快速本地安全迴路。論文 inference latency 排除通訊，部署需另外計算；接觸監測不是政策輸入，也不提供安全保證。Thor／5080／TensorRT 效益須另實測，本文無直接結論。
 - 深讀：近期要做板端部署則值得先看系統圖與執行排程；若目前只訓練，優先度低於前兩篇。
 
+
+## 2026-12-11：3 項新增／官方實質更新
+
+核對日期：2026-12-11。以 arXiv 新公告與官方程式更新判斷新鮮度，以下 v1 提交日不等於本次收錄日。已比對 master_index.md 與 references.csv 去重。研究用途屬移植建議，不表示作者已完成雙 xArm／雙 UR 紙箱折疊。
+
+### 112｜PRESAGE：Predictive RErouting for Safe Action GEneration
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.14886)、[官方專案與失敗案例](https://gabrielpeixoto-cvai.github.io/en/projects/presage/)。v1：2026-12-09 12:27 UTC／臺北 12-09 20:27。
+- 新意：在 frozen diffusion／flow／VLA 外加不重訓的 CBF／MPC safety layer，使用全臂與被搬運物的 capsule 距離和障礙運動預測，讓軌跡繞開障礙，不只保護 TCP 或遇障停車；可在生成、執行或兩者加入約束。
+- 公開狀態：論文、專案圖表與影片公開；未核實到官方可下載程式、資料、設定或 checkpoints，不標可直接跑。
+- 所需資料／硬體：現有政策輸出、關節 state、運動學／連桿與被夾物幾何、障礙位姿與速度、能及時求解的控制主機；實機原文為 Realman＋D435 proof of concept，非雙 xArm／UR 紙箱實測。Isaac 先用 ground truth，再加入深度遮擋與延遲。
+- 具體用途：為雙 xArm／雙 UR 的 ACT／GAWM decoder 外加全臂安全層，先將另一臂與夾持紙箱作移動幾何對象；雙臂共同搬折不能簡化成互相獨立逃避，還需共同支撐／接觸許可／變形包絡。DINOv3 不能單獨提供具公尺尺度的安全距離；TSF-85 可另作過壓／滑移限幅，但本文未提供該融合。
+- 重要限制：官方明列感知誤差、高速障礙、多重約束不可行與控制延遲下仍會碰撞，不能視為無條件安全保證。紙箱—夾爪的預期接觸與臂間禁止碰撞須分開定義。
+- 深讀：高優先，先讀全臂 geometry／execution filter 及 perception failure cases；不必先啃 56 頁全部推導。
+

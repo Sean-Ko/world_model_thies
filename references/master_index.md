@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-12-10。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-12-11。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -144,3 +144,9 @@
 | 110 | 2026 | [VLA-HIL](https://arxiv.org/abs/2612.13613) · [匿名原始碼](https://anonymous.4open.science/r/VLA_HIL-4886/) | Isaac Sim／板端閉迴路評估 | 論文與作者程式連結；程式完整性未核實 | 同政策比較桌機／板端的時延、平滑與碰撞；雙 xArm／雙 UR、TSF-85 需擴充 |
 
 日期：上述三篇均為 2026-12-08 UTC 提交、12-09 cs.RO 公告；2026-12-10 新增核對，詳見 [當月日報](../daily/2026-12.md)。
+
+| 111 | 2026 | [RobotDLSS](https://arxiv.org/abs/2612.14021) · [程式](https://github.com/allenai/RobotDLSS) · [模型](https://huggingface.co/allenai/RobotDLSS) | DINOv3／多視角 sim-to-real rendering | 推論、權重、設定與範例公開；訓練碼未公開 | Isaac Lab 外部／腕部影像重渲染；檢查折痕幾何與 TSF-85/action 配對，非紙箱物理模型 |
+| 112 | 2026 | [PRESAGE](https://arxiv.org/abs/2612.14886) · [專案](https://gabrielpeixoto-cvai.github.io/en/projects/presage/) | 全臂預測避碰／安全 filter | 論文與專案；未核實官方程式／資料 | frozen action decoder 外層的全臂與夾物距離約束；雙臂共同支撐、預期接觸與過壓須自建 |
+| 113 | 2026 | [DejaWorld](https://arxiv.org/abs/2612.15199) · [專案](https://dejaworld.github.io/) | action-conditioned world model／經驗檢索 | 論文與專案；未見程式、資料或權重 | 以過往 video-action 片段適應相機／控制差異；DINOv3 檢索與 TSF-85 接觸分組屬待驗證延伸 |
+
+2026-12-11 核對：RobotDLSS v1 為 12-08 UTC，本次另納入 12-10 官方 reference-camera 與雙臂範例實質更新；PRESAGE／DejaWorld v1 為 12-09 UTC。詳見 [日報](../daily/2026-12.md)。
