@@ -160,3 +160,17 @@
 - 重要限制：官方明列感知誤差、高速障礙、多重約束不可行與控制延遲下仍會碰撞，不能視為無條件安全保證。紙箱—夾爪的預期接觸與臂間禁止碰撞須分開定義。
 - 深讀：高優先，先讀全臂 geometry／execution filter 及 perception failure cases；不必先啃 56 頁全部推導。
 
+
+## 2026-12-12：3 篇新收錄（arXiv 12-11 公告）
+
+核對日期：2026-12-12。以下 v1 均於 2026-12-10 UTC 提交、列入 12-11 cs.RO 公告；提交時間不等於本次收錄時間。已比對 master／CSV 去重。用途為雙 xArm／雙 UR 紙箱折疊與逆物流的移植建議，非作者已驗證該任務。
+
+### 114｜CodeScaff：從腳本到能恢復的雙臂視覺政策
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.16912)、[專案](https://123qwedsa123.github.io/CodeScaff/)、[程式](https://github.com/123qwedsa123/CodeScaff)、[最小流程](https://github.com/123qwedsa123/CodeScaff/blob/main/examples/reach_push_arm/run_end_to_end.py)。v1：2026-12-10 15:17:10 UTC／臺北 12-10 23:17。
+- 新意：腳本不是最終控制器，而是成功中間狀態與探索提示；critic 認為腳本 action 優於 actor 時才模仿。先學 state-based RL teacher，再由多相機視覺 BC 與 teacher DAgger 修正學生。不是只在 BC 輸出上加 residual RL，也不是無條件認為腳本正確。
+- 公開狀態：可執行框架與最小範例已公開，核實存在 trainer.py、dagger.py、policy.py、generic_bimanual.yaml 與具實作的 end-to-end 3-DoF pushing demo。本次未安裝或實跑。公開倉庫不含論文機器人的專有模型、標定、硬體驅動；不能等同完整復現論文雙臂真機。
+- 所需資料／硬體：先跑最小 MuJoCo CPU/GPU 範例；移植需自備雙 xArm／UR 的 URDF/MJCF、joint/action/camera 定義、TaskHooks、reward/success/reset 與初始 scaffold。論文用 MuJoCo Warp 物理與 Isaac Sim 影像，不是現成 Isaac Lab 全流程。README 的最小測試耗時不代表訓練雙臂任務成本。
+- 具體用途：把折箱的撐板、翻板、壓折寫成初始 scaffold，再用滑移、初始偏差與接觸擾動學恢復；teacher corrections 補足 BC 沒見過的狀態。DINOv3 encoder 與 TSF-85 觀測／獎勵需自建整合；訓練要隔離 train/exam starts。紙箱彈塑性不準時，RL 也可能學到錯的 simulator 接觸。
+- 深讀：最高優先，先看 Q-filter、reverse curriculum、DAgger 與 data/deploy contract，再從 minimal demo 驗證管線，不直接啟動大規模折箱訓練。
+

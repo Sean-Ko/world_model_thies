@@ -109,3 +109,18 @@
 - 具體用途：將紙箱撐板、翻板、壓折與恢復片段存為有階段／相機／控制約定的經驗庫；先檢索相似互動，再檢查候選動作是否失去支撐。DINOv3 可作自建檢索基線，TSF-85 可作額外接觸分組，但這是研究延伸，不是作者已公開的模組。不得讓未來畫面進入 query context；經驗庫要分訓練／測試，並記錄累積損傷與折痕歷史，避免把不可逆變形當同一狀態。
 - 深讀：值得讀經驗選擇與資料切分設計，短期重現優先度低於 RobotDLSS；它不直接估紙箱彈塑性，也不保證 imagined video 物理正確。
 
+
+## 2026-12-12：3 篇新收錄（arXiv 12-11 公告）
+
+核對日期：2026-12-12。以下 v1 均於 2026-12-10 UTC 提交、列入 12-11 cs.RO 公告；提交時間不等於本次收錄時間。已比對 master／CSV 去重。用途為雙 xArm／雙 UR 紙箱折疊與逆物流的移植建議，非作者已驗證該任務。
+
+### 116｜WM4VLA：用執行時刻的預測畫面補償延遲
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.17132)、[全文](https://arxiv.org/html/2612.17132v1)、[專案](https://wm4vla.github.io/)、[程式](https://github.com/ky-ji/WM4VLA)、[訓練指南](https://github.com/ky-ji/WM4VLA/blob/main/metaworld/README.md)、[官方模型頁](https://huggingface.co/Kerwin0001/WM4VLA)。v1：2026-12-10 17:13:33 UTC／臺北 12-11 01:13。
+- 新意：依已承諾執行的 action prefix 與實測排程 horizon，直接預測下一個 chunk 開始執行時的影像，再交給 VLA；不生成中間所有影格。WM4VLA 可接 frozen policy；WM4VLA+ 額外讓 policy 適應預測畫面。world-model 自己的延遲也要算入 horizon。
+- 公開狀態：模型／資料處理／訓練／蒸餾／加速與 Meta-World、Kinetix 評估程式及設定有實際內容，非 README 占位；metaworld README 提供完整階段與 LeRobot v2.1 meta/tasks.jsonl 相容性提醒。README 宣稱 HF 含 LightVAE、Cosmos 1-step、policy、norm_stats 等 checkpoints，但本次 HF tree 讀取失敗，未獨立核對權重檔案或下載，分類為程式公開／權重待核實，不宣稱端到端已重現。
+- 所需資料／硬體：同步影像、action prefix、robot state 與端到端延遲紀錄；原真機為單 FR3 雙 RGB 視角，20 Hz 控制，4090 上 world model 與 pi0.5 共用 GPU。完整訓練指南含 8-GPU 步驟；4090 推論數字不表示單張 16 GB 卡能訓練或可直接部署 Thor。
+- 效能邊界：31.3 ms 是暖機後 world-model image-to-image latency，不是完整 VLA＋通訊＋控制迴路。原文指出共用 GPU 顯存增加、單幀難觀測獨立物體速度、長 horizon 預測誤差。
+- 具體用途：雙 xArm／UR 折箱時，另一臂已在生成延遲中移動箱板，可比較 stale RGB、proprio-only 延遲補償與 future-image 三組；未預期滑移／過壓仍應由 TSF-85 即時實測與安全層處理，不能以想像觸覺取代感測。DINOv3 latent 預測版是後續改造，非官方原生支援；Isaac Lab 與雙臂 action space 需另接。
+- 深讀：值得看排程圖與 benchmark，實作上先量測自己的完整延遲，再決定是否加 world model，避免預測成本大於收益。
+

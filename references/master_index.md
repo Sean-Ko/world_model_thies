@@ -1,6 +1,6 @@
 # 文獻與實作總索引
 
-最後核對：2026-12-11。排序以目前研究價值為主，不代表論文品質排名。
+最後核對：2026-12-12。排序以目前研究價值為主，不代表論文品質排名。
 
 | ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 對雙臂折箱的用途 |
 |---:|:---:|---|---|---|---|
@@ -150,3 +150,9 @@
 | 113 | 2026 | [DejaWorld](https://arxiv.org/abs/2612.15199) · [專案](https://dejaworld.github.io/) | action-conditioned world model／經驗檢索 | 論文與專案；未見程式、資料或權重 | 以過往 video-action 片段適應相機／控制差異；DINOv3 檢索與 TSF-85 接觸分組屬待驗證延伸 |
 
 2026-12-11 核對：RobotDLSS v1 為 12-08 UTC，本次另納入 12-10 官方 reference-camera 與雙臂範例實質更新；PRESAGE／DejaWorld v1 為 12-09 UTC。詳見 [日報](../daily/2026-12.md)。
+
+| 114 | 2026 | [CodeScaff](https://arxiv.org/abs/2612.16912) · [程式](https://github.com/123qwedsa123/CodeScaff) | 腳本引導 RL／雙臂／DAgger | 訓練框架與最小範例公開；無專有機器人資產或驅動 | 折箱階段腳本轉能恢復的視覺 action-chunk policy；DINOv3、TSF-85 與紙箱物理需自建 |
+| 115 | 2026 | [TouchMeter](https://arxiv.org/abs/2612.17163) · [專案](https://zijian-wu.github.io/TouchMeter/) | 觸覺事件／reward model | Code／Data／Model 均 Coming Soon | 用抓牢、滑移、折到位等事件監督折箱進度；非 TSF-85 即插即用 |
+| 116 | 2026 | [WM4VLA](https://arxiv.org/abs/2612.17132) · [程式](https://github.com/ky-ji/WM4VLA) · [模型頁](https://huggingface.co/Kerwin0001/WM4VLA) | 執行時間對齊／world-model foresight | 訓練、蒸餾、加速與評估程式公開；HF 檔案本次未能獨立核實 | 依 committed actions 預測 chunk 執行時畫面；雙臂折箱需另接，觸覺安全不可依賴預測 |
+
+2026-12-12 核對：三篇 v1 均為 12-10 UTC，12-11 arXiv 公告；完整用途／資料硬體／限制見 [日報](../daily/2026-12.md)。

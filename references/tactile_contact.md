@@ -102,3 +102,17 @@
 - 研究用途：紙箱外觀相同但接觸負載不同時，可比較「RGB-only」「DINOv3＋wrench/tactile tokens」「接觸資訊 image residual」三組，檢查是否分得出空壓／壓折／卡住。TSF-85 壓力不能直接當完整 6D wrench；需要另設 encoder 或搭配已標定 F/T。雙 xArm／雙 UR 協同、紙箱塑性與安全限幅仍自建。
 - 深讀：值得，最適合做範圍小的融合消融；不是 world model，也不是已證明可跨任務共享的通用 renderer，本文共享範圍是同一任務內的不同政策。
 
+
+## 2026-12-12：3 篇新收錄（arXiv 12-11 公告）
+
+核對日期：2026-12-12。以下 v1 均於 2026-12-10 UTC 提交、列入 12-11 cs.RO 公告；提交時間不等於本次收錄時間。已比對 master／CSV 去重。用途為雙 xArm／雙 UR 紙箱折疊與逆物流的移植建議，非作者已驗證該任務。
+
+### 115｜TouchMeter：以接觸事件判斷任務進度
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.17163)、[專案](https://zijian-wu.github.io/TouchMeter/)。v1：2026-12-10 17:31:21 UTC／臺北 12-11 01:31。
+- 新意：reward model 同時預測 progress、interaction keyframe 與 next-event countdown，用光學觸覺變化／夾爪狀態轉換定位接觸事件，避免把經過時間或手臂移動誤當任務進展；預訓練允許不同模態子集，支援 RGB-only 推論。不是 action decoder。
+- 公開狀態：僅公告；官方頁的 Code／Data／Model 均為 Coming Soon，未核實可下載程式或權重。
+- 所需資料／硬體：若借用設計，需同步 RGB、夾爪開度、觸覺歷史與接觸／滑移／放手事件及任務指令。原方法使用 optical tactile，TSF-85 壓力陣列需另做 encoder 與標定，不能宣稱原生適用。完整模型含 4B multimodal backbone，公開前無法核對本機實際顯存。
+- 具體用途：區分紙箱「碰到」「抓牢」「折到位」「卡扣閉合」，讓等待持壓不被當成停滯、來回空動不獲得虛假進度。先以 DINOv3＋TSF-85 建立輕量事件分類／reward baseline；同時保留幾何完成度與過壓懲罰，不能以壓力上升直接當折箱成功。可做資料篩選、失敗提示與 residual RL reward 參考，非安全認證。
+- 深讀：值得先讀事件定義與 evaluation shortcut 控制，不急著重建 4B 模型；目前只適合方法與標註設計。
+
