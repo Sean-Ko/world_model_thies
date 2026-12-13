@@ -116,3 +116,18 @@
 - 具體用途：區分紙箱「碰到」「抓牢」「折到位」「卡扣閉合」，讓等待持壓不被當成停滯、來回空動不獲得虛假進度。先以 DINOv3＋TSF-85 建立輕量事件分類／reward baseline；同時保留幾何完成度與過壓懲罰，不能以壓力上升直接當折箱成功。可做資料篩選、失敗提示與 residual RL reward 參考，非安全認證。
 - 深讀：值得先讀事件定義與 evaluation shortcut 控制，不急著重建 4B 模型；目前只適合方法與標註設計。
 
+
+## 2026-12-13：3 項官方實質更新（非新增論文）
+
+日期採 Asia/Taipei。本次僅更新既有 TouchCompass（108）及 Isaac Lab（45），不新增重複文獻 ID。本次為官方原始碼／文件靜態查核，未在實機或 GPU 執行。
+
+### 1｜TouchCompass／Hephaestus 初次程式釋出
+
+- 更新：2026-12-13 02:57（[初次釋出](https://github.com/bl9cksheep/touch-in-the-loop-code/commit/74962a1c00197f60ff3b46ea1efac0d4c90bf306)）；[最新 README](https://github.com/bl9cksheep/touch-in-the-loop-code/blob/main/README.md) 04:20 的調整僅移動 release note，不另計新項目。
+- 實質差異：由僅 README 變為可安裝模型架構與 Hephaestus 採集／匯入／品質檢查／審閱／NPZ 匯出工具。已核實 [device adapters](https://github.com/bl9cksheep/touch-in-the-loop-code/blob/main/hephaestus/devices.py)、[recorder](https://github.com/bl9cksheep/touch-in-the-loop-code/blob/main/hephaestus/record.py)、模型 feedback／world_model、tests 與 station 設定均有實作，不是占位檔。
+- 公開程度：部分公開。採集／離線工具與架構可用於開始實作；README 仍明列完整訓練、推論程式與預訓練 checkpoints 待後續釋出。HF 模型與資料頁本次讀取失敗，不能宣稱新增權重或資料。
+- 具體用途：最貼近雙 xArm 紙箱示範的資料管線；先借用 wrist/global RGB、arm、gripper command/readback、wrist wrench 與雙指資料的 episode 邊界、missing-frame／stale 檢查和 success/recovery/failure 標註，再接 DINOv3 features。原配置單 xArm 7＋RealSense＋Xense＋Robotiq，雙臂／TSF-85／UR 需改 adapters、schema 與共同時鐘；兩個 station 的 monotonic 時間不能直接互比。
+- 關鍵限制：所謂 capture/arrival time 是主機採樣估計；record.py 對 camera 以 read 完成時刻記時間，非硬體曝光同步。動作匯出為下一網格的 demonstrated TCP＋requested gripper，不等同所有底層原始控制命令。模型預設約 6.77B 參數；meta-device 檢查不代表 16 GB GPU 能訓練／推論。
+- 所需：離線工具 Python 3.10+、NumPy/SciPy/OpenCV；真機需 vendor SDK，VR 另需 XRoboToolkit 並可能發送實機命令。原全量錄製約 160 MB/s、10 GB/min，TSF-85 改版仍需自測吞吐。先被動 preflight／record，不先開 VR。
+- 深讀：最高優先讀 [collection guide](https://github.com/bl9cksheep/touch-in-the-loop-code/blob/main/docs/hephaestus.md) 與時間戳實作；不要重複將論文架構當本日新意。
+

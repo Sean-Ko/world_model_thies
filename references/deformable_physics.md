@@ -69,3 +69,17 @@
 - 紙箱實驗用途：可安全平行化不同楊氏模數、阻尼、摩擦、塑性／回彈近似參數；否則 domain randomization 標籤與實際材料狀態可能錯配。
 - 限制：這是索引與 binding 修正，不會自動提供瓦楞紙的彈塑性／損傷模型；surface mesh 放在 asset root 的另一項 cloning 問題仍未由此修正。
 
+
+## 2026-12-13：3 項官方實質更新（非新增論文）
+
+日期採 Asia/Taipei。本次僅更新既有 TouchCompass（108）及 Isaac Lab（45），不新增重複文獻 ID。本次為官方原始碼／文件靜態查核，未在實機或 GPU 執行。
+
+### 2｜Isaac Lab：可參數化 MPM collider 接觸設定
+
+- 更新：2026-12-12 09:08，[官方提交](https://github.com/isaac-sim/IsaacLab/commit/4ce9ba862ea23bf7f3d77316fd867fd35e1ce836)。
+- 新意：新增 MPMCollisionCfg，將 per-shape margin（m）、friction、adhesion（Pa）、projection_threshold（m）透過 collision_props 寫進 USD，再由 Newton importer／clone／finalize 保留。None 不寫入，0 是明確設定；值在模型建立時讀取，建好後改 USD 不影響運行中 solver。Rigid contact 設定不被改寫。
+- 公開程度：已合併 main 的實際程式／測試。官方回報 focused schema/solver tests 67、擴大 schema-writer tests 101 passed，含 CUDA clone 後材質檢查；不等於已驗證紙箱折疊。
+- 具體用途：若紙箱原型採 Newton MPM，可為夾爪與桌面分開掃描摩擦、接觸間距與黏著，檢查撐板／滑動／壓折行為；可配對 DINOv3 影像與實測 TSF-85 接觸資料做校正。但這些是 collider 參數，不是紙板 Young's modulus、折痕剛度、屈服、累積損傷或回彈模型，不能實現「越凹越軟」本構規律。
+- 所需：相容 Newton／Isaac Lab main、MPM 場景與材料／網格設定；實機對應需要壓入／滑動校正資料，無需為此新增相機。若用 shell／rigid-hinge 紙箱模型，本設定不直接適用。
+- 深讀：僅採 MPM 時優先；先用簡化壓入／滑動試片，分離物性與接觸設定，避免把 margin 調大當成材料變軟。
+

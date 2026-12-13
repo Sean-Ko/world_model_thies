@@ -174,3 +174,17 @@
 - 具體用途：把折箱的撐板、翻板、壓折寫成初始 scaffold，再用滑移、初始偏差與接觸擾動學恢復；teacher corrections 補足 BC 沒見過的狀態。DINOv3 encoder 與 TSF-85 觀測／獎勵需自建整合；訓練要隔離 train/exam starts。紙箱彈塑性不準時，RL 也可能學到錯的 simulator 接觸。
 - 深讀：最高優先，先看 Q-filter、reverse curriculum、DAgger 與 data/deploy contract，再從 minimal demo 驗證管線，不直接啟動大規模折箱訓練。
 
+
+## 2026-12-13：3 項官方實質更新（非新增論文）
+
+日期採 Asia/Taipei。本次僅更新既有 TouchCompass（108）及 Isaac Lab（45），不新增重複文獻 ID。本次為官方原始碼／文件靜態查核，未在實機或 GPU 執行。
+
+### 3｜Isaac Lab：顯式 Newton 接觸／約束容量溢位監測
+
+- 更新：2026-12-12 09:22，[官方提交](https://github.com/isaac-sim/IsaacLab/commit/b47385e31eae16db7cf3e233418be542d632dd7b)。
+- 新意：由 debug hooks 改成 NewtonCfg.monitors，MJWarpOverflowMonitorCfg 可 warn 或 raise，保留每個 substep 的 overflow，即使最後 substep 看似正常仍會回報，支援 CUDA graph。預設每 100 physics steps 回報，非逐步即時中止；可調 interval。
+- 公開程度：已合併 main、有實作與 real-GPU eager/replay regression；官方 135 Newton physics tests 通過（較早擴大測試312），本修訂延遲成本未重測。MJWarp overflow monitor 限 GPU MJWarp；MPM sparse-grid 必要檢查仍是另一條 completion check，不能混稱 MPM 接觸監測。
+- 具體用途：雙 xArm／UR 同時壓住箱板、桌面和夾爪接觸變多時，避免 buffer 容量不足產生不可信的動力學軌跡卻被收入 DINOv3／action／觸覺訓練資料。資料採集驗證可設 action=raise、interval=1，並自建失敗 episode 標記／隔離；沒有提供自動資料回滾，也不是防撞或 TSF-85 過壓保護。
+- 所需：GPU MJWarp 模擬、不需新硬體或模型資料。自訂 solver 的 check_step(debug) 改為 check_step()，diagnostic_kinds／init_diagnostics 移除，debug_mode deprecated；需遷移自訂擴充。
+- 深讀：跑大量並行接觸資料時值得；先固定容量與監測設定，再比較 GAWM／LaWAM 成功率，避免將 solver overflow 誤認為模型失敗。
+
