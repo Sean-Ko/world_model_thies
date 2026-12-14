@@ -188,3 +188,17 @@
 - 所需：GPU MJWarp 模擬、不需新硬體或模型資料。自訂 solver 的 check_step(debug) 改為 check_step()，diagnostic_kinds／init_diagnostics 移除，debug_mode deprecated；需遷移自訂擴充。
 - 深讀：跑大量並行接觸資料時值得；先固定容量與監測設定，再比較 GAWM／LaWAM 成功率，避免將 solver overflow 誤認為模型失敗。
 
+
+## 2026-12-14：2 項官方實質更新（非新增論文）
+
+核對既有 master／CSV 與 12-13 日報後，只收錄兩項 12-13 下午合併、前報未收錄的實作更新，不以舊論文湊數。日期採 Asia/Taipei；研究用途是移植建議，不表示已驗證雙 xArm／雙 UR 紙箱摺疊。本次為靜態查核。arXiv cs.RO recent 本次最新公告仍為 12-11；TouchCompass 僅 BibTeX 格式調整不另收錄。
+
+### 1｜Isaac Lab／Newton：直接從 USD 讀取吸盤配置
+
+- 更新：2026-12-13 14:29（臺北）；[官方提交](https://github.com/isaac-sim/IsaacLab/commit/356ed16b8f183862b580468c61b37e659ebc14f9)。
+- 核心變更：SurfaceGripperCfg.prim_path 可直接選 IsaacSurfaceGripper prim，從 attachmentPoints 取得每個吸盤的所在剛體、位置與朝向，不再手抄 tool_offset；吸盤 attachment joints 不再被當成機器人的額外平行關節匯入。每杯仍以四 pads 近似，多杯共享工具的 seal gains／force limits，不能把加杯數當成自動加總吸力。
+- 公開狀態：可採用的 main 程式與測試，非僅公告；本次靜態核對，未安裝或實跑。官方 UR10 長／短吸盤作 60 zero-action steps，另有兩杯 acquire/lift/release/reset 測試；9 杯示範的 56/56 方塊成功是和另一 PR #9625 本地合併後結果，不能視為此提交單獨具備完整示範。
+- 具體用途：雙 xArm／雙 UR 逆物流若考慮一臂吸取、一臂扶持，可先驗證吸盤 TCP／法向、吸取—搬運—放開資料契約，再同步記錄外部／腕部 RGB 供 DINOv3。TSF-85 可裝在另一臂的夾持／支撐接觸處，但需要自建介面、標定與時間同步，本文沒有觸覺融合。
+- 限制：目前 payload 必須是只有一個 box collider 的剛體；不能直接用於柔性箱板、多 collider 紙箱、摺痕附近漏氣或真空氣路建模，也不提供雙臂協調／避碰。不同 environments 的杯布局必須一致。
+- 所需：相容 Isaac Lab main／Newton、正確 author 的 USD suction prim 與 attachment joints；模擬不需新感測器。真機才需吸盤與真空裝置及負壓／拉脫校正資料，不建議只為此更新購買。
+- 深讀：若要研究吸取式拆箱／回收搬運，值得先讀配置與測試；若目前純二指夾爪壓折，先收藏即可。

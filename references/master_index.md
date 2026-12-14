@@ -162,3 +162,9 @@
 - TouchCompass（108）：由 README-only 更新為模型架構與 Hephaestus 採集工具，完整訓練／推論／權重仍待釋出。
 - Isaac Lab（45）：[MPMCollisionCfg](https://github.com/isaac-sim/IsaacLab/commit/4ce9ba862ea23bf7f3d77316fd867fd35e1ce836) 與 [Newton monitors](https://github.com/isaac-sim/IsaacLab/commit/b47385e31eae16db7cf3e233418be542d632dd7b)。前者非紙箱損傷本構模型，後者非實機安全層。
 - 詳見 [當月日報](../daily/2026-12.md)。
+
+## 2026-12-14 官方實質更新
+
+- Isaac Lab（45）：[USD 吸盤 attachment 讀取與匯入修正](https://github.com/isaac-sim/IsaacLab/commit/356ed16b8f183862b580468c61b37e659ebc14f9)（12-13 14:29 臺北），供逆物流剛體吸取原型；僅單 box collider payload，不支援柔性紙箱吸附。
+- Isaac Lab（45）：[Warp 1.20.1 deterministic camera 修正](https://github.com/isaac-sim/IsaacLab/commit/08aaa440ccb99b06a2ef604278c49e9456756941)（12-13 14:18 臺北），供 DINOv3 固定場景／seed replay 消融；非全系統確定性保證，atomic update 限制仍在。
+- 均為 main 實作，未在本地 GPU／實機驗證；雙 xArm／雙 UR、TSF-85 介面與安全層須自建。詳見 [當月日報](../daily/2026-12.md)，不新增重複文獻 ID。

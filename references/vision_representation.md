@@ -58,3 +58,15 @@
 - 具體用途：從 Isaac Lab 的外部＋雙腕相機回放折箱示範，先以小段重渲染測試 DINOv3 特徵是否更接近實拍、折線與接觸區域是否保留。與 TSF-85／wrench／action 保持原時間戳配對，不能從渲染圖推稱觸覺／塑性已校正；薄折痕、遮擋與長序列漂移仍要量測。最新 stream README 約 12 FPS，不宜把論文 14.5 FPS 直接視為本機或多視角即時速度。
 - 深讀：值得先讀 docs/inputs.md 與 examples.md，優先作離線資料增強，不先投入完整模型訓練。
 
+
+## 2026-12-14：Newton 確定性相機實作修正
+
+### 2｜Isaac Lab：修正確定性相機渲染，固定 Warp 1.20.1
+
+- 更新：2026-12-13 14:18（臺北）；[Isaac Lab 提交](https://github.com/isaac-sim/IsaacLab/commit/08aaa440ccb99b06a2ef604278c49e9456756941)、[Warp 官方 release](https://github.com/NVIDIA/warp/releases/tag/v1.20.1)。
+- 核心變更：Isaac Lab 的 pyproject、wheel version table 與 lockfile 改 pin warp-lang 1.20.1，修復 deterministic CUDA kernel 讀 struct-array 內 array field 時的 WarpDeterminismError，讓 Newton camera 的對應渲染路徑能執行。
+- 公開狀態：已合併 main 的依賴修正與上游 bugfix，非新模型／權重；本次未實跑。官方 RTX PRO 6000 Blackwell 在 run_to_run 模式下，16×16 RGB 與 Newton depth/normal reproducer 都從失敗改為通過，各三幀 byte-identical；不能推稱跨 GPU／完整訓練皆完全確定。
+- 具體用途：雙 xArm／雙 UR 折箱消融時，固定 seed／相機／軌跡，減少 DINOv3 視覺差異混入模擬或渲染變動；可先建立單相機 replay baseline，再測腕部＋外部融合。與 TSF-85 的配對、硬體時間戳和感測噪音仍需另外控制，本修正不提供觸覺模擬或融合。
+- 所需：相容 Newton／Isaac Lab 與 NVIDIA CUDA GPU、Warp 1.20.1，使用小型 mesh scene 先驗證；無需新資料、模型 checkpoint 或實體感測器。
+- 限制：同時做 deterministic forward atomic updates 的 kernels 在 1.20.1 仍有已知錯誤。官方標記要 backport release/3.1.0 不等於本次已核實穩定版含修正；不要在既有環境無測試地單獨升依賴。
+- 深讀：正在用 Newton deterministic cameras 才高優先；不必為一般非確定性／其他 renderer 追讀全部原始碼，先做 fail-before／pass-after 小測試。
