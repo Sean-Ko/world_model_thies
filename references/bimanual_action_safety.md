@@ -202,3 +202,26 @@
 - 限制：目前 payload 必須是只有一個 box collider 的剛體；不能直接用於柔性箱板、多 collider 紙箱、摺痕附近漏氣或真空氣路建模，也不提供雙臂協調／避碰。不同 environments 的杯布局必須一致。
 - 所需：相容 Isaac Lab main／Newton、正確 author 的 USD suction prim 與 attachment joints；模擬不需新感測器。真機才需吸盤與真空裝置及負壓／拉脫校正資料，不建議只為此更新購買。
 - 深讀：若要研究吸取式拆箱／回收搬運，值得先讀配置與測試；若目前純二指夾爪壓折，先收藏即可。
+
+## 2026-12-15：2篇新收錄＋1項官方實質更新
+
+已比對master／CSV及前報去重。論文日期分別保留v1提交與arXiv公告日，不把首度收錄當成發表；日期以臺北為準。研究用途是移植建議，不代表作者已完成紙箱任務。
+
+### 117｜CollaParte／Fermata：讓操作臂真正等到合作臂準備好
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.17541)、[全文](https://arxiv.org/html/2612.17541v1)、[官方專案](https://worv-ai.github.io/collaparte/)、[程式](https://github.com/worv-ai/collaparte)、[使用指南](https://github.com/worv-ai/collaparte/blob/main/docs/USAGE.md)。v1：2026-12-10 19:00:04 UTC／12-11 03:00 臺北；列於 12-14 arXiv 新公告，本次 12-15 首次收錄，不是今天才提交。
+- 核心新意：將雙臂示範拆為學習控制的左臂與獨立右臂，僅改右臂暫停／速度，發現 action chunk 在等待期間已包含後續出發動作，讓政策猜時間而非等待觀察到的 cue。Fermata-hold 改寫等待目標為保持姿態，mask 排除出發段 loss，gate 則在推論時判斷等待；hold／mask 配合短 prefix 與重新觀測。
+- 公開狀態：採集、訓練、配置與評估程式有實作；核實 scripts/train.py、fermata/policies/dp.py 的資料集、masked loss、optimizer 和訓練入口，不是 README 占位。官方指南列 HF eval/assets/corpora 及各 policy checkpoints；本次 HF tree 讀取失敗，權重／資產實際檔案未獨立核實，因此不宣稱端到端已可直接重現。未安裝或實跑。
+- 具體用途：雙 xArm／雙 UR 折箱的「先抓牢／先撐穩，再翻板／放手」可標註 wait 與 ready cue，注入 1–2 s、8–16 s 暫停和速度改變，測是否提早失去支撐。若目前承載臂固定，先測支撐建立／解除的條件等待，不必硬套活動 partner benchmark。DINOv3 可保留原 encoder，先改 action targets；TSF-85 穩定接觸可作自建 ready cue，但不是論文原生觸覺模組，也不能只憑有壓力判成功。
+- 所需資料／硬體：同步雙臂 state/action、頭部／腕部 RGB 與 wait 標籤；真機標籤由人工標註。官方為 SAPIEN＋RoboTwin/Fabrica、實機 YAM，非 Isaac／xArm。sim Python3.10、train Python3.12；原 pi0.5 recipe 7–8 GPU，DP 1 GPU，FastWAM16／VPP2 32，不能認為單張4080S可重訓全部。先在小型既有政策做目標改寫消融。
+- 證據與限制：三個真機任務各50示範，8s暫停平均成功22%→50%；不是紙箱實驗。hold 可能傷害原速／更快partner表現，不能一律延長等待。模擬在推論期間暫停、真機推論時保持姿態，未涵蓋完整即時延遲；仍需碰撞與力／壓力獨立限制。
+- 深讀：今天最高優先，先看 action leakage 圖、Fermata target 處理與限制，能先改資料與執行規則，不必先啃大型WAM。
+
+### 3｜Isaac Lab：公開觀測歷史布局與動作名稱
+
+- 更新：2026-12-15 08:08:53（臺北）；[官方提交](https://github.com/isaac-sim/IsaacLab/commit/cbad65e5eb08d2d4f72da08f2abf08d8663aed85)。
+- 核心變更：ObservationManager.group_obs_term_layout 提供各term與歷史樣本在輸出tensor的索引；ActionTerm.action_names提供已解析的關節／腱／座標名稱，未命名term回傳None。也修正time-major history下get_active_iterable_terms可能讀到其他term值。
+- 公開狀態：已合併main的程式與測試，不是新模型；觀測、action及LEAPP相關tests官方回報通過，本次靜態核實diff，未實跑，不代表穩定版已包含。
+- 具體用途：建立雙xArm／雙UR的observation/action schema，核對左／右關節順序、DINOv3特徵、TSF-85歷史及wrench是否放對位置；可寫自動測試，避免「tensor長度對，但欄位或歷史順序錯」。它不提供硬體時間同步、單位換算、左右臂名稱唯一化或安全控制；自訂term仍需明確命名。
+- 所需：既有Isaac Lab manager-based環境與自訂觀測／動作terms；無需新資料、感測器或checkpoint。勿將layout索引本身當成感測時間戳。
+- 深讀：正在整合多模態資料或部署decoder時值得立刻讀範例；比重寫模型更適合作為管線正確性測試。先用人工可辨識的欄位數值與兩步history做round-trip assertion。

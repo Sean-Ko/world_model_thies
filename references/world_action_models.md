@@ -124,3 +124,17 @@
 - 具體用途：雙 xArm／UR 折箱時，另一臂已在生成延遲中移動箱板，可比較 stale RGB、proprio-only 延遲補償與 future-image 三組；未預期滑移／過壓仍應由 TSF-85 即時實測與安全層處理，不能以想像觸覺取代感測。DINOv3 latent 預測版是後續改造，非官方原生支援；Isaac Lab 與雙臂 action space 需另接。
 - 深讀：值得看排程圖與 benchmark，實作上先量測自己的完整延遲，再決定是否加 world model，避免預測成本大於收益。
 
+
+## 2026-12-15：2篇新收錄＋1項官方實質更新
+
+已比對master／CSV及前報去重。論文日期分別保留v1提交與arXiv公告日，不把首度收錄當成發表；日期以臺北為準。研究用途是移植建議，不代表作者已完成紙箱任務。
+
+### 118｜σ-Shift：不重訓的 flow-WAM 動作生成加速
+
+- 原始連結：[論文](https://arxiv.org/abs/2612.18007)、[全文](https://arxiv.org/html/2612.18007v1)。v1：2026-12-11 05:44:25 UTC／13:44 臺北；列於12-14 arXiv新公告，12-15首次收錄。
+- 核心新意：不從完全噪音端點做一次大步預測，而在中間噪音程度加入歷史動作先驗；手臂以近期趨勢外推，夾爪避免過度偏向保持不開合。兩個噪音程度的候選以同一 batched action-expert evaluation 計算，再依可信度選擇；NFE=1不等於只算一條候選或零額外記憶體。
+- 公開狀態：論文公開，本次未從官方論文核實專案、程式、權重或完整可執行腳本；屬方法公開／尚不可直接執行。
+- 具體用途：若採用 flow-matching action expert，可比較原多步、單步噪音與σ-Shift的總延遲、夾爪切換與閉迴路成功率；適合折箱換手與接觸階段。只改action sampling，不提升DINOv3折痕辨識，也不是GAWM regression decoder的直接插件；ACT／GMM亦不能直接套。TSF-85可額外觸發先驗失效／重規劃，但屬自建延伸，接觸突變時不能盲目延續歷史動作。
+- 所需資料／硬體：已訓練且可存取noise schedule／velocity field的flow-WAM、正規化action與歷史chunk、能放下模型與雙候選batch的GPU；不需額外訓練資料。官方測 FastWAM、ImageWAM、LingBot-VA；模擬為RoboTwin2與LIBERO-Plus，真機單FR3插入三任務，非雙xArm／UR紙箱。
+- 證據與限制：官方policy-call加速依模型為4.5×／1.8×／2.4×，不能視為整個相機—通訊—控制迴路或4080S／Thor同倍提升；one-step也不等於模型輕量。歷史先驗錯誤仍可能帶偏，可信度分數非安全保證。
+- 深讀：已使用flow-WAM且推論延遲成瓶頸才高優先；目前若走DINOv3＋ACT／GAWM小decoder，先收藏即可。

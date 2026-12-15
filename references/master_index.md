@@ -168,3 +168,12 @@
 - Isaac Lab（45）：[USD 吸盤 attachment 讀取與匯入修正](https://github.com/isaac-sim/IsaacLab/commit/356ed16b8f183862b580468c61b37e659ebc14f9)（12-13 14:29 臺北），供逆物流剛體吸取原型；僅單 box collider payload，不支援柔性紙箱吸附。
 - Isaac Lab（45）：[Warp 1.20.1 deterministic camera 修正](https://github.com/isaac-sim/IsaacLab/commit/08aaa440ccb99b06a2ef604278c49e9456756941)（12-13 14:18 臺北），供 DINOv3 固定場景／seed replay 消融；非全系統確定性保證，atomic update 限制仍在。
 - 均為 main 實作，未在本地 GPU／實機驗證；雙 xArm／雙 UR、TSF-85 介面與安全層須自建。詳見 [當月日報](../daily/2026-12.md)，不新增重複文獻 ID。
+
+## 2026-12-15：新增／實質更新
+
+| 117 | 2026 | [CollaParte／Fermata](https://arxiv.org/abs/2612.17541) · [程式](https://github.com/worv-ai/collaparte) | 雙臂時序／action leakage | 採集訓練評估配置有實作；HF資料權重未獨立核實 | 以wait目標／mask／gate避免支撐未就緒就出發；雙xArm／UR、TSF-85 ready cue需移植 |
+| 118 | 2026 | [σ-Shift](https://arxiv.org/abs/2612.18007) | flow-WAM action sampling | 論文；未核實官方程式權重 | 中間噪音＋歷史先驗雙候選單次batch；非GAWM regression／ACT即插即用 |
+
+- 117 v1為12-10 UTC，118為12-11 UTC；兩者列12-14 arXiv新公告，12-15核對。
+- Isaac Lab（45）：[公開observation history布局與action_names](https://github.com/isaac-sim/IsaacLab/commit/cbad65e5eb08d2d4f72da08f2abf08d8663aed85)（12-15 08:08臺北）；可核對DINOv3／TSF-85／雙臂tensor欄位，非硬體同步。
+- 詳細資料硬體、限制及深讀建議見[日報](../daily/2026-12.md)。
