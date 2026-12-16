@@ -177,3 +177,11 @@
 - 117 v1為12-10 UTC，118為12-11 UTC；兩者列12-14 arXiv新公告，12-15核對。
 - Isaac Lab（45）：[公開observation history布局與action_names](https://github.com/isaac-sim/IsaacLab/commit/cbad65e5eb08d2d4f72da08f2abf08d8663aed85)（12-15 08:08臺北）；可核對DINOv3／TSF-85／雙臂tensor欄位，非硬體同步。
 - 詳細資料硬體、限制及深讀建議見[日報](../daily/2026-12.md)。
+
+## 2026-12-16：3篇新收錄
+
+| 119 | 2026 | [SG-Drift](https://arxiv.org/abs/2612.21461) | DINOv3／幾何融合／單步policy | 論文；未核實官方程式權重 | DINOv3＋DA3與training-time action refinement；可先做折箱視覺fusion消融，非world model或接觸安全層 |
+| 120 | 2026 | [SAP](https://arxiv.org/abs/2612.19323) | 手眼空間／跨視角與機器人 | 論文；未核實程式資料權重 | 模擬生成camera EEF輔助標籤減少重錄action；原DINOv2，DINOv3與雙xArm／UR、TSF-85需改造 |
+| 121 | 2026 | [Fin-Ray＋觸覺裝配](https://arxiv.org/abs/2612.19742) · [CAD／程式](https://github.com/mariabuschmann/Master-s-thesis-Buschmann) | 觸覺校正／CoP／柔順指 | CAD、訊號處理與結果公開；硬體特定需移植 | TSF-85法向分布／重心作抓偏修正基線；不可直接當滑移或6D pose，Xela係數與幾何不可照搬 |
+
+三篇列12-15 arXiv公告；v1分別12-14、12-11、12-12 UTC。本次12-16核對，詳細資料／硬體、公開程度與限制見[日報](../daily/2026-12.md)。

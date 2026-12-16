@@ -70,3 +70,27 @@
 - 所需：相容 Newton／Isaac Lab 與 NVIDIA CUDA GPU、Warp 1.20.1，使用小型 mesh scene 先驗證；無需新資料、模型 checkpoint 或實體感測器。
 - 限制：同時做 deterministic forward atomic updates 的 kernels 在 1.20.1 仍有已知錯誤。官方標記要 backport release/3.1.0 不等於本次已核實穩定版含修正；不要在既有環境無測試地單獨升依賴。
 - 深讀：正在用 Newton deterministic cameras 才高優先；不必為一般非確定性／其他 renderer 追讀全部原始碼，先做 fail-before／pass-after 小測試。
+
+## 2026-12-16：3篇新收錄（12-15 arXiv公告）
+
+已與master_index及CSV去重，v1提交日、公告日與本次收錄日分列；原方法均非已驗證雙xArm／雙UR紙箱摺疊。程式檢查為靜態核實，未安裝／執行。
+
+### 119｜SG-Drift：DINOv3＋幾何特徵的一次生成動作策略
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.21461)、[全文](https://arxiv.org/html/2612.21461v1)。v1：2026-12-14 04:22:56 UTC／12:22臺北；列12-15 arXiv公告，12-16首度收錄。
+- 新意：將frozen DINOv3語意特徵和Depth Anything 3幾何特徵融合；在訓練時用同一觀測下的expert與生成action particles建立修正目標，推論直接由noise產生整段動作，不反覆去噪。它是visuomotor policy，不是預測未來物理的完整world model；不同於昨日σ-Shift的免重訓推論修改。
+- 公開狀態：論文公開，本次未從第一手來源核實官方程式、權重與資料下載，不可直接執行。
+- 研究用途：雙xArm／雙UR紙箱可先固定同一action head，比DINOv3-only、DA3-only與fusion，測箱板邊緣、換手與遮擋；不必先重建drifting generator。可離線預算tokens，降低policy訓練成本。TSF-85接觸token／快速修正屬待做延伸，原文沒有觸覺；推估幾何不能替代實測接觸或具公尺尺度的避碰。
+- 資料硬體：RGB／proprio／action示範、預訓練DINOv3與DA3及GPU；官方使用RTX4080訓練，真機AgiBot G01＋頭部D457，各任務50條示範，15Hz，最近3幀、預測8步執行6步。未證明你的4080S完整流程顯存足夠；precompute視覺tokens與只訓融合／policy不同於端到端重訓backbones。
+- 限制：2.197ms是encoded condition之後的action-head latency，不含兩套視覺backbone、相機及通訊；RoboTwin只測6任務，不是全50-task官方GAWM數字可直接橫比。RoboTwin取3個checkpoint最佳、Meta-World取top5，與只報final checkpoint不同。原文仍有柔性物抓不穩與插入不足，不是紙箱形變模型。
+- 深讀：高優先先看SGF與視覺消融；是否換action generator等baseline完成再決定。
+
+### 120｜SAP：不用新增動作示範也能補手眼空間監督
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.19323)、[全文](https://arxiv.org/html/2612.19323v1)。v1：2026-12-11 19:53:01 UTC／12-12 03:53臺北；列12-15 arXiv公告，12-16首度收錄。
+- 新意：用模擬器運動學＋相機幾何生成「相機看到的EEF位置／姿態」標籤，在額外視角或目標機器人的圖片上訓練輔助pose head。action demonstrations仍用來學控制，但新增空間資料不需action labels；部署時丟掉pose head，保持RGB＋proprio輸入與EEF-relative action。
+- 公開狀態：論文公開；本次未從官方論文核實程式、設定、ABC-130K資料或checkpoints下載，不標可直接執行。原visual backbone為DINOv2-L/14，非DINOv3。
+- 研究用途：在Isaac中為雙xArm／UR生成外部／腕部相機不同位置的RGB與各臂camera-frame EEF pose，輔助DINOv3 adapter辨認手與箱板的相對位置；DINOv3替換屬你的消融，不是作者驗證。固定承載臂也可提供空間／支撐標籤；不能因此假定全部遮擋下仍能定位或安全避碰。
+- 資料硬體：正確URDF/USD、共同末端參考frame、robot FK、訓練資料生成用camera內外參，以及少量來源任務動作示範；需GPU渲染／訓練，未核實最低顯存。不需為此購買新深度相機；TSF-85仍要獨立sensor-to-tool標定、單位與時間對齊。
+- 關鍵界線：所謂部署免camera calibration，不等於訓練資料無需幾何校正，也不代表馬達／TCP或雙臂base frame可免標定；兩臂相對action的reference固定在chunk觀測時刻，不可當成逐步累加delta。原方法不預測折痕、紙箱塑性或接觸力。
+- 深讀：高優先讀camera EEF label與action frame約定；比大量重錄相機移位示範更值得先做小實驗。

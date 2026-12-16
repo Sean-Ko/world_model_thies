@@ -131,3 +131,17 @@
 - 所需：離線工具 Python 3.10+、NumPy/SciPy/OpenCV；真機需 vendor SDK，VR 另需 XRoboToolkit 並可能發送實機命令。原全量錄製約 160 MB/s、10 GB/min，TSF-85 改版仍需自測吞吐。先被動 preflight／record，不先開 VR。
 - 深讀：最高優先讀 [collection guide](https://github.com/bl9cksheep/touch-in-the-loop-code/blob/main/docs/hephaestus.md) 與時間戳實作；不要重複將論文架構當本日新意。
 
+
+## 2026-12-16：3篇新收錄（12-15 arXiv公告）
+
+已與master_index及CSV去重，v1提交日、公告日與本次收錄日分列；原方法均非已驗證雙xArm／雙UR紙箱摺疊。程式檢查為靜態核實，未安裝／執行。
+
+### 121｜Fin-Ray＋觸覺：用壓力重心修正抓偏，不先訓練大模型
+
+- 原始來源：[論文](https://arxiv.org/abs/2612.19742)、[全文](https://arxiv.org/html/2612.19742v1)、[作者CAD與程式](https://github.com/mariabuschmann/Master-s-thesis-Buschmann)、[指標程式](https://github.com/mariabuschmann/Master-s-thesis-Buschmann/blob/main/Assembly_tests/Metrics/KET12/evaluation_metrics_KET12.py)。v1：2026-12-12 08:04:46 UTC／16:04臺北；列12-15 arXiv公告，本次為新論文收錄，不宣稱既有CAD／程式今天才發布。
+- 新意：中等剛度Fin-Ray手指搭Xela uSkin和可換矽膠cover，利用contact taxels、force分布與CoP判斷夾取偏差，再修正插入位置或重新抓取；原裝配測試可補償±7mm平移，但旋轉補償有限。
+- 公開狀態：部分公開／需硬體移植。核實有Inventor .ipt CAD、ROS／ROS2 scripts與實際CoP程式、結果表，不是占位；未安裝或實機執行，沒有通用TSF-85／xArm driver或即插即用Isaac資產。程式有固定座標、taxel分組與Xela message依賴，不能直接連你的手臂執行；需檢查ROS環境及依賴授權。
+- 研究用途：先在現有夾爪＋TSF-85做「偏左／偏右／均勻接觸」與保持接觸測試，再輸出有界平移修正給折箱定位／插扣或residual baseline；和DINOv3估計做互補。壓力重心移動不必然是滑移，也可能是紙板彎曲、接觸區變化；要用影像／wrench交叉驗證，不能直接換算完整6D pose。
+- 資料硬體：原文UR5e、商用三軸Xela taxels、柔順指與cover；若借方法，可先用現有TSF-85、已知taxel位置、每點法向標定與少量已知平移資料，不必購買Xela或換Fin-Ray。若要複製機構才需3D列印與矽膠製作。原shear／normal係數與0.1N閾值不能照搬；非均勻taxel面積時要用對應force而非直接pressure加權。
+- 限制：原研究為剛體零件裝配，不是雙臂摺箱；paper sensor spacing為5mm，已讀code的部分位置常數為6.2mm，移植必須以實測幾何取代。紙箱壓皺、塑性及長期遲滯仍需另測；先被動錄資料，不使用未核對的motion scripts。
+- 深讀：最容易先落地；先讀校正、CoP與接觸分布，不必先做深度觸覺模型。
