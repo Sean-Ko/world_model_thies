@@ -185,3 +185,12 @@
 | 121 | 2026 | [Fin-Ray＋觸覺裝配](https://arxiv.org/abs/2612.19742) · [CAD／程式](https://github.com/mariabuschmann/Master-s-thesis-Buschmann) | 觸覺校正／CoP／柔順指 | CAD、訊號處理與結果公開；硬體特定需移植 | TSF-85法向分布／重心作抓偏修正基線；不可直接當滑移或6D pose，Xela係數與幾何不可照搬 |
 
 三篇列12-15 arXiv公告；v1分別12-14、12-11、12-12 UTC。本次12-16核對，詳細資料／硬體、公開程度與限制見[日報](../daily/2026-12.md)。
+
+## 2026-12-17：新增 RoboTouch 與兩項 Isaac Lab 更新
+
+| ID | 年份 | 論文／資源 | 分類 | 公開狀態 | 雙臂飛機盒用途 |
+|---:|:---:|---|---|---|---|
+| 122 | 2026 | [RoboTouch](https://arxiv.org/abs/2612.24575) · [官方程式](https://github.com/yanglei18/RoboTouch) | 視觸覺故障／閉迴路評估 | 故障注入、adapter及範例公開，未實跑 | DINOv3視覺保持不變，測TSF-85斷流、延遲、飽和與左右錯配是否誤放行；雙xArm／雙UR需自接 |
+
+- Isaac Lab（45）：[Newton 法向形變觸覺](https://github.com/isaac-sim/IsaacLab/commit/54ca09b39760a5b098216761e95ce85490211c00)，12-17 06:53 臺北；供模擬接觸、有效遮罩及觸覺資料介面測試，不是 TSF-85 壓力或紙板形變真值。
+- Isaac Lab（45）：[OVXR 示範保留任務相機](https://github.com/isaac-sim/IsaacLab/commit/e9701a51917745ec147b1f32b727a515fb762fde)，12-16 09:43 臺北；CUDA 條件符合時可錄腕部／外部相機供 DINOv3 與動作對齊，未提供真機觸覺同步。詳見[日報](../daily/2026-12.md)。

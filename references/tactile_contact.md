@@ -145,3 +145,8 @@
 - 資料硬體：原文UR5e、商用三軸Xela taxels、柔順指與cover；若借方法，可先用現有TSF-85、已知taxel位置、每點法向標定與少量已知平移資料，不必購買Xela或換Fin-Ray。若要複製機構才需3D列印與矽膠製作。原shear／normal係數與0.1N閾值不能照搬；非均勻taxel面積時要用對應force而非直接pressure加權。
 - 限制：原研究為剛體零件裝配，不是雙臂摺箱；paper sensor spacing為5mm，已讀code的部分位置常數為6.2mm，移植必須以實測幾何取代。紙箱壓皺、塑性及長期遲滯仍需另測；先被動錄資料，不使用未核對的motion scripts。
 - 深讀：最容易先落地；先讀校正、CoP與接觸分布，不必先做深度觸覺模型。
+
+## 2026-12-17：新增 RoboTouch 與兩項 Isaac Lab 更新
+
+- [RoboTouch](https://arxiv.org/abs/2612.24575)（122；v1 2026-12-15 14:39 UTC／22:39 臺北）：[專案](https://yanglei18.github.io/RoboTouch-Project/)、[程式](https://github.com/yanglei18/RoboTouch)已公開。原為光學觸覺閉迴路故障測試；借用遺失、飽和、延遲、舊值與身分錯配，轉寫成 TSF-85 時序測試。相同 DINOv3 視覺、策略與起始條件，測異常感測有無導致雙臂提早扣入、誤退或停住。
+- [Isaac Lab Newton TactileSensor](https://github.com/isaac-sim/IsaacLab/commit/54ca09b39760a5b098216761e95ce85490211c00)（45；2026-12-17 06:53 臺北）：每個 taxel 的法向表面形變與有效遮罩，可選 2D map。需 Newton collision pipeline、相容的 hydroelastic SDF 接觸幾何與 taxel 配置。TSF-85 單位、遲滯、噪音及紙板塑性需另辨識，非原生實機模型。
