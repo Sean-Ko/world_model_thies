@@ -94,3 +94,17 @@
 - 資料硬體：正確URDF/USD、共同末端參考frame、robot FK、訓練資料生成用camera內外參，以及少量來源任務動作示範；需GPU渲染／訓練，未核實最低顯存。不需為此購買新深度相機；TSF-85仍要獨立sensor-to-tool標定、單位與時間對齊。
 - 關鍵界線：所謂部署免camera calibration，不等於訓練資料無需幾何校正，也不代表馬達／TCP或雙臂base frame可免標定；兩臂相對action的reference固定在chunk觀測時刻，不可當成逐步累加delta。原方法不預測折痕、紙箱塑性或接觸力。
 - 深讀：高優先讀camera EEF label與action frame約定；比大量重錄相機移位示範更值得先做小實驗。
+
+## 2026-12-18
+
+### 125｜[Cam-GRIP：利用相機幾何融合視角](https://arxiv.org/abs/2612.26913)
+
+v1 2026-12-16 16:35 UTC／12-17 00:35 臺北，12-17 arXiv 公告。論文公開，未核實程式、資料、權重。
+
+用標定內外參的相對投影關係引導多視角 transformer；原文以 ACT 為實作，測相機位置與內參改變，不是 DINOv3 或雙臂紙盒驗證。
+
+先用相同 DINOv3 特徵與動作頭，比較外部相機、腕部加外部相機、再加幾何關係；用已校正相機、腕部位姿同步、RGB／動作示範與移位測試集。觸覺仍獨立處理接觸，兩視角皆遮擋時無法保證辨識。
+
+腕部／外部視角常切換或重裝才優先；先讀相機擾動的對照方法。
+
+- Isaac Lab（45）：[匯出 USD 時本機化遠端資產](https://github.com/isaac-sim/IsaacLab/commit/f69e73fdb9638e77c70429cf2ad0d3a733ddb4ac)（2026-12-17 10:31 臺北）。供雙 xArm／雙 UR 現有 USD 場景重跑同視角，不是觸覺或紙板模型。

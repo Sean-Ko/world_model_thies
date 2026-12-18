@@ -150,3 +150,15 @@
 
 - [RoboTouch](https://arxiv.org/abs/2612.24575)（122；v1 2026-12-15 14:39 UTC／22:39 臺北）：[專案](https://yanglei18.github.io/RoboTouch-Project/)、[程式](https://github.com/yanglei18/RoboTouch)已公開。原為光學觸覺閉迴路故障測試；借用遺失、飽和、延遲、舊值與身分錯配，轉寫成 TSF-85 時序測試。相同 DINOv3 視覺、策略與起始條件，測異常感測有無導致雙臂提早扣入、誤退或停住。
 - [Isaac Lab Newton TactileSensor](https://github.com/isaac-sim/IsaacLab/commit/54ca09b39760a5b098216761e95ce85490211c00)（45；2026-12-17 06:53 臺北）：每個 taxel 的法向表面形變與有效遮罩，可選 2D map。需 Newton collision pipeline、相容的 hydroelastic SDF 接觸幾何與 taxel 配置。TSF-85 單位、遲滯、噪音及紙板塑性需另辨識，非原生實機模型。
+
+## 2026-12-18
+
+### 123｜[雙 xArm 無力感測器的自適應導納](https://arxiv.org/abs/2612.27036)
+
+v1 2026-12-16 17:42 UTC／12-17 01:42 臺北，12-17 arXiv 公告。論文公開，未核實程式、資料、權重。
+
+利用關節動力學的動量觀測器估手端平移外力，以實測參考力訓練小網路修正偏差；PPO 只調導納剛度，由控制器修正位置。MuJoCo 訓練後上雙 xArm 7，原任務是協作搬運，不是薄紙板插入。
+
+先離線錄雙 xArm 6 的關節位置、速度、力矩，對照正常扣入、卡舌頂邊與受控空行程，並用影像／夾指觸覺或參考力標籤辨別是否早於壓皺。雙 UR 亦須重校；無外接力感測器指部署，訓練補償器仍需參考力與機器人動力模型。
+
+最高優先讀 §III-A 與實機段：先量力矩訊噪比，再決定要不要裝 TSF-85 或做自適應導納。

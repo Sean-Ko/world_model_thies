@@ -194,3 +194,13 @@
 
 - Isaac Lab（45）：[Newton 法向形變觸覺](https://github.com/isaac-sim/IsaacLab/commit/54ca09b39760a5b098216761e95ce85490211c00)，12-17 06:53 臺北；供模擬接觸、有效遮罩及觸覺資料介面測試，不是 TSF-85 壓力或紙板形變真值。
 - Isaac Lab（45）：[OVXR 示範保留任務相機](https://github.com/isaac-sim/IsaacLab/commit/e9701a51917745ec147b1f32b727a515fb762fde)，12-16 09:43 臺北；CUDA 條件符合時可錄腕部／外部相機供 DINOv3 與動作對齊，未提供真機觸覺同步。詳見[日報](../daily/2026-12.md)。
+
+## 2026-12-18：三篇新收錄與一項 Isaac Lab 更新
+
+| ID | 年份 | 資源 | 分類 | 公開狀態 | 對折箱用途 |
+|---:|:---:|---|---|---|---|
+| 123 | 2026 | [雙 xArm 無力感測器的自適應導納](https://arxiv.org/abs/2612.27036) | dual-arm-force-estimation | 論文公開，未核實程式、資料或權重 | 先離線錄雙 xArm 6 的關節位置、速度、力矩，對照正常扣入、卡舌頂邊與受控空行程，並用影像／夾指觸覺或參考力標籤辨別是否早於壓皺。雙 UR 亦須重校；無外接力感測器指部署，訓練補償器仍需參考力與機器人動力模型。 |
+| 124 | 2026 | [TrustIntervene：先預測修正後果](https://arxiv.org/abs/2612.26920) | world-model-recovery-intervention | 論文公開，未核實程式、資料或權重 | 把卡舌、扣槽、支撐板做成角色標籤，比較退開重對準和先請右臂補支撐兩種修法；先用幾何檢核做基線，再看 world model 能否減少無效重插。原文單 Franka FR3、每任務 30 條示範；雙 xArm／UR 需同步動作、角色遮罩／深度與失敗恢復資料。TSF-85 為自訂觸發，DINOv3 為可試的視覺介面。 |
+| 125 | 2026 | [Cam-GRIP：利用相機幾何融合視角](https://arxiv.org/abs/2612.26913) | multi-view-camera-geometry | 論文公開，未核實程式、資料或權重 | 先用相同 DINOv3 特徵與動作頭，比較外部相機、腕部加外部相機、再加幾何關係；用已校正相機、腕部位姿同步、RGB／動作示範與移位測試集。觸覺仍獨立處理接觸，兩視角皆遮擋時無法保證辨識。 |
+
+- Isaac Lab（45）：[匯出 USD 時本機化遠端資產](https://github.com/isaac-sim/IsaacLab/commit/f69e73fdb9638e77c70429cf2ad0d3a733ddb4ac)（2026-12-17 10:31 臺北）。供雙 xArm／雙 UR 現有 USD 場景重跑同視角，不是觸覺或紙板模型。
