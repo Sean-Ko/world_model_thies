@@ -150,3 +150,17 @@ RoleWorld 預測候選修正後的任務角色遮罩、帶尺度深度與進度�
 把卡舌、扣槽、支撐板做成角色標籤，比較退開重對準和先請右臂補支撐兩種修法；先用幾何檢核做基線，再看 world model 能否減少無效重插。原文單 Franka FR3、每任務 30 條示範；雙 xArm／UR 需同步動作、角色遮罩／深度與失敗恢復資料。TSF-85 為自訂觸發，DINOv3 為可試的視覺介面。
 
 值得讀 §3.3–3.4；補上偵測之後，如何比較候選修法。
+
+## 2026-12-19
+
+### 126｜[GAF-WAM](https://arxiv.org/abs/2612.28387)
+
+- v1：2026-12-17 10:55 UTC，12/18 arXiv 公告。[官方 GitHub](https://github.com/ChaiYing1/GAF_WAM)。[專案](https://chaiying1.github.io/projects/GAF-WAM/)。
+- 把當前與預測的幾何特徵直接交給動作頭。作者展示真機雙臂從平紙板折盒、放入物品並封盒；三項真機任務合計六小時訓練資料，不是折盒專用六小時，也不等於雙 xArm 6 或卡舌故障恢復已驗證。
+- 值得優先看折盒多視角分鏡。可先用同一套 DINOv3，對比額外輸入卡舌／槽口相對幾何是否改善遮擋後對準。需同步影片、動作與可校正的多視角或深度資料；原法需 VGGT、Wan 與相容 GPU，非 DINOv3 原生；TSF-85 接觸仍須另接。官方 GitHub 當前樹只有 README，裡面有訓練指令，但缺入口程式。
+
+### 129｜[SwiftWAM](https://arxiv.org/abs/2612.29342)
+
+- v1：2026-12-17 18:34 UTC，12/18 arXiv 公告。[官方 GitHub](https://github.com/DAGroup-PKU/SwiftWAM)。[專案](https://dagroup-pku.github.io/SwiftWAM/)。
+- 凍結 DINOv2／v3 小型視覺特徵，滾動更新近期密集及遠期稀疏的預測，動作頭只讀近期計畫與當前腕部和本體觀測。原文 RTX 4090 的 15–30 Hz 不可當成 4080 SUPER／Thor 表現。
+- 值得看資料格式及動作頭。需固定／腕部 RGB 的逐幀特徵、指令嵌入、對齊的全控制頻率動作與相容 CUDA。可測左臂退開後用新畫面生成下一段，雙 xArm／UR 動作映射和 TSF-85 需自建。已有兩階段訓練、推論與資料管線，無官方 benchmark harness 或真機 runtime；HF 權重入口有列但檔案未核實。

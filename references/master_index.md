@@ -204,3 +204,14 @@
 | 125 | 2026 | [Cam-GRIP：利用相機幾何融合視角](https://arxiv.org/abs/2612.26913) | multi-view-camera-geometry | 論文公開，未核實程式、資料或權重 | 先用相同 DINOv3 特徵與動作頭，比較外部相機、腕部加外部相機、再加幾何關係；用已校正相機、腕部位姿同步、RGB／動作示範與移位測試集。觸覺仍獨立處理接觸，兩視角皆遮擋時無法保證辨識。 |
 
 - Isaac Lab（45）：[匯出 USD 時本機化遠端資產](https://github.com/isaac-sim/IsaacLab/commit/f69e73fdb9638e77c70429cf2ad0d3a733ddb4ac)（2026-12-17 10:31 臺北）。供雙 xArm／雙 UR 現有 USD 場景重跑同視角，不是觸覺或紙板模型。
+
+## 2026-12-19：四篇新論文與一項 Isaac Lab 更新
+
+| ID | 年份 | 工作 | 分類 | 公開狀態 | 研究用途 |
+|---:|---|---|---|---|---|
+| 126 | 2026 | [GAF-WAM](https://arxiv.org/abs/2612.28387) | geometry-action-expert | 論文與專案；GitHub 僅 README | 對照雙臂折盒真機分鏡與卡舌幾何 |
+| 127 | 2026 | [ForceLab](https://arxiv.org/abs/2612.28978) | force-history-ablation | 程式公開；資料待釋出 | 測 TSF-85／力矩歷史對頂槽偵測的增益 |
+| 128 | 2026 | [FOCUS](https://arxiv.org/abs/2612.29411) | demonstration-observability | 論文；未核實程式 | 檢查單相機是否漏拍重試所需線索 |
+| 129 | 2026 | [SwiftWAM](https://arxiv.org/abs/2612.29342) | latent-wam-asynchronous | 訓練與推論程式公開；權重檔未核實 | 用 DINOv3 滾動預測與短段動作重規劃 |
+
+- Isaac Lab（45）：[Newton MPM 執行時材質設定](https://github.com/isaac-sim/IsaacLab/commit/ce7989df822966ebe5f40133f62886caa68a515f)，2026-12-18 20:06 臺北。新增以粒子索引或遮罩更改材質參數的 API 與讀回介面；公開程式與測試，未實跑。需相容 Newton MPM、粒子材質設定與區域遮罩。可在現有雙臂場景比較折線區與面板不同材質的接觸與視覺回應，但不是紙板折痕塑性或 TSF-85 校正模型。先用單道折線的實測力－角度校參才值得採用。
