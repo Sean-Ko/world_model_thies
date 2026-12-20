@@ -170,3 +170,10 @@ v1 2026-12-16 17:42 UTC／12-17 01:42 臺北，12-17 arXiv 公告。論文公開
 - v1：2026-12-17 15:51 UTC，12/18 arXiv 公告。[官方 GitHub](https://github.com/Linqi-Han/ForceLab)。
 - 在 8 個模擬接觸任務比較力覺融合；固定架構時短段力歷史比單一時刻平均高 11.50 個百分點。原訊號是工具座標的六軸腕力／力矩，非關節力矩或薄膜壓力。
 - 值得深讀接觸過程指標。用同步影像、正常／卡住／重插的動作與訊號，比較無力覺、只看當下、加短段歷史；右臂 TSF-85 與 xArm 6／雙 UR 關節力矩分開試。實作為 ManiSkill／Franka；採集及 Diffusion Policy 訓練檔存在，資料標 Coming Soon，未實跑。
+
+## 2026-12-20：Isaac Lab 3.1.0 正式發布
+
+- Isaac Lab（45）：[v3.1.0 正式發行說明](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0)，2026-12-20 01:10（臺北）；[NVIDIA NGC 容器](https://catalog.ngc.nvidia.com/orgs/nvidia/-/containers/isaac-lab/3.1.0/layers)。這次新增的是正式版本及部署入口，不把前期已追蹤的 Newton 觸覺功能當新項目重列。
+- 實作：在獨立環境重播雙 xArm／雙 UR 舊的 USD 折盒場景；固定 RGB 視角、動作與物理步長，先確認 DINOv3 讀到的畫面與接觸發生時點能對上，再把 Newton 實驗性觸覺輸出用於正常扣入／頂槽的測試。正向表面形變與選用的二維觸覺圖不是 TSF-85 壓力真值。要做 Sim-to-Real，需有同步 RGB、雙臂狀態及 TSF-85 的正常／卡舌紀錄來校準。
+- 所需：有相容 NVIDIA GPU／驅動及 CUDA 的獨立環境、既有雙臂 USD、Newton 相容接觸場景。官方鎖定 Newton 1.9.0、Python 3.12、PyTorch 2.11／CUDA 13.0；若用 Isaac Sim，版本配對為 6.3。發行說明指出 Newton OptiX 目前只支援剛體，不可套用到可變形紙板；Isaac Sim／Kit 執行路徑已列為棄用，排定 3.2 移除。未本地實跑。
+- 深讀：值得看相容性與感測段；先跑小場景，不原地升級現有專案。

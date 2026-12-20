@@ -215,3 +215,7 @@
 | 129 | 2026 | [SwiftWAM](https://arxiv.org/abs/2612.29342) | latent-wam-asynchronous | 訓練與推論程式公開；權重檔未核實 | 用 DINOv3 滾動預測與短段動作重規劃 |
 
 - Isaac Lab（45）：[Newton MPM 執行時材質設定](https://github.com/isaac-sim/IsaacLab/commit/ce7989df822966ebe5f40133f62886caa68a515f)，2026-12-18 20:06 臺北。新增以粒子索引或遮罩更改材質參數的 API 與讀回介面；公開程式與測試，未實跑。需相容 Newton MPM、粒子材質設定與區域遮罩。可在現有雙臂場景比較折線區與面板不同材質的接觸與視覺回應，但不是紙板折痕塑性或 TSF-85 校正模型。先用單道折線的實測力－角度校參才值得採用。
+
+## 2026-12-20：Isaac Lab 3.1.0 正式發布
+
+- Isaac Lab（45）：[v3.1.0 正式發行說明](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0)，2026-12-20 01:10（臺北）；[NVIDIA NGC 容器](https://catalog.ngc.nvidia.com/orgs/nvidia/-/containers/isaac-lab/3.1.0/layers)。這次新增的是正式版本及部署入口，不把前期已追蹤的 Newton 觸覺功能當新項目重列。 供雙臂折盒重播與 Newton 觸覺測試；非 TSF-85 校正，Newton OptiX 仍限剛體。詳見[日報](../daily/2026-12.md)。
