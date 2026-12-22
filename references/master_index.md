@@ -219,3 +219,15 @@
 ## 2026-12-20：Isaac Lab 3.1.0 正式發布
 
 - Isaac Lab（45）：[v3.1.0 正式發行說明](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0)，2026-12-20 01:10（臺北）；[NVIDIA NGC 容器](https://catalog.ngc.nvidia.com/orgs/nvidia/-/containers/isaac-lab/3.1.0/layers)。這次新增的是正式版本及部署入口，不把前期已追蹤的 Newton 觸覺功能當新項目重列。 供雙臂折盒重播與 Newton 觸覺測試；非 TSF-85 校正，Newton OptiX 仍限剛體。詳見[日報](../daily/2026-12.md)。
+
+## 2026-12-22：三篇摺盒相關研究與一項模擬更新
+
+| ID | 研究 | 公開狀態與用途 |
+|---|---|---|
+| 130 | [CTR：雙臂學條件，不只學秒數](https://arxiv.org/abs/2610.26507v3) | 資料重排程式公開；測扶穩後才插舌 |
+| 131 | [TacFRS：觸覺即時修正下一步動作](https://arxiv.org/abs/2612.30045) | 論文公開；測觸覺快迴路 |
+| 132 | [GeoFirst／GC-WAM：把未來深度當主要訓練訊號](https://arxiv.org/abs/2612.29886) | 論文公開；測跨視角深度監督 |
+
+- Isaac Lab（45）：[Newton VBD 圖著色修正](https://github.com/isaac-sim/IsaacLab/commit/a40f567843ee295b85d6324aba8b263cf298ea61)。2026-12-22 03:33（臺北）；Isaac Lab main 恢復 Newton VBD 的圖著色分組平衡，涵蓋獨立及耦合求解器，沒有改 API。官方重新跑了布料／可變形回歸；未核實回補 3.1.0，未本地實跑。若使用 VBD 紙板近似，可固定同一 USD、GPU、Warp 1.20.1 與接觸設定重跑，檢查卡頓或初始化失敗是否來自求解器，再收 DINOv3 或觸覺模擬資料。不適用於判定紙板塑性或真實 TSF-85；若不用 VBD 不必深讀。
+
+[詳見日報](../daily/2026-12.md)。

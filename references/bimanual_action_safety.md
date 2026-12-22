@@ -225,3 +225,9 @@
 - 具體用途：建立雙xArm／雙UR的observation/action schema，核對左／右關節順序、DINOv3特徵、TSF-85歷史及wrench是否放對位置；可寫自動測試，避免「tensor長度對，但欄位或歷史順序錯」。它不提供硬體時間同步、單位換算、左右臂名稱唯一化或安全控制；自訂term仍需明確命名。
 - 所需：既有Isaac Lab manager-based環境與自訂觀測／動作terms；無需新資料、感測器或checkpoint。勿將layout索引本身當成感測時間戳。
 - 深讀：正在整合多模態資料或部署decoder時值得立刻讀範例；比重寫模型更適合作為管線正確性測試。先用人工可辨識的欄位數值與兩步history做round-trip assertion。
+
+## 2026-12-22：三篇摺盒相關研究與一項模擬更新
+
+### 130｜[CTR：雙臂學條件，不只學秒數](https://arxiv.org/abs/2610.26507v3)
+
+v3 2026-12-18 12:26 UTC；12/21 arXiv 公告。[官方程式](https://github.com/MINT-SJTU/CTR)。[專案](https://mint-sjtu.github.io/CTR/)。保留任務先決條件，重排兩手可獨立完成的片段；原文一項真機任務跨六種起始進度的平均成功率由 77.8% 到 92.3%。官方程式公開真機資料重排，不含策略訓練或 RoboTwin 評估。用雙 xArm／雙 UR 同步外部／腕部 RGB、動作狀態、URDF 與階段標註，先用 DINOv3＋ACT 比較固定時序和變速／停頓資料。右臂 TSF-85 的穩定接觸可作自訂標記，仍不可把實際推折接觸片段任意錯開。優先深讀，能和 Fermata 的執行期開始門檻分開做對照。

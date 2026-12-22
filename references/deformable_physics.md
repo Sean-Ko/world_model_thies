@@ -87,3 +87,7 @@
 ## 2026-12-19：四篇新論文與一項 Isaac Lab 更新
 
 - Isaac Lab（45）：[Newton MPM 執行時材質設定](https://github.com/isaac-sim/IsaacLab/commit/ce7989df822966ebe5f40133f62886caa68a515f)，2026-12-18 20:06 臺北。新增以粒子索引或遮罩更改材質參數的 API 與讀回介面；公開程式與測試，未實跑。需相容 Newton MPM、粒子材質設定與區域遮罩。可在現有雙臂場景比較折線區與面板不同材質的接觸與視覺回應，但不是紙板折痕塑性或 TSF-85 校正模型。先用單道折線的實測力－角度校參才值得採用。
+
+## 2026-12-22：三篇摺盒相關研究與一項模擬更新
+
+- Isaac Lab（45）：[Newton VBD 圖著色修正](https://github.com/isaac-sim/IsaacLab/commit/a40f567843ee295b85d6324aba8b263cf298ea61)。2026-12-22 03:33（臺北）；Isaac Lab main 恢復 Newton VBD 的圖著色分組平衡，涵蓋獨立及耦合求解器，沒有改 API。官方重新跑了布料／可變形回歸；未核實回補 3.1.0，未本地實跑。若使用 VBD 紙板近似，可固定同一 USD、GPU、Warp 1.20.1 與接觸設定重跑，檢查卡頓或初始化失敗是否來自求解器，再收 DINOv3 或觸覺模擬資料。不適用於判定紙板塑性或真實 TSF-85；若不用 VBD 不必深讀。
