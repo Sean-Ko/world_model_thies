@@ -253,3 +253,15 @@
 | 140 | [微滑不等於快掉：分開標註擾動與失敗](https://arxiv.org/abs/2612.25707v2) | v2 論文；微滑與失敗分開標註 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-25：插入重試、閉迴路觸覺與跨視角預測
+
+| ID | 原始來源 | 分類 | 公開狀態 | 對雙臂飛機盒的用途 |
+|---:|---|---|---|---|
+| 141 | [LATCH：在模擬製造卡住，再示範怎麼救](https://arxiv.org/abs/2612.38887) | insertion-recovery-sim-to-real | 論文公開；專案頁占位，未核實程式、資料或權重 | 在模擬產生卡舌退回重試 |
+| 142 | [Exo-UMI：用預期和實際觸覺的差修正下一步](https://arxiv.org/abs/2612.38187) | tactile-action-correction | 論文公開；未核實程式、資料或權重 | 只修正尚未送出的動作 |
+| 143 | [WAM-Guard：用模型內部訊號抓失敗](https://arxiv.org/abs/2612.38068) | world-action-failure-monitor | 論文公開；未核實程式、資料或權重 | 比較卡舌警報的誤停率與提早量 |
+| 144 | [MV-JEPA：多視角訓練，單相機部署](https://arxiv.org/abs/2612.39254) | multiview-latent-world-model | 官方程式、設定、逐回合結果公開；未實跑，權重未核實 | 訓練加腕部相機、部署只用外部單相機 |
+| 145 | [Beyond Representation Collapse：好看的特徵不一定動得好](https://arxiv.org/abs/2612.39328) | jepa-action-decoder-finetuning | 論文與真機展示公開；未核實程式、資料或權重 | 比較凍結與微調 DINOv3、分開計接觸和扣入 |
+
+[詳見日報](../daily/2026-12.md)。
