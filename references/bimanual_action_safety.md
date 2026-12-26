@@ -249,3 +249,13 @@ v2 12/21 UTC 修訂、12/22 臺北；12/23 arXiv 公告。v2 增加多種子模�
 ### 141｜[LATCH：在模擬製造卡住，再示範怎麼救](https://arxiv.org/abs/2612.38887)
 
 v1 2026-12/23 11:36 UTC；12/24 arXiv 公告。[官方專案](https://yongmyeong0225.github.io/latch/)。論文公開；專案頁占位，未核實程式、資料或權重。Newton 模擬柔性線材與卡扣，將少量真機扣入力曲線及感測噪聲加進模擬，生成正常插入與退開重試。從預設失敗狀態出發，真機對照由 1/15 到 15/15；非紙盒驗證。值得先讀 §III-B/C：用 Isaac／Newton 生成頂槽、歪插及退回重新對準，把故意造成失敗的命令排除於模仿標籤。需雙 xArm／雙 UR 紙盒場景、同步外部／腕部 RGB、雙臂狀態、少量真機力曲線；原法用 DINOv2 與夾爪力感測，DINOv3、TSF-85 支撐訊號及插入側力矩均需自接與校正。
+
+## 2026-12-26：接觸力控制、動作段延遲與雙臂整合
+
+### 149｜[xArm ROS 2：雙臂、相機與 TF 分流](https://github.com/xArm-Developer/xarm_ros2/commit/e4c0ffd91f9827cd901bef3cd8025fdc97a22684)
+
+官方提交臺北 2026-12-24 16:49。官方 Humble 分支程式公開；未實跑。[官方程式](https://github.com/xArm-Developer/xarm_ros2)。把 namespace 傳到雙臂啟動、控制器、MoveIt／TF 和部分 Gazebo 相機路徑。需 ROS 2 Humble、兩臂及各自相機／感測 topic；先在模擬或唯讀錄製驗證左右關節、腕部影像與 TSF-85 日誌不串台，再供 DINOv3／LaWAM 訓練。外接觸覺與硬體時間同步仍需自行配置，未新增雙臂避碰能力；不適用雙 UR 驅動。用 Humble 值得看啟動差異。
+
+### 150｜[Isaac Lab：用零件路徑區分同名連桿](https://github.com/isaac-sim/IsaacLab/commit/2fa6806ba3b2e90c69406acd766c3d863a1e8358)
+
+官方提交臺北 2026-12-25 09:09。官方 main 程式及測試公開；未實跑。[官方程式](https://github.com/isaac-sim/IsaacLab)。Asset-relative body paths 區分手臂與夾爪的同名 base_link，涉及查找、排序與匯出；官方以 UR10e＋Robotiq 2F-85 驗證，不是 TSF-85 或雙 UR 完整場景。雙 xArm／雙 UR 若 USD 依短名或 OVPhysX 自動後綴掛腕部相機／接觸感測或查詢碰撞連桿，先用 body_paths 核對對象，再重播同一段資料。需要現有 USD 與相容 Isaac Lab main；屬破壞性改動，未核實回補正式版，不等於改善物理或防碰撞。命名重複時值得讀遷移說明。

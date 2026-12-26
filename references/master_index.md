@@ -265,3 +265,15 @@
 | 145 | [Beyond Representation Collapse：好看的特徵不一定動得好](https://arxiv.org/abs/2612.39328) | jepa-action-decoder-finetuning | 論文與真機展示公開；未核實程式、資料或權重 | 比較凍結與微調 DINOv3、分開計接觸和扣入 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-26：接觸力控制、動作段延遲與雙臂整合
+
+| ID | 來源 | 日期（臺北） | 分類 | 公開狀態 | 折盒用途 |
+|---:|---|---|---|---|---|
+| 146 | [FORTE：把動作方向和接觸力分開](https://arxiv.org/abs/2612.40440) | 12/24 | force-target-closed-loop | 論文公開；未核實程式、資料或權重 | 動作方向與接觸力分開 |
+| 147 | [SwiftRTC：縮短動作段交接延遲](https://arxiv.org/abs/2612.39884) | 12/24 | wam-action-chunk-latency | 論文公開；未核實官方程式或權重 | 量動作接段延遲與跳變 |
+| 148 | [WAM vs. VLA：先分清楚未來監督的收益](https://arxiv.org/abs/2612.41454) | 12/25 | future-supervision-action-decoder-ablation | 訓練／評估程式與部分模擬權重公開；未實跑 | 做有無未來預測監督的公平對照 |
+| 149 | [xArm ROS 2：雙臂、相機與 TF 分流](https://github.com/xArm-Developer/xarm_ros2/commit/e4c0ffd91f9827cd901bef3cd8025fdc97a22684) | 12/24 | dual-xarm-ros2-integration | 官方 Humble 分支程式公開；未實跑 | 避免左右臂／腕部相機日誌混線 |
+| 150 | [Isaac Lab：用零件路徑區分同名連桿](https://github.com/isaac-sim/IsaacLab/commit/2fa6806ba3b2e90c69406acd766c3d863a1e8358) | 12/25 | isaac-lab-articulation-path-update | 官方 main 程式及測試公開；未實跑 | 核對腕部與夾爪連桿綁定 |
+
+[詳見日報](../daily/2026-12.md)。

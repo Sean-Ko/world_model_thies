@@ -190,3 +190,13 @@ v1 2026-12/23 14:52 UTC；12/24 arXiv 公告。[官方程式](https://github.com
 ### 145｜[Beyond Representation Collapse：好看的特徵不一定動得好](https://arxiv.org/abs/2612.39328)
 
 v1 2026-12/23 15:19 UTC；12/24 arXiv 公告。[官方專案](https://oionus.github.io/brc/)。論文與真機展示公開；未核實程式、資料或權重。同一輕量 17M 策略，聯合微調視覺與動作頭在 40 項 LIBERO 任務由凍結特徵的 54.77% 到 86.82%；原法是 LeWM／JEPA，不是 DINOv3 或 LaWAM。值得讀逐階段比較：固定示範量與動作頭，用雙臂同步 RGB、狀態與動作標籤，比凍結 DINOv3、只訓練投影層、再微調部分視覺層；把碰到卡舌與真正扣入分開計分，TSF-85 可作接觸標籤輔助。
+
+## 2026-12-26：接觸力控制、動作段延遲與雙臂整合
+
+### 147｜[SwiftRTC：縮短動作段交接延遲](https://arxiv.org/abs/2612.39884)
+
+v1 臺北 2026-12-24 03:36；arXiv 12/25 公告。論文公開；未核實官方程式或權重。不重訓就優化特定 WAM 的 RTC 計算。雙臂 PiPER 輸送帶實驗同一 Phoenix-MWA 權重，13/15 成功，天真非同步 8/15、原推論 RTC 2/15；不是雙臂協作折箱驗證。先在雙 xArm／雙 UR 錄影像到送出命令的時間戳、控制緩衝空窗及接段跳變；若提早停不了是延遲，再做短段重規劃。TSF-85 仍需獨立接觸判定，不保證 LaWAM／ACT 可直接套用；原加速測在 RTX PRO 6000／H800。值得讀真機延遲與接段量測。
+
+### 148｜[WAM vs. VLA：先分清楚未來監督的收益](https://arxiv.org/abs/2612.41454)
+
+v1 臺北 2026-12-25 02:59；arXiv 12/25 公告。訓練／評估程式與部分模擬權重公開；未實跑。[官方程式](https://github.com/iPPLab/WAM-vs-VLA)。[官方權重](https://huggingface.co/ipplab/WAM-vs-VLA)。使用相同示範、訓練排程及同架構動作頭，比較不同 backbone；WAM 推論不生成未來影片，114 項模擬任務贏 62 項、20 項平手。另有同 WAM backbone 的未來影片監督消融；不能推論所有 WAM 都較強。雙 xArm／雙 UR 固定 DINOv3、動作頭、資料量與 TSF-85 輸入，用同步 RGB／雙臂動作序列測有無未來特徵監督，另看插舌遮擋、扣入率及延遲。原用 Wan＋像素監督，不是 LaWAM 或 DINOv3 的直接結果。值得讀同 backbone 消融。
