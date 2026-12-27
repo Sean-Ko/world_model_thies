@@ -259,3 +259,9 @@ v1 2026-12/23 11:36 UTC；12/24 arXiv 公告。[官方專案](https://yongmyeong
 ### 150｜[Isaac Lab：用零件路徑區分同名連桿](https://github.com/isaac-sim/IsaacLab/commit/2fa6806ba3b2e90c69406acd766c3d863a1e8358)
 
 官方提交臺北 2026-12-25 09:09。官方 main 程式及測試公開；未實跑。[官方程式](https://github.com/isaac-sim/IsaacLab)。Asset-relative body paths 區分手臂與夾爪的同名 base_link，涉及查找、排序與匯出；官方以 UR10e＋Robotiq 2F-85 驗證，不是 TSF-85 或雙 UR 完整場景。雙 xArm／雙 UR 若 USD 依短名或 OVPhysX 自動後綴掛腕部相機／接觸感測或查詢碰撞連桿，先用 body_paths 核對對象，再重播同一段資料。需要現有 USD 與相容 Isaac Lab main；屬破壞性改動，未核實回補正式版，不等於改善物理或防碰撞。命名重複時值得讀遷移說明。
+
+## 2026-12-27：一項接觸模擬實作更新
+
+### 151｜[NablaEngine 1.1.0：並行測不同摩擦與接觸條件](https://github.com/sailab-ai/NablaEngine/releases/tag/v1.1.0)
+
+官方原始碼與 PyPI 套件公開；未實跑。[PyPI 版本](https://pypi.org/project/nablaengine/1.1.0/)。2026-12-26 正式發布。新增每個模擬環境獨立的摩擦、接觸參數與物件幾何；可在同一場景並行比較多組條件。官方整段軌跡加速測在手內重定位，不是雙臂摺盒成績。對雙 xArm 6／雙 UR 折飛機盒，先把右臂支撐板與左臂插舌區簡化成剛體，掃摩擦和抓持初始偏差，找出易滑或頂槽的組合；再回 Isaac 驗證紙板變形與相機遮擋，必要時用實測 TSF-85 確認支撐接觸。需相容的 MuJoCo 模型、碰撞幾何與接觸參數；Linux 路徑需 Python 3.12、NVIDIA GPU 與 CUDA 12.x。這不是 Isaac Lab 外掛、紙板折痕模型或 TSF-85 模擬器，不必重訓 DINOv3／LaWAM。若要大量做接觸參數掃描，值得看〈Manipulation scenes〉；若卡在折痕與回彈，暫不必換模擬器。

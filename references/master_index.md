@@ -277,3 +277,11 @@
 | 150 | [Isaac Lab：用零件路徑區分同名連桿](https://github.com/isaac-sim/IsaacLab/commit/2fa6806ba3b2e90c69406acd766c3d863a1e8358) | 12/25 | isaac-lab-articulation-path-update | 官方 main 程式及測試公開；未實跑 | 核對腕部與夾爪連桿綁定 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-27：一項接觸模擬實作更新
+
+| ID | 工作 | 分類 | 公開狀態 | 折盒用途 |
+|---:|---|---|---|---|
+| 151 | [NablaEngine 1.1.0：並行測不同摩擦與接觸條件](https://github.com/sailab-ai/NablaEngine/releases/tag/v1.1.0)（2026-12-26） | 模擬／接觸參數 | 官方原始碼與 PyPI 套件公開；未實跑 | 用剛體近似批量篩選滑動與頂槽，再回 Isaac 驗證紙板與 TSF-85 |
+
+[詳見日報](../daily/2026-12.md)。
