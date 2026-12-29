@@ -200,3 +200,9 @@ v1 臺北 2026-12-24 03:36；arXiv 12/25 公告。論文公開；未核實官方
 ### 148｜[WAM vs. VLA：先分清楚未來監督的收益](https://arxiv.org/abs/2612.41454)
 
 v1 臺北 2026-12-25 02:59；arXiv 12/25 公告。訓練／評估程式與部分模擬權重公開；未實跑。[官方程式](https://github.com/iPPLab/WAM-vs-VLA)。[官方權重](https://huggingface.co/ipplab/WAM-vs-VLA)。使用相同示範、訓練排程及同架構動作頭，比較不同 backbone；WAM 推論不生成未來影片，114 項模擬任務贏 62 項、20 項平手。另有同 WAM backbone 的未來影片監督消融；不能推論所有 WAM 都較強。雙 xArm／雙 UR 固定 DINOv3、動作頭、資料量與 TSF-85 輸入，用同步 RGB／雙臂動作序列測有無未來特徵監督，另看插舌遮擋、扣入率及延遲。原用 Wan＋像素監督，不是 LaWAM 或 DINOv3 的直接結果。值得讀同 backbone 消融。
+
+## 2026-12-29：動作模型對照與腕部相機資料檢查
+
+### 152｜[DM1-Flash：同一個模型比較推理與直接出動作](https://github.com/dexmal/opendm)
+
+2026-12-28 官方發布。官方權重與推論入口公開；未實跑，未核實 DM1-Flash 完整訓練流程。[官方權重](https://huggingface.co/Dexmal/DM1-Flash)。同一 5B 模型可選先輸出推理再產生動作，或直接產生動作。PiperX 範例用外部／左右腕部三路同步 RGB 和雙臂狀態，輸出成段的雙臂 TCP 目標。適合用同批雙 xArm／雙 UR 折盒回放比較延遲與卡舌前後預測；DINOv3＋LaWAM 保留作基準。需自行驗證相機配置、座標／單位、動作映射與推論 GPU 相容性；官方快速入門以 RTX 4090 測試，單相機、TSF-85 與雙 xArm 6 不在該範例中，不可直接上機。值得讀 I/O 與兩模式對照，不必優先換模型。

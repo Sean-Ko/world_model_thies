@@ -265,3 +265,13 @@ v1 2026-12/23 11:36 UTC；12/24 arXiv 公告。[官方專案](https://yongmyeong
 ### 151｜[NablaEngine 1.1.0：並行測不同摩擦與接觸條件](https://github.com/sailab-ai/NablaEngine/releases/tag/v1.1.0)
 
 官方原始碼與 PyPI 套件公開；未實跑。[PyPI 版本](https://pypi.org/project/nablaengine/1.1.0/)。2026-12-26 正式發布。新增每個模擬環境獨立的摩擦、接觸參數與物件幾何；可在同一場景並行比較多組條件。官方整段軌跡加速測在手內重定位，不是雙臂摺盒成績。對雙 xArm 6／雙 UR 折飛機盒，先把右臂支撐板與左臂插舌區簡化成剛體，掃摩擦和抓持初始偏差，找出易滑或頂槽的組合；再回 Isaac 驗證紙板變形與相機遮擋，必要時用實測 TSF-85 確認支撐接觸。需相容的 MuJoCo 模型、碰撞幾何與接觸參數；Linux 路徑需 Python 3.12、NVIDIA GPU 與 CUDA 12.x。這不是 Isaac Lab 外掛、紙板折痕模型或 TSF-85 模擬器，不必重訓 DINOv3／LaWAM。若要大量做接觸參數掃描，值得看〈Manipulation scenes〉；若卡在折痕與回彈，暫不必換模擬器。
+
+## 2026-12-29：動作模型對照與腕部相機資料檢查
+
+### 153｜[Isaac Lab：相機輸出設定與相機／XR 後端更新](https://github.com/isaac-sim/IsaacLab/commit/2a457ecc6e9e56312e4c79c12193c3fc87339b34)
+
+2026-12-28 16:16／19:04（臺北）。官方 main 程式及測試公開；未實跑、未核實回補正式版。[共用 OVRTX／OVXR 後端提交](https://github.com/isaac-sim/IsaacLab/commit/bf65dbd84fd2878202c9e8ae15aaf533f3662f91)。純深度等無色彩輸出預設改走 Minimal；含 RGB 的請求維持即時路徑追蹤預設。相機用結構化設定覆寫；相機與 XR 共用原生啟動和 GPU 選擇機制，但保留各自場景資源。用相容 RTX GPU、Isaac Lab main 與既有雙 xArm／雙 UR USD，讓外部 RGB 供 DINOv3、腕部深度作插舌遮擋標註，固定解析度與相機標定比較單視角／雙視角。用 OVXR 錄製時回歸檢查視角與渲染表現；對 TSF-85 接觸真值及時間同步無直接改動。要錄影像或深度資料才值得讀相機設定與遷移。
+
+### 154｜[Isaac Lab Viser：同時看 3D 場景和指定腕部相機](https://github.com/isaac-sim/IsaacLab/commit/c733f33aa4e9f39c42fb071dda385e2e8be53fda)
+
+2026-12-29 06:16（臺北）。官方 main 程式及測試公開；未實跑。Viser 側欄用選單切換場景相機與平行環境，保留 3D 場景；瀏覽器連線時只讀選中的相機，預覽上限 10 Hz。需 Isaac Lab main、Viser 瀏覽器客戶端與已掛載的外部／腕部相機。用雙 xArm／雙 UR 同一個回合目視檢查右臂扶板有沒有擋住左側插舌，以及 DINOv3 是否拿到預期視角。這不是多路錄製、相機標定或 TSF-85 時戳同步工具。值得看使用說明；不用深讀後端。

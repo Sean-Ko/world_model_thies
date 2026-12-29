@@ -285,3 +285,13 @@
 | 151 | [NablaEngine 1.1.0：並行測不同摩擦與接觸條件](https://github.com/sailab-ai/NablaEngine/releases/tag/v1.1.0)（2026-12-26） | 模擬／接觸參數 | 官方原始碼與 PyPI 套件公開；未實跑 | 用剛體近似批量篩選滑動與頂槽，再回 Isaac 驗證紙板與 TSF-85 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-29：動作模型對照與腕部相機資料檢查
+
+| ID | 原始來源 | 日期 | 公開狀態 | 折盒用途 |
+|---:|---|---|---|---|
+| 152 | [DM1-Flash：同一個模型比較推理與直接出動作](https://github.com/dexmal/opendm) | 2026-12-28 官方發布 | 官方權重與推論入口公開；未實跑，未核實 DM1-Flash 完整訓練流程 | 用同段折盒回放比較推理模式、直接出動作及延遲 |
+| 153 | [Isaac Lab：相機輸出設定與相機／XR 後端更新](https://github.com/isaac-sim/IsaacLab/commit/2a457ecc6e9e56312e4c79c12193c3fc87339b34) | 2026-12-28 16:16／19:04（臺北） | 官方 main 程式及測試公開；未實跑、未核實回補正式版 | 分流 DINOv3 RGB 與插舌遮擋深度標註 |
+| 154 | [Isaac Lab Viser：同時看 3D 場景和指定腕部相機](https://github.com/isaac-sim/IsaacLab/commit/c733f33aa4e9f39c42fb071dda385e2e8be53fda) | 2026-12-29 06:16（臺北） | 官方 main 程式及測試公開；未實跑 | 在 3D 場景旁目視檢查左右腕部遮擋 |
+
+[詳見日報](../daily/2026-12.md)。
