@@ -295,3 +295,14 @@
 | 154 | [Isaac Lab Viser：同時看 3D 場景和指定腕部相機](https://github.com/isaac-sim/IsaacLab/commit/c733f33aa4e9f39c42fb071dda385e2e8be53fda) | 2026-12-29 06:16（臺北） | 官方 main 程式及測試公開；未實跑 | 在 3D 場景旁目視檢查左右腕部遮擋 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-31：夾爪事件稽核、雙臂接段與接觸修正
+
+| ID | 原始來源 | v1 提交（臺北） | 分類 | 公開狀態 |
+|---:|---|---|---|---|
+| 158 | [Idle-Frame Removal Can Erase Gripper Events](https://arxiv.org/abs/2612.46019) | 12-29 14:19 | dataset-event-audit | 審核程式與實驗紀錄公開；無相機影像，未實跑 |
+| 159 | [Resume, Don't Restart: Replanning without Progress Regression in Action-Chunked Robot Policies](https://arxiv.org/abs/2612.46317) | 12-29 17:56 | action-chunk-progress-alignment | 論文公開；未核實官方程式或權重 |
+| 160 | [TCR-ARM: Tactile Context Representation and Action Refinement for Contact-Rich Robotic Manipulation](https://arxiv.org/abs/2612.46047) | 12-29 14:45 | tactile-context-and-local-refinement | 論文公開；未核實官方程式、資料或權重 |
+| 161 | [MixWorld: Sim-and-Real Co-Training for Robotic World Models](https://arxiv.org/abs/2612.47093) | 12-30 02:15 | sim-real-off-nominal-world-model | 論文公開；未核實官方程式、資料或權重 |
+
+[詳見日報](../daily/2026-12.md)。

@@ -275,3 +275,13 @@ v1 2026-12/23 11:36 UTC；12/24 arXiv 公告。[官方專案](https://yongmyeong
 ### 154｜[Isaac Lab Viser：同時看 3D 場景和指定腕部相機](https://github.com/isaac-sim/IsaacLab/commit/c733f33aa4e9f39c42fb071dda385e2e8be53fda)
 
 2026-12-29 06:16（臺北）。官方 main 程式及測試公開；未實跑。Viser 側欄用選單切換場景相機與平行環境，保留 3D 場景；瀏覽器連線時只讀選中的相機，預覽上限 10 Hz。需 Isaac Lab main、Viser 瀏覽器客戶端與已掛載的外部／腕部相機。用雙 xArm／雙 UR 同一個回合目視檢查右臂扶板有沒有擋住左側插舌，以及 DINOv3 是否拿到預期視角。這不是多路錄製、相機標定或 TSF-85 時戳同步工具。值得看使用說明；不用深讀後端。
+
+## 2026-12-31：夾爪事件稽核、雙臂接段與接觸修正
+
+### 158｜[Idle-Frame Removal Can Erase Gripper Events](https://arxiv.org/abs/2612.46019)
+
+v1 提交：2026-12-29 14:19（臺北）；arXiv 12/30 公告。審核程式與實驗紀錄公開；無相機影像，未實跑。[官方程式與紀錄](https://github.com/Xinleilijonathan/gripper-cut-audit)。剪靜止片段可能剪掉夾爪事件。以原始與裁剪版回放對照，原文堆疊資料有 49% 事件貼近斷點或被剪掉，不裁剪重匯後是 5.6%。雙 xArm／雙 UR 保留同共用時間軸的雙臂夾爪、關節、DINOv3 RGB 和 TSF-85 開始接觸訊號；分別稽核定位臂扶穩、操作臂開始及重試等待。官方腳本需 LeRobot v3、Python／pyarrow、分段表，並需分別指定夾爪欄位和門檻；TSF-85 擴充自做。先讀資料稽核，無須重訓。
+
+### 159｜[Resume, Don't Restart: Replanning without Progress Regression in Action-Chunked Robot Policies](https://arxiv.org/abs/2612.46317)
+
+v1 提交：2026-12-29 17:56（臺北）；arXiv 12/30 公告。論文公開；未核實官方程式或權重。命令已送出但實際位置仍落後，重規劃可能把同一段動作再做一遍。ChunkResume 對齊新舊動作段，從對應目前指令的位置接續，不用重訓；七項雙臂模擬任務涵蓋 ACT、π0、π0.5。雙 xArm／雙 UR 可先在 Isaac 或離線固定 LaWAM，錄雙臂已送命令、實測關節、影像時間戳和 TSF-85 事件，比較正常動作段是否重播、扣入率與延遲；如果 TSF-85／力矩報卡舌，需另走恢復流程，不能將物理卡住誤判為純延遲。優先讀執行層與真機評估。
