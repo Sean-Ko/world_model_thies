@@ -306,3 +306,22 @@
 | 161 | [MixWorld: Sim-and-Real Co-Training for Robotic World Models](https://arxiv.org/abs/2612.47093) | 12-30 02:15 | sim-real-off-nominal-world-model | 論文公開；未核實官方程式、資料或權重 |
 
 [詳見日報](../daily/2026-12.md)。
+
+## 2026-12-31 回溯補登：9–12 月雙臂失敗偵測與恢復
+
+本次為回溯補登，非當日新作；日期為 arXiv UTC，未特別列年份者為 2026 年。162–169 為期間內首發或有版本修訂，170–171 為區間外既有對照。不重建或改寫舊日報。雙臂摺紙盒與逆物流是遷移建議，不是原論文實證。
+
+| ID | 工作 | 提交／修訂（UTC） | 分類 | 公開狀態 |
+|---:|---|---|---|---|
+| 162 | [LIBERO-RECOVER](https://arxiv.org/abs/2609.05178) | 09-04 v1；11-03 v4 | recovery-benchmark | 論文、評估程式與資料入口公開；未實跑 |
+| 163 | [FaRe: Causal-History Test-Time Scaling](https://arxiv.org/abs/2609.18016) | 09-16 v1 | wam-history-rollback | 論文公開；官方可執行程式未核實 |
+| 164 | [FAR: Failure-Aware Retry](https://arxiv.org/abs/2607.01111) | 07-01 v1；10-07 v2；12-30 v3 | failed-retry-adaptation | 官方原始碼與專案頁公開；未實跑 |
+| 165 | [Which Hand Was Late?](https://arxiv.org/abs/2610.37533) | 10-27 v1 | bimanual-failure-attribution | 論文公開；官方程式與資料未核實 |
+| 166 | [OopsieRecover](https://arxiv.org/abs/2611.08462) | 11-05 v1 | semantic-recovery-learning | 論文和作者展示公開；程式與權重未核實 |
+| 167 | [VLAs Execute, Code Recovers](https://arxiv.org/abs/2611.32245) | 11-24 v1；11-26 v2 | geometric-skill-repair | 論文公開；官方程式未核實 |
+| 168 | [FoMo-FD](https://arxiv.org/abs/2607.27511) | 07-29 v1；11-25 v2 | action-conditioned-failure-detection | 論文及官方程式公開；未實跑 |
+| 169 | [PLAMI](https://arxiv.org/abs/2612.19034) | 12-11 v1 | robot-agent-selective-intervention | 論文與官方程式公開；未實跑 |
+| 170 | [SAFE（區間外對照）](https://arxiv.org/abs/2506.09937) | 2025-06-11 v1；10-30 v2 | vla-internal-failure-detection | 論文與官方原始碼公開；未實跑 |
+| 171 | [SurgicalMamba（區間外對照）](https://arxiv.org/abs/2605.14889) | 05-14 v1；08-18 v4 | online-phase-recognition | 論文及作者程式公開；未實跑 |
+
+[方法與實驗建議](../daily/2026-12.md)。
