@@ -325,3 +325,14 @@
 | 171 | [SurgicalMamba（區間外對照）](https://arxiv.org/abs/2605.14889) | 05-14 v1；08-18 v4 | online-phase-recognition | 論文及作者程式公開；未實跑 |
 
 [方法與實驗建議](../daily/2026-12.md)。
+
+## 2027-01-01：失敗介入、連鎖故障與恢復驗證
+
+| ID | 原始來源 | 分類 | 公開狀態 |
+|---:|---|---|---|
+| 172 | [Interject: Measuring the Value of Interrupting a Robot Policy](https://arxiv.org/abs/2612.48327) | paired-intervention-validation | 官方程式及資料入口公開；未實跑 |
+| 173 | [RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps](https://arxiv.org/abs/2612.47970) | chained-bimanual-recovery-benchmark | 官方評估程式庫公開；未實跑 |
+| 174 | [TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation](https://arxiv.org/abs/2612.47800) | bimanual-progress-disturbance-benchmark | 論文與作者專案材料可檢閱；完整程式與資料下載未核實 |
+| 175 | [Do Successful World Model Rollouts Survive Action Replay?](https://arxiv.org/abs/2612.47436) | world-model-recovery-verification | 論文公開；官方程式與資料未核實 |
+
+[詳見日報](../daily/2027-01.md)。
