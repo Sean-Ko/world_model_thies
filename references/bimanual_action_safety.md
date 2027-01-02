@@ -327,3 +327,13 @@ v1 2026-12-30 16:05（臺北）。官方評估程式庫公開；未實跑。[官
 ### 174｜[TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation](https://arxiv.org/abs/2612.47800)
 
 v1 2026-12-30 13:34（臺北）。論文與作者專案材料可檢閱；完整程式與資料下載未核實。[作者專案](https://tower-benchmark.com/)。提供雙臂積木真機與模擬評測，把任務進度及結構擾動和最終成敗分開；960 次人工評分執行中，二元成功率為零的情境仍見 11.9%–77.5% 部分進度。非故障恢復控制器。摺盒可分開標註插深增加與箱體移位，逆物流分開標註物件抬起和鄰件擾動。需標定 RGB-D、階段／幾何事件標籤，接觸難看清時可另用已校正觸覺；指標可先手工算，不必重訓。
+
+## 2027-01-02：重試換招、事件進度與失敗負例
+
+### 176｜[RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents](https://arxiv.org/abs/2612.49571)
+
+v1 2026-12-31 09:55（臺北）。論文公開；官方 repo 標示程式待發布。[官方資源](https://github.com/Jq-F/RecoverScope)。先在相同失敗檢查點配對測原樣重試與候選恢復，排除會惡化的狀態，再由三態驗證器判斷已抓住、確認抓空或無法判定。跨模型 RoboCasa 開頂任務成功率 40.0%，固定重試 29.3%；另有單臂 Franka 40/45 真機試驗。原法不微調 VLM、但需開發任務的配對試驗。雙 xArm 可用同步 RGB-D、夾爪／物件相對位姿和觸覺做抓空後換方向的可用條件；抬物驗證後才翻轉。
+
+### 177｜[RoboMME-Tempo: Benchmarking and Mitigating Temporal Shortcuts in Robotic Memory](https://arxiv.org/abs/2612.50651)
+
+v1 2026-12-31 23:04（臺北）。論文公開；未核實官方程式或資料。用固定事件順序但擾動速度與等待時間，測狀態記憶是否偷看時鐘。兩幀視覺判定器依事件更新階段圖；16 項模擬任務、17 種時序條件，受擾動時 π₀.₅ 對照 31.86%→64.39%。不是恢復控制器。摺盒可固定主策略，先用同步影像、雙臂位置與接觸標記，比正常扶板等待、同一抓法重播與確實插得更深三組。

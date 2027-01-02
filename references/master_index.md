@@ -336,3 +336,14 @@
 | 175 | [Do Successful World Model Rollouts Survive Action Replay?](https://arxiv.org/abs/2612.47436) | world-model-recovery-verification | 論文公開；官方程式與資料未核實 |
 
 [詳見日報](../daily/2027-01.md)。
+
+## 2027-01-02：重試換招、事件進度與失敗負例
+
+| ID | 原始來源 | 分類 | 公開狀態 |
+|---:|---|---|---|
+| 176 | [RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents](https://arxiv.org/abs/2612.49571) | state-scoped-recovery | 論文公開；官方 repo 標示程式待發布 |
+| 177 | [RoboMME-Tempo: Benchmarking and Mitigating Temporal Shortcuts in Robotic Memory](https://arxiv.org/abs/2612.50651) | tempo-invariant-progress | 論文公開；未核實官方程式或資料 |
+| 178 | [CFG-DAgger: Learning from Corrections, Steering Away from Mistakes](https://arxiv.org/abs/2612.51021) | negative-rollout-guided-action | 論文公開；未核實官方訓練程式或權重 |
+| 179 | [Ora: Real-Time, Long-Context Robot Intelligence](https://arxiv.org/abs/2612.49210) | interleaved-reasoning-action-recovery | 官方權重與推論程式公開；未實跑 |
+
+[詳見日報](../daily/2027-01.md)。
